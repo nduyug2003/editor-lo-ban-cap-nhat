@@ -1,0 +1,144 @@
+{
+ "ban": "1.6.0",
+ "ghi_chu": "Sửa lỗi dựng: báo rõ file nào hỏng thay vì lỗi 500; tự đóng Studio khi cần thay vì chặn; AI hết lượt (vd Claude hết hạn mức tuần) thì tự chuyển sang AI khác đã đăng nhập; File ghi âm chỉ lấy tiếng, không hiện hình; tự phủ B-roll đúng chủ đề cho đoạn ghi âm; Xoá được từng đoạn trong bước duyệt cảnh (khôi phục lại được); Chuyển cảnh mượt, không còn chớp đen giữa các B-roll; Logo, sổ hồng hiện thành thẻ 3D nổi trên nền mờ; Chữ mặc định theo mẫu Video Kiệt Sala (chữ viết tay FTV Betterlett, chữ thường đầu câu); Chọn thư mục source là app tự đọc, phân loại rồi lập kế hoạch luôn; mỗi bước có 1 dòng giải thích; Viết kịch bản từ source đã gửi khi chưa có kịch bản (kèm danh sách còn thiếu); Cảnh thiếu hình: nút Tạo prompt cho Google Flow (video) và Gemini (ảnh), có nút chép; Tìm source thêm trên TikTok và YouTube Shorts bằng AI của khách; Phong cách có sẵn mới: Kiệt Sala (mặc định cho video người nói); Chữ nhấn tự xếp 1–3 từ mỗi dòng, 2–3 dòng to nhỏ khác nhau, luôn nằm gọn trong khung hình; Kiểu mặc định Kiệt Sala có lại khối giá trị như video đã duyệt: nhãn bo tròn, ô số liệu có icon, số lớn phát sáng, đếm số trong vòng tròn; Tự phát hiện video mờ (độ phân giải thấp) và video rung, hạn chế dùng và báo ở bước duyệt cảnh; Lọc tiếng ồn giọng nói bằng AI HarmoChrono (tự cài lần đầu), lỗi thì dùng bộ lọc cũ; Ô \"Nhờ AI sửa\" ở mọi bước (cả Studio): nói điều muốn đổi, AI tự sửa video, có nút Hoàn tác, nhớ gu cho video sau; Video bản đồ gom thành 1 dạng: tick tính năng (vị trí, khu đất, ranh giới, metro, đường, tiện ích có khoảng cách, bán kính, đường đi, thẻ dự án, tòa 3D, phối cảnh 3D, khung thông tin); AI đọc kịch bản chọn sẵn; nền sáng ưu tiên; Sửa lỗi \"Cắt và ghép lời nói\" khi file có tiếng lỗi: tự làm sạch tiếng rồi ghép, báo rõ file nào hỏng",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v1.6.0/editor-lo-cap-nhat.zip",
+ "lich_su": [
+  {
+   "ban": "1.6.0",
+   "ngay": "12/12/2026",
+   "thay_doi": [
+    "Sửa lỗi dựng: báo rõ file nào hỏng thay vì lỗi 500; tự đóng Studio khi cần thay vì chặn",
+    "AI hết lượt (vd Claude hết hạn mức tuần) thì tự chuyển sang AI khác đã đăng nhập",
+    "File ghi âm chỉ lấy tiếng, không hiện hình; tự phủ B-roll đúng chủ đề cho đoạn ghi âm",
+    "Xoá được từng đoạn trong bước duyệt cảnh (khôi phục lại được)",
+    "Chuyển cảnh mượt, không còn chớp đen giữa các B-roll",
+    "Logo, sổ hồng hiện thành thẻ 3D nổi trên nền mờ",
+    "Chữ mặc định theo mẫu Video Kiệt Sala (chữ viết tay FTV Betterlett, chữ thường đầu câu)",
+    "Chọn thư mục source là app tự đọc, phân loại rồi lập kế hoạch luôn; mỗi bước có 1 dòng giải thích",
+    "Viết kịch bản từ source đã gửi khi chưa có kịch bản (kèm danh sách còn thiếu)",
+    "Cảnh thiếu hình: nút Tạo prompt cho Google Flow (video) và Gemini (ảnh), có nút chép",
+    "Tìm source thêm trên TikTok và YouTube Shorts bằng AI của khách",
+    "Phong cách có sẵn mới: Kiệt Sala (mặc định cho video người nói)",
+    "Chữ nhấn tự xếp 1–3 từ mỗi dòng, 2–3 dòng to nhỏ khác nhau, luôn nằm gọn trong khung hình",
+    "Kiểu mặc định Kiệt Sala có lại khối giá trị như video đã duyệt: nhãn bo tròn, ô số liệu có icon, số lớn phát sáng, đếm số trong vòng tròn",
+    "Tự phát hiện video mờ (độ phân giải thấp) và video rung, hạn chế dùng và báo ở bước duyệt cảnh",
+    "Lọc tiếng ồn giọng nói bằng AI HarmoChrono (tự cài lần đầu), lỗi thì dùng bộ lọc cũ",
+    "Ô \"Nhờ AI sửa\" ở mọi bước (cả Studio): nói điều muốn đổi, AI tự sửa video, có nút Hoàn tác, nhớ gu cho video sau",
+    "Video bản đồ gom thành 1 dạng: tick tính năng (vị trí, khu đất, ranh giới, metro, đường, tiện ích có khoảng cách, bán kính, đường đi, thẻ dự án, tòa 3D, phối cảnh 3D, khung thông tin); AI đọc kịch bản chọn sẵn; nền sáng ưu tiên",
+    "Sửa lỗi \"Cắt và ghép lời nói\" khi file có tiếng lỗi: tự làm sạch tiếng rồi ghép, báo rõ file nào hỏng"
+   ]
+  },
+  {
+   "ban": "1.5.0",
+   "ngay": "11/12/2026",
+   "thay_doi": [
+    "Sửa lỗi dựng video đứng mãi ở \"Đang chuẩn bị\" dù đã xong cả 4 bước: xong là tự sang bước Duyệt cảnh và báo \"Đã dựng xong video\".",
+    "Quay lại bước 2 trong lúc đang dựng giờ an toàn: trạng thái việc ở mọi màn khớp nhau, dựng xong thì nút \"Đang bận\" tự hết.",
+    "Không còn hiện \"còn 0s\" khi máy vẫn đang làm: hiện \"đang hoàn tất…\" kèm thời gian đã chạy. Bước chụp cảnh hiện tiến độ thật (cảnh 3/11…).",
+    "Dựng lỗi hoặc bị dừng: báo rõ bước nào hỏng, có nút Thử lại. Một bước im lặng quá 12 phút thì app tự dừng và báo, không treo mãi.",
+    "AI tự tìm: chỉ giữ kết quả đúng dự án và khu vực, nguồn dùng được (Pexels, Pixabay, ảnh Wikimedia đúng chủ đề) xếp trước, trang cần xin phép ghi \"Chỉ để tham khảo\".",
+    "AI tự tìm luôn có kết quả hoặc lý do: chưa đăng nhập AI hay AI lỗi thì vẫn tìm theo từ khóa.",
+    "AI tự tìm thêm video tham khảo YouTube Shorts và TikTok (tên, kênh, ảnh, nút Mở xem), kèm nút Mở SnapTik và Mở YTSave. Chỉ tải video bạn đã được phép sử dụng, rồi bấm Tải file lên.",
+    "Studio có chế độ \"Vẽ yêu cầu\": dừng khung, vẽ dọc đường thành đường neon phát sáng, khoanh toà nhà và ghi \"Khách sạn\" thành thẻ chú thích có ảnh, chấm 1 điểm và ghi \"Căn nhà\" thành ghim vàng 3D.",
+    "Mỗi nét có ô ghi chú riêng. AI của bạn đọc ghi chú để chọn hiệu ứng, chưa có AI thì app đoán theo hình nét vẽ. Ảnh trên thẻ là ảnh bạn tải lên hoặc cắt từ chính video, không lấy ảnh trên mạng.",
+    "Nét vẽ tự bám theo cảnh quay flycam đang bay, mất dấu thì mờ dần. Mỗi hiệu ứng là 1 clip trên track Chữ: kéo, cắt, đổi màu, đổi chữ, xoá như clip thường."
+   ]
+  },
+  {
+   "ban": "1.4.0",
+   "ngay": "11/12/2026",
+   "thay_doi": [
+    "Studio có nút Góp ý nhỏ ở góc dưới, không còn bị nút to của trang chính che timeline",
+    "Studio có tab Dữ liệu căn: dán giá, diện tích, vị trí… là app tự làm thẻ, đặt đúng lúc người nói nhắc tới, sửa chữ và kéo dời được như mọi thẻ",
+    "Studio có hàng Zoom nhấn: một nút tự phóng nhẹ, mượt ở các câu quan trọng (né chỗ có B-roll); kéo dời, đổi độ phóng, xoá từng cái hoặc bỏ hết",
+    "Bước Hoàn thành có nút Xuất cho TikTok, Reels, Shorts: một lần bấm ra 3 file đúng chuẩn (1080x1920, âm lượng -14 LUFS) kèm caption từng nền tảng, sửa và chép được ngay",
+    "Studio có nút Lịch sử: tự lưu các bản trước khi sửa và trước khi AI dựng lại, bấm Khôi phục là quay về; bản đang làm vẫn được giữ để quay lại"
+   ]
+  },
+  {
+   "ban": "1.3.0",
+   "ngay": "11/12/2026",
+   "thay_doi": [
+    "Thêm nút \"Kiểm tra cập nhật\" để tự xem và cài bản mới bất cứ lúc nào",
+    "Studio có thêm mục Mẫu: tiêu đề, số lớn, thẻ giá và điểm nhấn, gõ chữ là thành cảnh động trên timeline",
+    "Bảng Đăng nhập AI: xem hạn mức còn lại (5 giờ, tuần) và đăng xuất từng AI để đổi tài khoản",
+    "Hết hạn mức thì app báo ngay, kèm giờ mở lại và cách đổi tài khoản",
+    "Sửa đăng nhập Google: mở trang chọn tài khoản, dán mã là xong",
+    "Thời gian chờ đếm lùi về 0, báo còn bao nhiêu giây",
+    "Thêm 13 giọng đọc Việt miễn phí, nam nữ, miền Bắc và miền Nam, có nút nghe mẫu",
+    "Giọng AI đọc liền mạch như người thật: tự tăng tốc giọng chậm, bỏ chỗ khựng, phụ đề khớp theo. Có 3 nhịp để chọn",
+    "Studio thêm 106 hiệu ứng âm thanh: kiểu công nghệ (hiện số liệu, quét khu vực, ping vị trí, đếm số...), lướt, dâng lên, máy ảnh, đời sống, và 14 bài nhạc nền miễn phí bản quyền",
+    "Kho riêng của bạn: nạp SFX, nhạc của mình một lần, dự án nào cũng dùng được",
+    "Nạp kiểu chữ từ video mẫu, ảnh mẫu, từ CapCut trên máy hoặc file preset, lưu vào kho chữ của bạn",
+    "Sửa các nút và ô trong Studio bị cắt chữ",
+    "Phong cách của tôi: đưa một video mẫu hoặc dán link, AI học cách dựng rồi lưu lại, video nào cũng chọn dùng được",
+    "Thêm dạng \"Người nói, mọi chủ đề\": chia sẻ kiến thức, bán hàng, review, không chỉ bất động sản",
+    "Tự cắt đoạn nói vấp, khựng, lặp từ, nói lại. Xem được đã cắt chỗ nào và lấy lại nếu cắt nhầm",
+    "Duyệt nhanh: app chỉ ra những cảnh cần xem lại và lý do",
+    "Hồ sơ kênh: lưu logo, màu, số điện thoại, câu kêu gọi, nhạc và giọng đọc, chọn một lần là điền hết",
+    "Kho B-roll: video cùng dự án tự dùng lại cảnh quay cũ đúng nội dung",
+    "Làm thumbnail: AI chọn khung hình đẹp và gợi ý 3 tiêu đề, sửa chữ rồi lưu ảnh",
+    "Một video ra 3 bản mở đầu khác nhau",
+    "Lưu video đã dựng thành phong cách để dùng lại",
+    "Ảnh PNG nền trong suốt (logo) hiện đúng trong Studio",
+    "AI Gemini xem được ảnh nên nhận diện tư liệu chính xác hơn"
+   ]
+  },
+  {
+   "ban": "1.2.2",
+   "ngay": "10/12/2026",
+   "thay_doi": [
+    "Sửa lỗi Robo Lỏ bị mất hình",
+    "Hiện số phiên bản cạnh dòng bản quyền ở góc dưới trái",
+    "Mac: máy cài bản cũ tự lên bản mới"
+   ]
+  },
+  {
+   "ban": "1.2.1",
+   "ngay": "10/12/2026",
+   "thay_doi": [
+    "Hiện dòng bản quyền Editor Lỏ — © nduyug trong app"
+   ]
+  },
+  {
+   "ban": "1.2.0",
+   "ngay": "10/12/2026",
+   "thay_doi": [
+    "Tăng bảo mật: làm rối mã nguồn, chống sao chép phần mềm",
+    "Thêm bản quyền Editor Lỏ — © nduyug"
+   ]
+  },
+  {
+   "ban": "1.1.1",
+   "ngay": "10/12/2026",
+   "thay_doi": [
+    "Robo Lỏ: bấm vào là mở khung hỏi ngay, kéo thả đặt đâu cũng được",
+    "Robo Lỏ: tự hỏi thăm bạn đang vướng bước nào, nói chuyện vui hơn, đổi biểu cảm liên tục",
+    "Tạo giọng AI: không còn treo, câu bị lỗi sẽ tự đọc lại; giọng nam và nữ đều chạy",
+    "Nút đang chạy AI hiện số giây đã chờ, biết app vẫn đang làm",
+    "Mac: cửa sổ Terminal lúc cài lần đầu tự đóng khi xong"
+   ]
+  },
+  {
+   "ban": "1.1.0",
+   "ngay": "10/12/2026",
+   "thay_doi": [
+    "Trợ lý Robo Lỏ: linh vật ở cột phải, bấm vào để hỏi cách dùng app, trả lời bằng AI bạn đang dùng",
+    "Nút Đăng nhập AI ở góc trên: Gemini miễn phí bằng tài khoản Google của bạn (khuyên dùng), hoặc Claude / ChatGPT",
+    "AI trên máy mạnh và nhanh hơn nhiều: chạy bằng card đồ hoạ, xem ảnh khoảng 3 giây, viết kịch bản khoảng 15 giây",
+    "Gemini hết lượt miễn phí hoặc mất mạng thì app tự chuyển sang AI trên máy",
+    "Màn chào lần đầu: nút Đăng nhập Google miễn phí nổi bật",
+    "Sửa lỗi nút Lập kế hoạch dựng bị xoay chéo",
+    "Studio mở ngay trong cửa sổ app, bố cục giống CapCut, chọn tỉ lệ khung 9:16 / 16:9 / 1:1 / 4:5",
+    "Studio: thêm ô chữ, chọn font Việt hoá, phụ đề tự động sửa từng dòng, 24 chuyển cảnh, 16 bộ lọc, hoạt ảnh Vào / Ra, lật gương",
+    "Trang đầu: ô Tự edit video (như CapCut)",
+    "Giọng đọc làm lại: tạo giọng từ kịch bản, nghe từng câu, chỉnh tốc độ; kết nối ElevenLabs có hướng dẫn; giọng dự phòng khi mất mạng",
+    "Phong cách edit: 8 mẫu + ô tự mô tả, đổi lại được sau khi dựng",
+    "Video người nói: chữ nhấn theo bộ mẫu chữ Studio, phụ đề hiện cả cụm",
+    "Đổi tên, xoá, mở thư mục dự án; hộp thoại và menu chuột phải riêng của app",
+    "Bảng cập nhật mới trong app: xem có gì mới, Cập nhật ngay hoặc Để sau",
+    "Mac: sửa lỗi cài thư viện Python trên Mac đời cũ"
+   ]
+  }
+ ]
+}
