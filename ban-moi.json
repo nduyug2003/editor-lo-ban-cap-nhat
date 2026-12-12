@@ -1,20 +1,13 @@
 {
  "ban": "1.6.2",
- "ghi_chu": "Sửa lỗi cập nhật báo Failed; to; fetch / Mất; kết; nối; với; Editor; Lỏ: tải bản mới tự thử lại và tải tiếp khi mạng chập chờn, kiểm tra gói trước khi cài, cài hỏng thì tự trả lại bản cũ, bảng cập nhật chờ app mở lại và báo lỗi rõ ràng",
+ "ghi_chu": "Sửa lỗi cập nhật báo “Failed to fetch” / “Mất kết nối với Editor Lỏ”: tải bản mới tự thử lại và tải tiếp khi mạng chập chờn, kiểm tra gói trước khi cài, cài hỏng thì tự trả lại bản cũ, bảng cập nhật chờ app mở lại và báo lỗi rõ ràng",
  "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v1.6.2/editor-lo-cap-nhat.zip",
  "lich_su": [
   {
    "ban": "1.6.2",
    "ngay": "12/12/2026",
    "thay_doi": [
-    "Sửa lỗi cập nhật báo Failed",
-    "to",
-    "fetch / Mất",
-    "kết",
-    "nối",
-    "với",
-    "Editor",
-    "Lỏ: tải bản mới tự thử lại và tải tiếp khi mạng chập chờn, kiểm tra gói trước khi cài, cài hỏng thì tự trả lại bản cũ, bảng cập nhật chờ app mở lại và báo lỗi rõ ràng"
+    "Sửa lỗi cập nhật báo “Failed to fetch” / “Mất kết nối với Editor Lỏ”: tải bản mới tự thử lại và tải tiếp khi mạng chập chờn, kiểm tra gói trước khi cài, cài hỏng thì tự trả lại bản cũ, bảng cập nhật chờ app mở lại và báo lỗi rõ ràng"
    ]
   },
   {
