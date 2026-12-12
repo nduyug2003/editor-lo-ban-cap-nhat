@@ -1,8 +1,27 @@
 {
- "ban": "1.6.2",
- "ghi_chu": "Sửa lỗi cập nhật báo “Failed to fetch” / “Mất kết nối với Editor Lỏ”: tải bản mới tự thử lại và tải tiếp khi mạng chập chờn, kiểm tra gói trước khi cài, cài hỏng thì tự trả lại bản cũ, bảng cập nhật chờ app mở lại và báo lỗi rõ ràng",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v1.6.2/editor-lo-cap-nhat.zip",
+ "ban": "1.6.3",
+ "ghi_chu": "Phong cách edit mới Talking Head Sang Trọng: cụm tiêu đề 3 tầng thay phụ đề, hình ngang kẹp nền nhòe, chuyển cảnh mềm; mặc định cho video Người nói mọi chủ đề, chọn được cho mọi loại video; Bảng chọn phong cách: 2 phong cách có sẵn Talking Head Sang Trọng và Talking Head Viral nổi bật, có video xem thử; tự tạo phong cách từ video mẫu chuyển sang mục Beta; Xuất MP4 ổn định hơn: dựng từng đoạn, đoạn lỗi tự dựng lại, máy ít RAM tự chạy chế độ nhẹ, clip 4K ngang không còn lỗi; Hộp Xuất trong Studio có thêm lựa chọn: độ phân giải 720p, 1080p, 2K, 4K; FPS 24, 25, 30, 50, 60; codec H.264 hoặc H.265; chất lượng Cao, Vừa, Nhẹ file; Chọn khung hình Dọc 9:16, Ngang 16:9, Vuông 1:1 ngay trên thanh trên của Studio và trong hộp Xuất; Nút Lưu bản nháp trong Studio; Bước Dựng video: file hỏng hoặc không đọc được thì app tự bỏ khỏi cảnh và dựng tiếp, không dừng lại báo lỗi; Bước Duyệt cảnh: có video xem trước từng cảnh và xem cả video; Nút Xem và sửa trong Studio thay cho nút Xuất MP4; xuất MP4 làm trong Studio, xong quay về là sang bước Hoàn thành; Nút Tạo prompt phối cảnh ở bước Tư liệu; Chữ không còn đè lên phụ đề, chữ dài tự thu nhỏ cho vừa khung; bỏ kiểu chữ serif, đổi kiểu chữ đa dạng không lặp; Nút AI Agent to hơn, tách khỏi ô Góp ý; Sửa lỗi video xem trước ở bước Duyệt cảnh không hiện, sửa lỗi mất hiệu ứng âm thanh khi dựng",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v1.6.3/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "1.6.3",
+   "ngay": "12/12/2026",
+   "thay_doi": [
+    "Phong cách edit mới Talking Head Sang Trọng: cụm tiêu đề 3 tầng thay phụ đề, hình ngang kẹp nền nhòe, chuyển cảnh mềm; mặc định cho video Người nói mọi chủ đề, chọn được cho mọi loại video",
+    "Bảng chọn phong cách: 2 phong cách có sẵn Talking Head Sang Trọng và Talking Head Viral nổi bật, có video xem thử; tự tạo phong cách từ video mẫu chuyển sang mục Beta",
+    "Xuất MP4 ổn định hơn: dựng từng đoạn, đoạn lỗi tự dựng lại, máy ít RAM tự chạy chế độ nhẹ, clip 4K ngang không còn lỗi",
+    "Hộp Xuất trong Studio có thêm lựa chọn: độ phân giải 720p, 1080p, 2K, 4K; FPS 24, 25, 30, 50, 60; codec H.264 hoặc H.265; chất lượng Cao, Vừa, Nhẹ file",
+    "Chọn khung hình Dọc 9:16, Ngang 16:9, Vuông 1:1 ngay trên thanh trên của Studio và trong hộp Xuất",
+    "Nút Lưu bản nháp trong Studio",
+    "Bước Dựng video: file hỏng hoặc không đọc được thì app tự bỏ khỏi cảnh và dựng tiếp, không dừng lại báo lỗi",
+    "Bước Duyệt cảnh: có video xem trước từng cảnh và xem cả video",
+    "Nút Xem và sửa trong Studio thay cho nút Xuất MP4; xuất MP4 làm trong Studio, xong quay về là sang bước Hoàn thành",
+    "Nút Tạo prompt phối cảnh ở bước Tư liệu",
+    "Chữ không còn đè lên phụ đề, chữ dài tự thu nhỏ cho vừa khung; bỏ kiểu chữ serif, đổi kiểu chữ đa dạng không lặp",
+    "Nút AI Agent to hơn, tách khỏi ô Góp ý",
+    "Sửa lỗi video xem trước ở bước Duyệt cảnh không hiện, sửa lỗi mất hiệu ứng âm thanh khi dựng"
+   ]
+  },
   {
    "ban": "1.6.2",
    "ngay": "12/12/2026",
@@ -175,5 +194,5 @@
    ]
   }
  ],
- "sha256": "68fa6d74b59b425243056e4765cde0522ec793f954920e4e3e909b01678cf775"
+ "sha256": "f9342ad1f03ec6483d9c41f613ebdbd4d3c8e29acfb60d680f285c18f90d31b4"
 }
