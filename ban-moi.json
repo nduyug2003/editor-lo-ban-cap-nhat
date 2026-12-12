@@ -1,8 +1,22 @@
 {
- "ban": "1.6.1",
- "ghi_chu": "Mac: tự cài bổ sung thư viện còn thiếu (pip, lọc ồn giọng), mở thư mục bằng Finder; Kiểm tra bản mới qua GitHub (thấy bản mới ngay), Google Drive làm dự phòng; Báo lỗi file rõ tên (kể cả tên tiếng Việt) và lý do; kiểm từng file trước khi chụp cảnh / xuất; Ảnh duyệt cảnh không còn trống; cảnh chưa chụp được thì ghi rõ; Người nói: mỗi đoạn quay là 1 clip riêng trên timeline để cắt sửa; cắt chừa đệm, không mất chữ giữa câu; Mọi zoom vào / ra êm, không giật khung; Chữ: hết lỗi rời / mất dấu, ẩn phụ đề lúc có khối chữ, khối chữ luôn nằm trong khung 9:16, màu chữ đa dạng hơn; Studio: tắt tiếng từng track (cả video), nút Tách âm thanh ra track riêng như CapCut; Bộ chữ có tiếng hiệu ứng (chọn hoặc tắt ở mục Tiếng); Chuyển cảnh ánh sáng sang trọng: Ánh sáng ấm, Quét sáng, Chớp sáng nhanh, Lia nhoè; bỏ Rèm cửa, Xoay, Xoay tròn, Lật, Rung; 10 mẫu khung / khối thông tin / chú thích (giá, thông số, tiện ích, pháp lý, liên hệ…), kéo vào timeline sửa được, tự dùng khi dựng; Ảnh 3D chuyển động: biến ảnh tĩnh thành clip có chiều sâu (nút trong Studio); Ô AI Agent nổi bật hơn, lần đầu tự mở; Trang đầu: ô Video bản đồ hiện 4 mẫu; đổi tên Đất Thủ Thiêm thành Kể chuyện khu đất; Dữ liệu căn: tab luôn thấy, khớp cả lời đọc kiểu ba; phẩy; hai; tỷ, héc; ta, không chồng lên khối chữ có sẵn, báo lỗi rõ; Công cụ Làm mờ (tab Làm mờ trong Studio): ô mờ chữ nhật / tròn / mosaic, chỉnh rộng, cao, độ mờ, bo góc, mép mềm, độ đục, xoay, vị trí, thời gian; Bám theo chủ thể: ô mờ tự chạy theo người / vật, đường đi được làm mượt nên không giật",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v1.6.1/editor-lo-cap-nhat.zip",
+ "ban": "1.6.2",
+ "ghi_chu": "Sửa lỗi cập nhật báo Failed; to; fetch / Mất; kết; nối; với; Editor; Lỏ: tải bản mới tự thử lại và tải tiếp khi mạng chập chờn, kiểm tra gói trước khi cài, cài hỏng thì tự trả lại bản cũ, bảng cập nhật chờ app mở lại và báo lỗi rõ ràng",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v1.6.2/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "1.6.2",
+   "ngay": "12/12/2026",
+   "thay_doi": [
+    "Sửa lỗi cập nhật báo Failed",
+    "to",
+    "fetch / Mất",
+    "kết",
+    "nối",
+    "với",
+    "Editor",
+    "Lỏ: tải bản mới tự thử lại và tải tiếp khi mạng chập chờn, kiểm tra gói trước khi cài, cài hỏng thì tự trả lại bản cũ, bảng cập nhật chờ app mở lại và báo lỗi rõ ràng"
+   ]
+  },
   {
    "ban": "1.6.1",
    "ngay": "12/12/2026",
@@ -167,5 +181,6 @@
     "Mac: sửa lỗi cài thư viện Python trên Mac đời cũ"
    ]
   }
- ]
+ ],
+ "sha256": "68fa6d74b59b425243056e4765cde0522ec793f954920e4e3e909b01678cf775"
 }
