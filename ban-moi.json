@@ -1,8 +1,25 @@
 {
- "ban": "1.6.3",
- "ghi_chu": "Phong cách edit mới Talking Head Sang Trọng: cụm tiêu đề 3 tầng thay phụ đề, hình ngang kẹp nền nhòe, chuyển cảnh mềm; mặc định cho video Người nói mọi chủ đề, chọn được cho mọi loại video; Bảng chọn phong cách: 2 phong cách có sẵn Talking Head Sang Trọng và Talking Head Viral nổi bật, có video xem thử; tự tạo phong cách từ video mẫu chuyển sang mục Beta; Xuất MP4 ổn định hơn: dựng từng đoạn, đoạn lỗi tự dựng lại, máy ít RAM tự chạy chế độ nhẹ, clip 4K ngang không còn lỗi; Hộp Xuất trong Studio có thêm lựa chọn: độ phân giải 720p, 1080p, 2K, 4K; FPS 24, 25, 30, 50, 60; codec H.264 hoặc H.265; chất lượng Cao, Vừa, Nhẹ file; Chọn khung hình Dọc 9:16, Ngang 16:9, Vuông 1:1 ngay trên thanh trên của Studio và trong hộp Xuất; Nút Lưu bản nháp trong Studio; Bước Dựng video: file hỏng hoặc không đọc được thì app tự bỏ khỏi cảnh và dựng tiếp, không dừng lại báo lỗi; Bước Duyệt cảnh: có video xem trước từng cảnh và xem cả video; Nút Xem và sửa trong Studio thay cho nút Xuất MP4; xuất MP4 làm trong Studio, xong quay về là sang bước Hoàn thành; Nút Tạo prompt phối cảnh ở bước Tư liệu; Chữ không còn đè lên phụ đề, chữ dài tự thu nhỏ cho vừa khung; bỏ kiểu chữ serif, đổi kiểu chữ đa dạng không lặp; Nút AI Agent to hơn, tách khỏi ô Góp ý; Sửa lỗi video xem trước ở bước Duyệt cảnh không hiện, sửa lỗi mất hiệu ứng âm thanh khi dựng",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v1.6.3/editor-lo-cap-nhat.zip",
+ "ban": "1.6.4",
+ "ghi_chu": "Sửa lỗi gốc làm video xem trước ở Duyệt cảnh không dựng được và khung xem Studio bị đen, đứng hình: zoom nhấn quá ngắn làm bộ dựng dừng; Bước Tư liệu: mục Phong cách dựng luôn hiện, bấm thẻ là chọn ngay; thẻ đang chọn có viền vàng dày và dấu tích, thẻ khác mờ đi; Duyệt cảnh: nút Chọn đoạn cho từng cảnh, kéo thanh trượt để lấy đoạn đẹp nhất của file, xem thử ngay; Studio: bấm đúp một clip video trên timeline để mở bảng chọn đoạn, kéo khung vàng chọn đoạn đẹp nhất; Studio: nút Sửa lỗi trên khung xem và nút Thử lại khi khung xem gặp lỗi, tải lại khung xem mà vẫn giữ mọi chỉnh sửa; Studio: nút Làm mờ logo ngay trên khung xem, thêm sẵn ô mờ ở góc trên phải để kéo trùm logo; Studio: Vẽ yêu cầu có con trỏ hình cây bút, chấm vàng theo chuột và nét vẽ dày dễ thấy; Studio: đổi font chữ áp dụng được cho chữ nhiều dòng, từng dòng riêng và hiệu ứng chữ; rê chuột lên font là khung xem đổi thử; Studio: sửa câu phụ đề gõ tới đâu khung xem đổi tới đó; Studio: nút lấy giờ đầu đọc cho Hiện lúc giờ để chữ đã hiện rõ ngay tại chỗ dừng đầu đọc; Khối số liệu phong cách Talking Head Viral hạ xuống vùng an toàn, không sát mép trên; video xem thử của phong cách này đã dựng lại",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v1.6.4/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "1.6.4",
+   "ngay": "12/12/2026",
+   "thay_doi": [
+    "Sửa lỗi gốc làm video xem trước ở Duyệt cảnh không dựng được và khung xem Studio bị đen, đứng hình: zoom nhấn quá ngắn làm bộ dựng dừng",
+    "Bước Tư liệu: mục Phong cách dựng luôn hiện, bấm thẻ là chọn ngay; thẻ đang chọn có viền vàng dày và dấu tích, thẻ khác mờ đi",
+    "Duyệt cảnh: nút Chọn đoạn cho từng cảnh, kéo thanh trượt để lấy đoạn đẹp nhất của file, xem thử ngay",
+    "Studio: bấm đúp một clip video trên timeline để mở bảng chọn đoạn, kéo khung vàng chọn đoạn đẹp nhất",
+    "Studio: nút Sửa lỗi trên khung xem và nút Thử lại khi khung xem gặp lỗi, tải lại khung xem mà vẫn giữ mọi chỉnh sửa",
+    "Studio: nút Làm mờ logo ngay trên khung xem, thêm sẵn ô mờ ở góc trên phải để kéo trùm logo",
+    "Studio: Vẽ yêu cầu có con trỏ hình cây bút, chấm vàng theo chuột và nét vẽ dày dễ thấy",
+    "Studio: đổi font chữ áp dụng được cho chữ nhiều dòng, từng dòng riêng và hiệu ứng chữ; rê chuột lên font là khung xem đổi thử",
+    "Studio: sửa câu phụ đề gõ tới đâu khung xem đổi tới đó",
+    "Studio: nút lấy giờ đầu đọc cho Hiện lúc giờ để chữ đã hiện rõ ngay tại chỗ dừng đầu đọc",
+    "Khối số liệu phong cách Talking Head Viral hạ xuống vùng an toàn, không sát mép trên; video xem thử của phong cách này đã dựng lại"
+   ]
+  },
   {
    "ban": "1.6.3",
    "ngay": "12/12/2026",
@@ -194,5 +211,5 @@
    ]
   }
  ],
- "sha256": "f9342ad1f03ec6483d9c41f613ebdbd4d3c8e29acfb60d680f285c18f90d31b4"
+ "sha256": "7a3521060b8c166c215a0f5e23de1ac37bc57d82c0e6d3614f52c1ac44be6d8f"
 }
