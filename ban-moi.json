@@ -1,8 +1,24 @@
 {
- "ban": "1.6.4",
- "ghi_chu": "Sửa lỗi gốc làm video xem trước ở Duyệt cảnh không dựng được và khung xem Studio bị đen, đứng hình: zoom nhấn quá ngắn làm bộ dựng dừng; Bước Tư liệu: mục Phong cách dựng luôn hiện, bấm thẻ là chọn ngay; thẻ đang chọn có viền vàng dày và dấu tích, thẻ khác mờ đi; Duyệt cảnh: nút Chọn đoạn cho từng cảnh, kéo thanh trượt để lấy đoạn đẹp nhất của file, xem thử ngay; Studio: bấm đúp một clip video trên timeline để mở bảng chọn đoạn, kéo khung vàng chọn đoạn đẹp nhất; Studio: nút Sửa lỗi trên khung xem và nút Thử lại khi khung xem gặp lỗi, tải lại khung xem mà vẫn giữ mọi chỉnh sửa; Studio: nút Làm mờ logo ngay trên khung xem, thêm sẵn ô mờ ở góc trên phải để kéo trùm logo; Studio: Vẽ yêu cầu có con trỏ hình cây bút, chấm vàng theo chuột và nét vẽ dày dễ thấy; Studio: đổi font chữ áp dụng được cho chữ nhiều dòng, từng dòng riêng và hiệu ứng chữ; rê chuột lên font là khung xem đổi thử; Studio: sửa câu phụ đề gõ tới đâu khung xem đổi tới đó; Studio: nút lấy giờ đầu đọc cho Hiện lúc giờ để chữ đã hiện rõ ngay tại chỗ dừng đầu đọc; Khối số liệu phong cách Talking Head Viral hạ xuống vùng an toàn, không sát mép trên; video xem thử của phong cách này đã dựng lại",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v1.6.4/editor-lo-cap-nhat.zip",
+ "ban": "1.6.5",
+ "ghi_chu": "Sửa lỗi 'v is not defined' ở bước Chèn hình, chữ, phụ đề, nhạc (Sang trọng, Viral đều dựng và xuất được); Tải file hoặc cả thư mục không còn tự chạy phân tích; Mỗi cảnh nhận nhiều ảnh/video, có dấu ✓ file đã tải, kéo thả file thẳng vào cảnh; Hiệu ứng chữ: đổi font riêng từng dòng (có xem trước), chỉnh giờ hiện riêng từng dòng; Dữ liệu căn: gom các dòng thành cụm 3 ô cạnh nhau, chỉnh chiều cao, bề ngang, vị trí ô; chữ trong ô tự xuống dòng; Vẽ yêu cầu: sửa lỗi vẽ không thấy nét; thêm Sáng toà nhà / lô đất có chữ nổi, vệt sáng chạy trên đường neon, icon khách sạn / trường / bệnh viện…; tách 'Chữ hiện trên video' với 'Ghi chú dặn AI'; chữ xuống dòng được; Tiếng hiệu ứng lúc dựng: nhiều tiếng whoosh khi chuyển cảnh, tiếng pop khi hiện chữ, tiếng nhấn ở chỗ con số; Ảnh phối cảnh / dự án: hiệu ứng 3D phát sáng (logo, giấy tờ vẫn là thẻ 3D); Lọc ồn: bảng ghi rõ đang dùng HarmoChrono hay bộ cũ, có lỗi thì báo lý do; Sửa khung xem trước Studio bị đen khi nhiều tiếng chồng nhau",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v1.6.5/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "1.6.5",
+   "ngay": "13/12/2026",
+   "thay_doi": [
+    "Sửa lỗi 'v is not defined' ở bước Chèn hình, chữ, phụ đề, nhạc (Sang trọng, Viral đều dựng và xuất được)",
+    "Tải file hoặc cả thư mục không còn tự chạy phân tích",
+    "Mỗi cảnh nhận nhiều ảnh/video, có dấu ✓ file đã tải, kéo thả file thẳng vào cảnh",
+    "Hiệu ứng chữ: đổi font riêng từng dòng (có xem trước), chỉnh giờ hiện riêng từng dòng",
+    "Dữ liệu căn: gom các dòng thành cụm 3 ô cạnh nhau, chỉnh chiều cao, bề ngang, vị trí ô; chữ trong ô tự xuống dòng",
+    "Vẽ yêu cầu: sửa lỗi vẽ không thấy nét; thêm Sáng toà nhà / lô đất có chữ nổi, vệt sáng chạy trên đường neon, icon khách sạn / trường / bệnh viện…; tách 'Chữ hiện trên video' với 'Ghi chú dặn AI'; chữ xuống dòng được",
+    "Tiếng hiệu ứng lúc dựng: nhiều tiếng whoosh khi chuyển cảnh, tiếng pop khi hiện chữ, tiếng nhấn ở chỗ con số",
+    "Ảnh phối cảnh / dự án: hiệu ứng 3D phát sáng (logo, giấy tờ vẫn là thẻ 3D)",
+    "Lọc ồn: bảng ghi rõ đang dùng HarmoChrono hay bộ cũ, có lỗi thì báo lý do",
+    "Sửa khung xem trước Studio bị đen khi nhiều tiếng chồng nhau"
+   ]
+  },
   {
    "ban": "1.6.4",
    "ngay": "12/12/2026",
@@ -211,5 +227,5 @@
    ]
   }
  ],
- "sha256": "7a3521060b8c166c215a0f5e23de1ac37bc57d82c0e6d3614f52c1ac44be6d8f"
+ "sha256": "2d771b74fabe891afbcc90a654b141e8d3a22ba130c2d0047a2adf7a56a2dee2"
 }
