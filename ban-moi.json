@@ -1,8 +1,39 @@
 {
- "ban": "1.6.5",
- "ghi_chu": "Sửa lỗi 'v is not defined' ở bước Chèn hình, chữ, phụ đề, nhạc (Sang trọng, Viral đều dựng và xuất được); Tải file hoặc cả thư mục không còn tự chạy phân tích; Mỗi cảnh nhận nhiều ảnh/video, có dấu ✓ file đã tải, kéo thả file thẳng vào cảnh; Hiệu ứng chữ: đổi font riêng từng dòng (có xem trước), chỉnh giờ hiện riêng từng dòng; Dữ liệu căn: gom các dòng thành cụm 3 ô cạnh nhau, chỉnh chiều cao, bề ngang, vị trí ô; chữ trong ô tự xuống dòng; Vẽ yêu cầu: sửa lỗi vẽ không thấy nét; thêm Sáng toà nhà / lô đất có chữ nổi, vệt sáng chạy trên đường neon, icon khách sạn / trường / bệnh viện…; tách 'Chữ hiện trên video' với 'Ghi chú dặn AI'; chữ xuống dòng được; Tiếng hiệu ứng lúc dựng: nhiều tiếng whoosh khi chuyển cảnh, tiếng pop khi hiện chữ, tiếng nhấn ở chỗ con số; Ảnh phối cảnh / dự án: hiệu ứng 3D phát sáng (logo, giấy tờ vẫn là thẻ 3D); Lọc ồn: bảng ghi rõ đang dùng HarmoChrono hay bộ cũ, có lỗi thì báo lý do; Sửa khung xem trước Studio bị đen khi nhiều tiếng chồng nhau",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v1.6.5/editor-lo-cap-nhat.zip",
+ "ban": "1.6.6",
+ "ghi_chu": "Nút Dừng hỏi lại trước khi dừng; bước AI xếp chữ hiện AI; đang; xếp…,; 1-3; phút để không tưởng app treo; Duyệt cảnh: rê chuột lên ô cảnh là phát video đoạn đó; nhấp đúp để chọn đoạn đẹp nhất của file nguồn; Duyệt cảnh: khu đổi hình gọn thành 3 khối dễ hiểu, có ô từ khoá tìm source, gợi ý từ khoá và nút tìm nhanh Google Ảnh, YouTube, TikTok, Pexels; Thẻ 3D logo / giấy tờ làm lại giống video mẫu: nền flycam mờ tối chuyển động, thẻ trắng xoay vào, vệt sáng lướt, xoay ra; Ảnh bài báo: app tự tìm đoạn mở đầu quan trọng và bôi vàng mờ hiện dần từng dòng, phóng chậm vào chỗ được bôi; Studio: kéo chuột bôi chọn nhiều clip, kéo cả nhóm cùng lúc; nút bật tắt liên kết bên cạnh hút đoạn chính và tự gắn; phím A bật tắt trục căn khung hình; Vẽ yêu cầu: thanh công cụ bút, chữ nhật, vuông, tròn, đường thẳng, mũi tên, chọn 1 điểm; nét vẽ tay tự thẳng / tròn lại và khít vào cạnh toà nhà; Vẽ yêu cầu: Thẻ ảnh và Ghim vàng 3D chỉ cần chọn 1 điểm; bảng sửa / Xoá hiệu ứng bên phải; nút xoá nét; tải ảnh chụp đã vẽ sẵn để app làm theo; video cách dùng từng hiệu ứng; nút Ảnh; dự; án,; toà; nhà; Ô làm mờ: kéo dời và kéo 8 tay cầm để co giãn ngay trên khung xem; kéo mọi thứ trong Studio mượt hơn, giảm giật khung hình; Thùng rác: khôi phục dự án, xoá vĩnh viễn, dọn sạch; Ô dán link Google Maps ở bước 1 để app tìm đúng vị trí dự án; Xem toàn màn hình giữ đúng khung dọc; Cắt nhịp người nói chính xác hơn: mép cắt mềm, bớt khoảng ngừng dài giữa câu; bước 1 có lời khuyên cắt thô trước khi tải lên; Video 4K/2K tải lên được tự nén về 1080, chất lượng tương đương, dựng và xuất nhanh hơn nhiều.; Bảng xuất kiểu CapCut: độ phân giải 480P/720P/1080P, tốc độ bit (Thấp hơn, Được đề xuất, Cao hơn, Tùy chỉnh kbps với CBR/VBR), bộ mã hoá H.264 hoặc HEVC, định dạng mp4/mov, 24 đến 60 fps.; Video bản đồ: mục Nền bản đồ đổi thành Phong cách dựng video bản đồ, thêm kiểu thứ 5 Hạ tầng + tư liệu (vệ tinh tối, tuyến cam phát sáng, nhãn hộp xanh rêu, tiêu đề trắng + dòng cam, ảnh và bài báo nổi ngay trên bản đồ). Trang video bản đồ không còn hiện 2 phong cách người nói.; Phong cách Sang trọng giống video mẫu hơn: ảnh dọc, giấy tờ thành thẻ viền trắng nổi trên nền mờ; ảnh phối cảnh ngang nằm dải giữa trên nền nhoè.",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v1.6.6/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "1.6.6",
+   "ngay": "13/12/2026",
+   "thay_doi": [
+    "Nút Dừng hỏi lại trước khi dừng; bước AI xếp chữ hiện AI",
+    "đang",
+    "xếp…,",
+    "1-3",
+    "phút để không tưởng app treo",
+    "Duyệt cảnh: rê chuột lên ô cảnh là phát video đoạn đó; nhấp đúp để chọn đoạn đẹp nhất của file nguồn",
+    "Duyệt cảnh: khu đổi hình gọn thành 3 khối dễ hiểu, có ô từ khoá tìm source, gợi ý từ khoá và nút tìm nhanh Google Ảnh, YouTube, TikTok, Pexels",
+    "Thẻ 3D logo / giấy tờ làm lại giống video mẫu: nền flycam mờ tối chuyển động, thẻ trắng xoay vào, vệt sáng lướt, xoay ra",
+    "Ảnh bài báo: app tự tìm đoạn mở đầu quan trọng và bôi vàng mờ hiện dần từng dòng, phóng chậm vào chỗ được bôi",
+    "Studio: kéo chuột bôi chọn nhiều clip, kéo cả nhóm cùng lúc; nút bật tắt liên kết bên cạnh hút đoạn chính và tự gắn; phím A bật tắt trục căn khung hình",
+    "Vẽ yêu cầu: thanh công cụ bút, chữ nhật, vuông, tròn, đường thẳng, mũi tên, chọn 1 điểm; nét vẽ tay tự thẳng / tròn lại và khít vào cạnh toà nhà",
+    "Vẽ yêu cầu: Thẻ ảnh và Ghim vàng 3D chỉ cần chọn 1 điểm; bảng sửa / Xoá hiệu ứng bên phải; nút xoá nét; tải ảnh chụp đã vẽ sẵn để app làm theo; video cách dùng từng hiệu ứng; nút Ảnh",
+    "dự",
+    "án,",
+    "toà",
+    "nhà",
+    "Ô làm mờ: kéo dời và kéo 8 tay cầm để co giãn ngay trên khung xem; kéo mọi thứ trong Studio mượt hơn, giảm giật khung hình",
+    "Thùng rác: khôi phục dự án, xoá vĩnh viễn, dọn sạch",
+    "Ô dán link Google Maps ở bước 1 để app tìm đúng vị trí dự án",
+    "Xem toàn màn hình giữ đúng khung dọc",
+    "Cắt nhịp người nói chính xác hơn: mép cắt mềm, bớt khoảng ngừng dài giữa câu; bước 1 có lời khuyên cắt thô trước khi tải lên",
+    "Video 4K/2K tải lên được tự nén về 1080, chất lượng tương đương, dựng và xuất nhanh hơn nhiều.",
+    "Bảng xuất kiểu CapCut: độ phân giải 480P/720P/1080P, tốc độ bit (Thấp hơn, Được đề xuất, Cao hơn, Tùy chỉnh kbps với CBR/VBR), bộ mã hoá H.264 hoặc HEVC, định dạng mp4/mov, 24 đến 60 fps.",
+    "Video bản đồ: mục Nền bản đồ đổi thành Phong cách dựng video bản đồ, thêm kiểu thứ 5 Hạ tầng + tư liệu (vệ tinh tối, tuyến cam phát sáng, nhãn hộp xanh rêu, tiêu đề trắng + dòng cam, ảnh và bài báo nổi ngay trên bản đồ). Trang video bản đồ không còn hiện 2 phong cách người nói.",
+    "Phong cách Sang trọng giống video mẫu hơn: ảnh dọc, giấy tờ thành thẻ viền trắng nổi trên nền mờ; ảnh phối cảnh ngang nằm dải giữa trên nền nhoè."
+   ]
+  },
   {
    "ban": "1.6.5",
    "ngay": "13/12/2026",
@@ -227,5 +258,5 @@
    ]
   }
  ],
- "sha256": "2d771b74fabe891afbcc90a654b141e8d3a22ba130c2d0047a2adf7a56a2dee2"
+ "sha256": "0566c79e82c9194152038e55967598c69328ca9ba187c240ab5e6c426574ffcc"
 }
