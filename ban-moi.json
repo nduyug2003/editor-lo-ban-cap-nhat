@@ -1,8 +1,22 @@
 {
- "ban": "2.0.0",
- "ghi_chu": "BẢN LỚN 2.0: video bản đồ bất động sản làm lại từ đầu, thêm Motion graphic từ kịch bản; Khung chữ trên bản đồ: màu dịu, sang hơn, vẫn nổi 3D. Trong Studio chỉnh được kiểu khung, màu nền, viền, chữ, từ khoá, độ nổi 3D, bo góc, có nút xem thử; Motion graphic: dán kịch bản của đoạn, AI tự chia cảnh, chọn mẫu và điền chữ; Motion graphic: chỉnh được cỡ chữ, font, màu từng dòng, màu chủ đạo, nền, vị trí, tốc độ; chọn lại clip đã chèn để sửa; Video bản đồ: bỏ chia phong cách, chỉ chọn 1 trong 6 loại bản đồ vệ tinh có video xem trước; mọi hiệu ứng dùng được trên mọi loại; Video bản đồ: app tự lên mạng tìm hiểu dự án (vị trí, quy mô, chủ đầu tư, bài báo) trước khi dựng, có ghi nguồn; Video bản đồ: app hỏi thông tin, tài liệu, hình ảnh còn thiếu, có từ khoá và nút Tự tìm giùm; Bản đồ vệ tinh ngay trong app để khoanh, kéo lại ranh khu đất trước khi dựng; Video bản đồ: hơn 60 hiệu ứng, 6 kiểu khung chữ mới, sửa lỗi chữ đè nhau; Dựng video bản đồ nhanh hơn nhiều nhờ dùng card đồ hoạ (máy thử nhanh khoảng 4 lần); Vẽ yêu cầu trong Studio: kéo và chỉnh cỡ chữ riêng, không kéo cả cụm; Video bản đồ: thêm lựa chọn Không cần giọng, chỉ hình, chữ và nhạc; Video bản đồ: làm đúng bảng cảnh có sẵn trong tài liệu của bạn (từng cảnh, đúng chữ trên màn hình); Video bản đồ: thêm dấu hỏi 3D lớn, hàng bóng người cổ đông, đóng dấu từng năm; Phụ đề lấy đúng chữ trong kịch bản, khớp giờ giọng đọc; máy ít RAM vẫn khớp được lời",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.0.0/editor-lo-cap-nhat.zip",
+ "ban": "2.1.0",
+ "ghi_chu": "Video bản đồ: app hiểu kịch bản kỹ hơn, không in trùng số trên hình, khu đất luôn có viền, số tiền hiện bằng mô hình tiền, bảng so sánh chỉ hiện khi lời đọc có so sánh; Kho 3D mới đặt thẳng lên bản đồ: 59 kiểu công trình, 8 kiểu đường và cầu, 61 mô hình tiền, vàng, pháp lý, con người; Nút Tạo phối cảnh 3D từ thông tin dự án: tự đọc tư liệu để chọn kiểu nhà, số tầng, số tòa, có khung xoay xem thử; Studio: tiêu đề, khung chữ, nhãn, mô hình 3D, phụ đề của video bản đồ là lớp riêng, kéo và sửa ngay trên hình (dự án cũ cần dựng lại một lần); Thumbnail mới: kéo, phóng, đổi chữ, phông, màu ngay trên hình; video bản đồ có kiểu Hồ sơ bản đồ riêng; Khu Studio và Dự án gọn lại, có thanh kéo và nút xem toàn bộ dự án; Khung chữ trên bản đồ nhỏ gọn hơn; Xuất video nhanh hơn, sửa nút Mở thư mục",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.1.0/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "2.1.0",
+   "ngay": "16/12/2026",
+   "thay_doi": [
+    "Video bản đồ: app hiểu kịch bản kỹ hơn, không in trùng số trên hình, khu đất luôn có viền, số tiền hiện bằng mô hình tiền, bảng so sánh chỉ hiện khi lời đọc có so sánh",
+    "Kho 3D mới đặt thẳng lên bản đồ: 59 kiểu công trình, 8 kiểu đường và cầu, 61 mô hình tiền, vàng, pháp lý, con người",
+    "Nút Tạo phối cảnh 3D từ thông tin dự án: tự đọc tư liệu để chọn kiểu nhà, số tầng, số tòa, có khung xoay xem thử",
+    "Studio: tiêu đề, khung chữ, nhãn, mô hình 3D, phụ đề của video bản đồ là lớp riêng, kéo và sửa ngay trên hình (dự án cũ cần dựng lại một lần)",
+    "Thumbnail mới: kéo, phóng, đổi chữ, phông, màu ngay trên hình; video bản đồ có kiểu Hồ sơ bản đồ riêng",
+    "Khu Studio và Dự án gọn lại, có thanh kéo và nút xem toàn bộ dự án",
+    "Khung chữ trên bản đồ nhỏ gọn hơn",
+    "Xuất video nhanh hơn, sửa nút Mở thư mục"
+   ]
+  },
   {
    "ban": "2.0.0",
    "ngay": "15/12/2026",
@@ -335,5 +349,5 @@
    ]
   }
  ],
- "sha256": "412eb3e32a2de89ba0f3ce5e1f80dc469c374a5651a7a1afec8d4d363dd44839"
+ "sha256": "f01f70c0b875c2f3b14bb60256e9e73896c49a58c3b583cb5231bb6ecadeb1a2"
 }
