@@ -1,8 +1,29 @@
 {
- "ban": "1.9.0",
- "ghi_chu": "Đường neon sáng và Sáng toà nhà bám sát vật hơn, viền ôm theo cả người đang cử động và đi theo Zoom nhấn; Thẻ chú thích có ảnh và Ghim vàng 3D dùng được lại với mọi kiểu vẽ; Motion graphic (trước là mục Mẫu): 73 mẫu cảnh động làm sẵn gồm chữ, bảng số liệu, biểu đồ, hình minh hoạ, tài chính; 5 kiểu nền, chuyển động mượt hơn; Chưa có ảnh, video minh hoạ cho video người nói: app chỉ cách chèn Motion graphic thay thế; Mới: ảnh 3D chuyển động kiểu sổ hồng, tự thêm chữ, đổi font, cỡ, màu, khung, góc xoay và nền; Sửa lỗi dự án có nhiều hiệu ứng bám theo không tự lưu được; Sửa lỗi xuất video hỏng ở bước dựng tiếng khi máy ít RAM",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v1.9.0/editor-lo-cap-nhat.zip",
+ "ban": "2.0.0",
+ "ghi_chu": "BẢN LỚN 2.0: video bản đồ bất động sản làm lại từ đầu, thêm Motion graphic từ kịch bản; Khung chữ trên bản đồ: màu dịu, sang hơn, vẫn nổi 3D. Trong Studio chỉnh được kiểu khung, màu nền, viền, chữ, từ khoá, độ nổi 3D, bo góc, có nút xem thử; Motion graphic: dán kịch bản của đoạn, AI tự chia cảnh, chọn mẫu và điền chữ; Motion graphic: chỉnh được cỡ chữ, font, màu từng dòng, màu chủ đạo, nền, vị trí, tốc độ; chọn lại clip đã chèn để sửa; Video bản đồ: bỏ chia phong cách, chỉ chọn 1 trong 6 loại bản đồ vệ tinh có video xem trước; mọi hiệu ứng dùng được trên mọi loại; Video bản đồ: app tự lên mạng tìm hiểu dự án (vị trí, quy mô, chủ đầu tư, bài báo) trước khi dựng, có ghi nguồn; Video bản đồ: app hỏi thông tin, tài liệu, hình ảnh còn thiếu, có từ khoá và nút Tự tìm giùm; Bản đồ vệ tinh ngay trong app để khoanh, kéo lại ranh khu đất trước khi dựng; Video bản đồ: hơn 60 hiệu ứng, 6 kiểu khung chữ mới, sửa lỗi chữ đè nhau; Dựng video bản đồ nhanh hơn nhiều nhờ dùng card đồ hoạ (máy thử nhanh khoảng 4 lần); Vẽ yêu cầu trong Studio: kéo và chỉnh cỡ chữ riêng, không kéo cả cụm; Video bản đồ: thêm lựa chọn Không cần giọng, chỉ hình, chữ và nhạc; Video bản đồ: làm đúng bảng cảnh có sẵn trong tài liệu của bạn (từng cảnh, đúng chữ trên màn hình); Video bản đồ: thêm dấu hỏi 3D lớn, hàng bóng người cổ đông, đóng dấu từng năm; Phụ đề lấy đúng chữ trong kịch bản, khớp giờ giọng đọc; máy ít RAM vẫn khớp được lời",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.0.0/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "2.0.0",
+   "ngay": "15/12/2026",
+   "thay_doi": [
+    "BẢN LỚN 2.0: video bản đồ bất động sản làm lại từ đầu, thêm Motion graphic từ kịch bản",
+    "Khung chữ trên bản đồ: màu dịu, sang hơn, vẫn nổi 3D. Trong Studio chỉnh được kiểu khung, màu nền, viền, chữ, từ khoá, độ nổi 3D, bo góc, có nút xem thử",
+    "Motion graphic: dán kịch bản của đoạn, AI tự chia cảnh, chọn mẫu và điền chữ",
+    "Motion graphic: chỉnh được cỡ chữ, font, màu từng dòng, màu chủ đạo, nền, vị trí, tốc độ; chọn lại clip đã chèn để sửa",
+    "Video bản đồ: bỏ chia phong cách, chỉ chọn 1 trong 6 loại bản đồ vệ tinh có video xem trước; mọi hiệu ứng dùng được trên mọi loại",
+    "Video bản đồ: app tự lên mạng tìm hiểu dự án (vị trí, quy mô, chủ đầu tư, bài báo) trước khi dựng, có ghi nguồn",
+    "Video bản đồ: app hỏi thông tin, tài liệu, hình ảnh còn thiếu, có từ khoá và nút Tự tìm giùm",
+    "Bản đồ vệ tinh ngay trong app để khoanh, kéo lại ranh khu đất trước khi dựng",
+    "Video bản đồ: hơn 60 hiệu ứng, 6 kiểu khung chữ mới, sửa lỗi chữ đè nhau",
+    "Dựng video bản đồ nhanh hơn nhiều nhờ dùng card đồ hoạ (máy thử nhanh khoảng 4 lần)",
+    "Vẽ yêu cầu trong Studio: kéo và chỉnh cỡ chữ riêng, không kéo cả cụm",
+    "Video bản đồ: thêm lựa chọn Không cần giọng, chỉ hình, chữ và nhạc",
+    "Video bản đồ: làm đúng bảng cảnh có sẵn trong tài liệu của bạn (từng cảnh, đúng chữ trên màn hình)",
+    "Video bản đồ: thêm dấu hỏi 3D lớn, hàng bóng người cổ đông, đóng dấu từng năm",
+    "Phụ đề lấy đúng chữ trong kịch bản, khớp giờ giọng đọc; máy ít RAM vẫn khớp được lời"
+   ]
+  },
   {
    "ban": "1.9.0",
    "ngay": "15/12/2026",
@@ -314,5 +335,5 @@
    ]
   }
  ],
- "sha256": "9d175373b49e57e6146c90b78301b2aac8568b8ff27022e7a71e0d06843558a5"
+ "sha256": "412eb3e32a2de89ba0f3ce5e1f80dc469c374a5651a7a1afec8d4d363dd44839"
 }
