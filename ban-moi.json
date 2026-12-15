@@ -1,8 +1,18 @@
 {
- "ban": "1.8.0",
- "ghi_chu": "Tuyến xuyên tỉnh (vd Bắc - Nam) bám theo dải đất liền, không cắt ngang biển; Bản đồ zoom xa không còn mảng màu tối lệch tông; Kéo video vào timeline giữ đủ thời lượng và tiếng gốc; hết màn hình đen khi xem; Chuột phải: Trích xuất / Khôi phục âm thanh (Alt+Shift+L), Đồng bộ video và âm thanh; Nam châm hút đoạn và Liên kết chữ theo clip giống CapCut; kéo clip chồng nhau tự đẩy lên track trên; Chọn phong cách nào dựng đúng phong cách đó; Bấm đúp video chọn cảnh đẹp nhất chạy được với file iPhone (.MOV); Vẽ yêu cầu: vẽ nhiều nét rồi bấm Xong, app nhận ra vật thể và bám đúng viền; bám theo vật thể chuyển động nhanh tốt hơn; Tải kịch bản lên (Word, Excel, PDF, ảnh chụp); có phân cảnh thì dựng đúng từng cảnh và lời; Tải lên phong cách dựng tự tạo (xuất từ AI), có nút chép sẵn lời nhắn cho AI; Studio có nút Phím tắt: 5 bộ phím kiểu CapCut, tự gán phím (Mac dùng ⌘ / ⌥); Xuất video nhanh hơn: chuẩn bị bộ dựng một lần, dựng tiếng song song với hình; Studio mở nhanh và chạy mượt hơn (dùng bản dựng sẵn); macOS: giải mã video bằng chip Mac, đo RAM đúng nên dựng nhanh hơn; dừng dựng tắt sạch tiến trình chạy ngầm",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v1.8.0/editor-lo-cap-nhat.zip",
+ "ban": "1.8.1",
+ "ghi_chu": "Phong cách edit: có tóm tắt 4 bước tải lên phong cách dựng ngay dưới nút, kèm link mở hướng dẫn chi tiết; Duyệt cảnh: nhấp đúp vào ô cảnh có video nguồn mở bảng Chọn đoạn đẹp nhất; Studio, Khoanh vùng: thêm cọ Bôi thêm và Tẩy bớt (chỉnh cỡ cọ, hoàn tác) để sửa vùng khoanh thiếu hoặc dư; Phong cách dựng tự tạo từ video mẫu chính thức dùng được, bỏ nhãn Beta",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v1.8.1/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "1.8.1",
+   "ngay": "15/12/2026",
+   "thay_doi": [
+    "Phong cách edit: có tóm tắt 4 bước tải lên phong cách dựng ngay dưới nút, kèm link mở hướng dẫn chi tiết",
+    "Duyệt cảnh: nhấp đúp vào ô cảnh có video nguồn mở bảng Chọn đoạn đẹp nhất",
+    "Studio, Khoanh vùng: thêm cọ Bôi thêm và Tẩy bớt (chỉnh cỡ cọ, hoàn tác) để sửa vùng khoanh thiếu hoặc dư",
+    "Phong cách dựng tự tạo từ video mẫu chính thức dùng được, bỏ nhãn Beta"
+   ]
+  },
   {
    "ban": "1.8.0",
    "ngay": "15/12/2026",
@@ -291,5 +301,5 @@
    ]
   }
  ],
- "sha256": "faca8ec3def4f42c99fe89c128a43943d597517329ac0bd6863811dc674bbebc"
+ "sha256": "da7d4ffbd2800fa61862e8e1238ad640f52745386c3532dc4bb23163f486817b"
 }
