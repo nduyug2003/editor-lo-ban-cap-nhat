@@ -1,8 +1,21 @@
 {
- "ban": "1.8.1",
- "ghi_chu": "Phong cách edit: có tóm tắt 4 bước tải lên phong cách dựng ngay dưới nút, kèm link mở hướng dẫn chi tiết; Duyệt cảnh: nhấp đúp vào ô cảnh có video nguồn mở bảng Chọn đoạn đẹp nhất; Studio, Khoanh vùng: thêm cọ Bôi thêm và Tẩy bớt (chỉnh cỡ cọ, hoàn tác) để sửa vùng khoanh thiếu hoặc dư; Phong cách dựng tự tạo từ video mẫu chính thức dùng được, bỏ nhãn Beta",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v1.8.1/editor-lo-cap-nhat.zip",
+ "ban": "1.9.0",
+ "ghi_chu": "Đường neon sáng và Sáng toà nhà bám sát vật hơn, viền ôm theo cả người đang cử động và đi theo Zoom nhấn; Thẻ chú thích có ảnh và Ghim vàng 3D dùng được lại với mọi kiểu vẽ; Motion graphic (trước là mục Mẫu): 73 mẫu cảnh động làm sẵn gồm chữ, bảng số liệu, biểu đồ, hình minh hoạ, tài chính; 5 kiểu nền, chuyển động mượt hơn; Chưa có ảnh, video minh hoạ cho video người nói: app chỉ cách chèn Motion graphic thay thế; Mới: ảnh 3D chuyển động kiểu sổ hồng, tự thêm chữ, đổi font, cỡ, màu, khung, góc xoay và nền; Sửa lỗi dự án có nhiều hiệu ứng bám theo không tự lưu được; Sửa lỗi xuất video hỏng ở bước dựng tiếng khi máy ít RAM",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v1.9.0/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "1.9.0",
+   "ngay": "15/12/2026",
+   "thay_doi": [
+    "Đường neon sáng và Sáng toà nhà bám sát vật hơn, viền ôm theo cả người đang cử động và đi theo Zoom nhấn",
+    "Thẻ chú thích có ảnh và Ghim vàng 3D dùng được lại với mọi kiểu vẽ",
+    "Motion graphic (trước là mục Mẫu): 73 mẫu cảnh động làm sẵn gồm chữ, bảng số liệu, biểu đồ, hình minh hoạ, tài chính; 5 kiểu nền, chuyển động mượt hơn",
+    "Chưa có ảnh, video minh hoạ cho video người nói: app chỉ cách chèn Motion graphic thay thế",
+    "Mới: ảnh 3D chuyển động kiểu sổ hồng, tự thêm chữ, đổi font, cỡ, màu, khung, góc xoay và nền",
+    "Sửa lỗi dự án có nhiều hiệu ứng bám theo không tự lưu được",
+    "Sửa lỗi xuất video hỏng ở bước dựng tiếng khi máy ít RAM"
+   ]
+  },
   {
    "ban": "1.8.1",
    "ngay": "15/12/2026",
@@ -301,5 +314,5 @@
    ]
   }
  ],
- "sha256": "da7d4ffbd2800fa61862e8e1238ad640f52745386c3532dc4bb23163f486817b"
+ "sha256": "9d175373b49e57e6146c90b78301b2aac8568b8ff27022e7a71e0d06843558a5"
 }
