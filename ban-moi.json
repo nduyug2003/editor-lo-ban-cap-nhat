@@ -1,8 +1,23 @@
 {
- "ban": "2.2.1",
- "ghi_chu": "Video bản đồ: mỗi khu đất chỉ còn MỘT đường viền (giữ đường ngoài), line sáng chạy trên đường đó; cảnh sau nói tiếp về khu cũ thì không vẽ lại viền từ đầu.; Bỏ khung trống: bảng thiếu số liệu hay ảnh thì không hiện; mẫu bảng lỗi thì hiện chữ thay vì khung đen.; Ảnh văn bản, quyết định, phụ lục giờ hiện như một bài báo: tiêu đề to dễ đọc và ảnh to, không còn trang chữ nhỏ.; Bỏ nút chọn hiệu ứng bản đồ: app tự kết hợp; video về Thủ Thiêm tự có sơ đồ phân khu, cầu, hầm.; Mục logo / liên hệ: chỉ cần nhập số điện thoại và tải file logo lên; logo hiện trên video bản đồ.",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.2.1/editor-lo-cap-nhat.zip",
+ "ban": "2.2.2",
+ "ghi_chu": "Khung chữ trên bản đồ không còn to mà trống: con số hiện thành thẻ số gọn, câu ngắn thành mẩu báo; cảnh có ảnh thì chữ thành tiêu đề bài báo, ảnh to bên dưới.; Video bản đồ bớt tĩnh: cứ khoảng 3-4 giây app tự thêm thẻ con số, thẻ từ khoá theo lời đọc hoặc vệt sáng quét qua khu đất.; Một nội dung chỉ hiện một khung, không lặp lại hai lần trong cùng cảnh.; Kho 3D thêm hơn 200 mẫu: cầu, nút giao, metro, hạ tầng, nhà ở, thương mại, tiện ích, thi công, phương tiện, ký hiệu bản đồ, tài chính, thời tiết, đời sống.",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.2.2/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "2.2.2",
+   "ngay": "18/12/2026",
+   "thay_doi": [
+    "Khung chữ trên bản đồ không còn to mà trống: con số hiện thành thẻ số gọn, câu ngắn thành mẩu báo; cảnh có ảnh thì chữ thành tiêu đề bài báo, ảnh to bên dưới.",
+    "Video bản đồ bớt tĩnh: cứ khoảng 3-4 giây app tự thêm thẻ con số, thẻ từ khoá theo lời đọc hoặc vệt sáng quét qua khu đất.",
+    "Một nội dung chỉ hiện một khung, không lặp lại hai lần trong cùng cảnh.",
+    "Kho 3D thêm hơn 200 mẫu: cầu, nút giao, metro, hạ tầng, nhà ở, thương mại, tiện ích, thi công, phương tiện, ký hiệu bản đồ, tài chính, thời tiết, đời sống.",
+    "Phối cảnh dự án dựng sẵn: Thủ Thiêm tương lai, phân khu 2C, trung tâm tài chính, trung tâm hành chính mới, Sala, Empire City, Metropole, Eco Smart City, Vinhomes Saigon Park, Vinhomes Green Paradise.",
+    "App lưu sẵn toạ độ các dự án Thủ Thiêm, Vinhomes Saigon Park, Vinhomes Green Paradise, AI không phải tìm lại.",
+    "Bước dựng và đọc tư liệu hiện % tiến độ, thời gian đã chạy và dự tính còn lại.",
+    "Tiết kiệm token: gửi ảnh gộp, cắt bớt tài liệu thừa, chỉ soát lại khi có lỗi thật. Bảng AI ghi rõ mỗi video tốn khoảng 10% hạn mức 5 giờ trên gói AI trả phí và đo % trên tài khoản của bạn.",
+    "AI trên máy: đổi sang Qwen 3.5, đọc được tài liệu dài hơn, hết lỗi prompt quá dài."
+   ]
+  },
   {
    "ban": "2.2.1",
    "ngay": "18/12/2026",
@@ -372,5 +387,5 @@
    ]
   }
  ],
- "sha256": "5ac4f5fb36b32bacd30752d4310e271561e3721b18fa2e3770b59a69b5fc5cfe"
+ "sha256": "80170d9f5cc88b331b36b909fdbb93c155fd21b7942db6f870087ee2863731d7"
 }
