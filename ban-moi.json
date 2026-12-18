@@ -1,8 +1,19 @@
 {
- "ban": "2.2.0",
- "ghi_chu": "Video bản đồ mặc định không cần giọng cho dự án mới. Tự căn chữ theo kịch bản và khôi phục mốc bị thiếu.; Bản đồ ưu tiên ranh từ hồ sơ và ảnh đã gửi. App so với ảnh vệ tinh, tìm thêm nguồn khi thiếu, lọc ghim trùng và hỗ trợ nhập ranh KML, GeoJSON, CSV theo WGS84.; Thêm ranh minh họa khu 2C Thủ Thiêm và phân biệt với khu lõi tài chính. Kiểm tra lại ranh trên bản đồ trước khi dựng.; Thêm hiệu ứng Thủ Thiêm với màu phân khu, mã khu bám bản đồ, đường sáng, nhấn cầu và chuyển cảnh êm.; Phối cảnh 3D cho phép tải tư liệu theo từng công trình và chọn câu để chèn.; Tự tìm giùm kiểm tra cả tệp và liên kết có sẵn, thử thêm từ khóa, báo nguồn và lỗi từng mục.",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.2.0/editor-lo-cap-nhat.zip",
+ "ban": "2.2.1",
+ "ghi_chu": "Video bản đồ: mỗi khu đất chỉ còn MỘT đường viền (giữ đường ngoài), line sáng chạy trên đường đó; cảnh sau nói tiếp về khu cũ thì không vẽ lại viền từ đầu.; Bỏ khung trống: bảng thiếu số liệu hay ảnh thì không hiện; mẫu bảng lỗi thì hiện chữ thay vì khung đen.; Ảnh văn bản, quyết định, phụ lục giờ hiện như một bài báo: tiêu đề to dễ đọc và ảnh to, không còn trang chữ nhỏ.; Bỏ nút chọn hiệu ứng bản đồ: app tự kết hợp; video về Thủ Thiêm tự có sơ đồ phân khu, cầu, hầm.; Mục logo / liên hệ: chỉ cần nhập số điện thoại và tải file logo lên; logo hiện trên video bản đồ.",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.2.1/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "2.2.1",
+   "ngay": "18/12/2026",
+   "thay_doi": [
+    "Video bản đồ: mỗi khu đất chỉ còn MỘT đường viền (giữ đường ngoài), line sáng chạy trên đường đó; cảnh sau nói tiếp về khu cũ thì không vẽ lại viền từ đầu.",
+    "Bỏ khung trống: bảng thiếu số liệu hay ảnh thì không hiện; mẫu bảng lỗi thì hiện chữ thay vì khung đen.",
+    "Ảnh văn bản, quyết định, phụ lục giờ hiện như một bài báo: tiêu đề to dễ đọc và ảnh to, không còn trang chữ nhỏ.",
+    "Bỏ nút chọn hiệu ứng bản đồ: app tự kết hợp; video về Thủ Thiêm tự có sơ đồ phân khu, cầu, hầm.",
+    "Mục logo / liên hệ: chỉ cần nhập số điện thoại và tải file logo lên; logo hiện trên video bản đồ."
+   ]
+  },
   {
    "ban": "2.2.0",
    "ngay": "18/12/2026",
@@ -361,5 +372,5 @@
    ]
   }
  ],
- "sha256": "8a4d0ff8ea50eef7ef4145c35c88c9ed7860d4ca164d2c6b64c98fe3fac9656b"
+ "sha256": "5ac4f5fb36b32bacd30752d4310e271561e3721b18fa2e3770b59a69b5fc5cfe"
 }
