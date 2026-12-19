@@ -1,8 +1,18 @@
 {
- "ban": "2.2.2",
- "ghi_chu": "Khung chữ trên bản đồ không còn to mà trống: con số hiện thành thẻ số gọn, câu ngắn thành mẩu báo; cảnh có ảnh thì chữ thành tiêu đề bài báo, ảnh to bên dưới.; Video bản đồ bớt tĩnh: cứ khoảng 3-4 giây app tự thêm thẻ con số, thẻ từ khoá theo lời đọc hoặc vệt sáng quét qua khu đất.; Một nội dung chỉ hiện một khung, không lặp lại hai lần trong cùng cảnh.; Kho 3D thêm hơn 200 mẫu: cầu, nút giao, metro, hạ tầng, nhà ở, thương mại, tiện ích, thi công, phương tiện, ký hiệu bản đồ, tài chính, thời tiết, đời sống.",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.2.2/editor-lo-cap-nhat.zip",
+ "ban": "2.2.3",
+ "ghi_chu": "Studio: danh s?ch M? h?nh 3D hi?n l?i 61 to? nh?, chung c? (nh?m To? nh?); th?m m?u m?i kh?ng l?m m?t m?u c?.; Studio: r? chu?t l?n m?c trong danh s?ch M? h?nh v? Ki?u khung l? m?n h?nh ??i theo ngay ?? xem tr??c, r?i chu?t th? tr? l?i, b?m m?i ch?n; c? ? t?m nhanh.; B? ph?i c?nh Vinhomes Saigon Park v? Vinhomes Green Paradise kh?i kho 3D.; Th? s? t? ??ng kh?ng c?n ??c sai khi con s? b? ng?t gi?a 2 d?ng ph? ??; c?nh ?? c? th? s? ho?c th? k?t th? kh?ng th?m th? t? ??ng.",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.2.3/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "2.2.3",
+   "ngay": "19/12/2026",
+   "thay_doi": [
+    "Studio: danh s?ch M? h?nh 3D hi?n l?i 61 to? nh?, chung c? (nh?m To? nh?); th?m m?u m?i kh?ng l?m m?t m?u c?.",
+    "Studio: r? chu?t l?n m?c trong danh s?ch M? h?nh v? Ki?u khung l? m?n h?nh ??i theo ngay ?? xem tr??c, r?i chu?t th? tr? l?i, b?m m?i ch?n; c? ? t?m nhanh.",
+    "B? ph?i c?nh Vinhomes Saigon Park v? Vinhomes Green Paradise kh?i kho 3D.",
+    "Th? s? t? ??ng kh?ng c?n ??c sai khi con s? b? ng?t gi?a 2 d?ng ph? ??; c?nh ?? c? th? s? ho?c th? k?t th? kh?ng th?m th? t? ??ng."
+   ]
+  },
   {
    "ban": "2.2.2",
    "ngay": "18/12/2026",
@@ -387,5 +397,5 @@
    ]
   }
  ],
- "sha256": "80170d9f5cc88b331b36b909fdbb93c155fd21b7942db6f870087ee2863731d7"
+ "sha256": "9eca714d9618f2dbff5a004ed890d5b1b62fe6e287db5f444c5fc61ea2c9ac65"
 }
