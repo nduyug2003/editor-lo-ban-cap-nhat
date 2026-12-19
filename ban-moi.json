@@ -1,8 +1,18 @@
 {
- "ban": "2.2.3",
- "ghi_chu": "Studio: danh s?ch M? h?nh 3D hi?n l?i 61 to? nh?, chung c? (nh?m To? nh?); th?m m?u m?i kh?ng l?m m?t m?u c?.; Studio: r? chu?t l?n m?c trong danh s?ch M? h?nh v? Ki?u khung l? m?n h?nh ??i theo ngay ?? xem tr??c, r?i chu?t th? tr? l?i, b?m m?i ch?n; c? ? t?m nhanh.; B? ph?i c?nh Vinhomes Saigon Park v? Vinhomes Green Paradise kh?i kho 3D.; Th? s? t? ??ng kh?ng c?n ??c sai khi con s? b? ng?t gi?a 2 d?ng ph? ??; c?nh ?? c? th? s? ho?c th? k?t th? kh?ng th?m th? t? ??ng.",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.2.3/editor-lo-cap-nhat.zip",
+ "ban": "2.2.4",
+ "ghi_chu": "Thẻ ảnh trên bản đồ có khung mới sang trọng: viền vàng ánh kim bo góc, nền kính mờ, tên dự án chữ vàng không chân, ánh vàng quét qua.; Phối cảnh 3D Trung tâm hành chính mới TP.HCM dựng theo phương án công bố: khối cong xếp tầng kính xanh lam trắng, quốc huy, hồ bán nguyệt có đảo, hội trường mái trắng.; Phối cảnh 3D Empire City, Metropole, Sala, trung tâm tài chính, phân khu 2C làm lại chi tiết hơn: kính xanh, lam trắng, giật cấp, vườn mái.; Nhãn tên trên phối cảnh 3D tự dài theo chữ, không còn bị mất chữ.",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.2.4/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "2.2.4",
+   "ngay": "19/12/2026",
+   "thay_doi": [
+    "Thẻ ảnh trên bản đồ có khung mới sang trọng: viền vàng ánh kim bo góc, nền kính mờ, tên dự án chữ vàng không chân, ánh vàng quét qua.",
+    "Phối cảnh 3D Trung tâm hành chính mới TP.HCM dựng theo phương án công bố: khối cong xếp tầng kính xanh lam trắng, quốc huy, hồ bán nguyệt có đảo, hội trường mái trắng.",
+    "Phối cảnh 3D Empire City, Metropole, Sala, trung tâm tài chính, phân khu 2C làm lại chi tiết hơn: kính xanh, lam trắng, giật cấp, vườn mái.",
+    "Nhãn tên trên phối cảnh 3D tự dài theo chữ, không còn bị mất chữ."
+   ]
+  },
   {
    "ban": "2.2.3",
    "ngay": "19/12/2026",
@@ -397,5 +407,5 @@
    ]
   }
  ],
- "sha256": "9eca714d9618f2dbff5a004ed890d5b1b62fe6e287db5f444c5fc61ea2c9ac65"
+ "sha256": "8b0a4fa52998541485d3cac7d86f023351c2e53304eca8549e85431cfaf24255"
 }
