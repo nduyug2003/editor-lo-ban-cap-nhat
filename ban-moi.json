@@ -1,8 +1,21 @@
 {
- "ban": "2.2.5",
- "ghi_chu": "Studio có thẻ 3D: xem ảnh 334 mẫu (công trình, tiền, vàng, pháp lý, con người...), tìm theo tên hoặc nhóm, bấm là thêm mô hình 3D vào video.; Bước Kế hoạch của video bản đồ có mục Hiệu ứng bản đồ: xem hình 116 hiệu ứng, bấm chọn cái muốn có, AI đưa vào câu hợp nhất khi dựng.",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.2.5/editor-lo-cap-nhat.zip",
+ "ban": "2.3.0",
+ "ghi_chu": "Nút Đăng nhập đổi tên thành Model AI, có thêm thẻ Khoá API: dán khoá DeepSeek, Gemini API, OpenRouter, OpenAI, Claude API hoặc Qwen để dùng AI trả theo lượt, chọn được model, xem số token đã dùng trong tháng.; Dùng ChatGPT tốn ít token hơn khoảng một nửa: app gọi gọn, việc nhẹ (xem ảnh, phân loại) dùng model nhanh.; Bước Kế hoạch có thêm thẻ Mô hình 3D (273 mẫu tiền, vàng, pháp lý, con người...) cạnh Hiệu ứng: bấm chọn, AI đặt vào câu hợp nhất.; Video bản đồ thoáng hơn: mỗi lúc chỉ 1 khung lớn (bảng, ảnh, câu hỏi hoặc vật 3D), mỗi cảnh tối đa 1 vật 3D, không còn chồng lên nhau.; Video bản đồ dùng nhiều loại hiệu ứng xen kẽ hơn để nhịp không chán, và không còn lấy ảnh giấy tờ, trang văn bản làm hình minh hoạ.; Gói tải về được làm rối mã để bảo vệ bản quyền.; App gửi thống kê ẩn danh 1 lần mỗi ngày (mã máy đã mã hoá, phiên bản) để đếm số người dùng.",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.3.0/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "2.3.0",
+   "ngay": "21/12/2026",
+   "thay_doi": [
+    "Nút Đăng nhập đổi tên thành Model AI, có thêm thẻ Khoá API: dán khoá DeepSeek, Gemini API, OpenRouter, OpenAI, Claude API hoặc Qwen để dùng AI trả theo lượt, chọn được model, xem số token đã dùng trong tháng.",
+    "Dùng ChatGPT tốn ít token hơn khoảng một nửa: app gọi gọn, việc nhẹ (xem ảnh, phân loại) dùng model nhanh.",
+    "Bước Kế hoạch có thêm thẻ Mô hình 3D (273 mẫu tiền, vàng, pháp lý, con người...) cạnh Hiệu ứng: bấm chọn, AI đặt vào câu hợp nhất.",
+    "Video bản đồ thoáng hơn: mỗi lúc chỉ 1 khung lớn (bảng, ảnh, câu hỏi hoặc vật 3D), mỗi cảnh tối đa 1 vật 3D, không còn chồng lên nhau.",
+    "Video bản đồ dùng nhiều loại hiệu ứng xen kẽ hơn để nhịp không chán, và không còn lấy ảnh giấy tờ, trang văn bản làm hình minh hoạ.",
+    "Gói tải về được làm rối mã để bảo vệ bản quyền.",
+    "App gửi thống kê ẩn danh 1 lần mỗi ngày (mã máy đã mã hoá, phiên bản) để đếm số người dùng."
+   ]
+  },
   {
    "ban": "2.2.5",
    "ngay": "20/12/2026",
@@ -369,5 +382,5 @@
    ]
   }
  ],
- "sha256": "1ff63e1731d6a2f5efe825df510bd019e8f996ad620ff7cb22463dadbdc4cca9"
+ "sha256": "85ab606d947e995dd3a491ec776645b204791de3a3cf81137cf1d5ae5bf28ecb"
 }
