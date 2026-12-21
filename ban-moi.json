@@ -1,8 +1,15 @@
 {
- "ban": "2.3.0",
- "ghi_chu": "Nút Đăng nhập đổi tên thành Model AI, có thêm thẻ Khoá API: dán khoá DeepSeek, Gemini API, OpenRouter, OpenAI, Claude API hoặc Qwen để dùng AI trả theo lượt, chọn được model, xem số token đã dùng trong tháng.; Dùng ChatGPT tốn ít token hơn khoảng một nửa: app gọi gọn, việc nhẹ (xem ảnh, phân loại) dùng model nhanh.; Bước Kế hoạch có thêm thẻ Mô hình 3D (273 mẫu tiền, vàng, pháp lý, con người...) cạnh Hiệu ứng: bấm chọn, AI đặt vào câu hợp nhất.; Video bản đồ thoáng hơn: mỗi lúc chỉ 1 khung lớn (bảng, ảnh, câu hỏi hoặc vật 3D), mỗi cảnh tối đa 1 vật 3D, không còn chồng lên nhau.; Video bản đồ dùng nhiều loại hiệu ứng xen kẽ hơn để nhịp không chán, và không còn lấy ảnh giấy tờ, trang văn bản làm hình minh hoạ.; Gói tải về được làm rối mã để bảo vệ bản quyền.; App gửi thống kê ẩn danh 1 lần mỗi ngày (mã máy đã mã hoá, phiên bản) để đếm số người dùng.",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.3.0/editor-lo-cap-nhat.zip",
+ "ban": "2.3.1",
+ "ghi_chu": "App bắt đầu gửi thống kê ẩn danh 1 lần mỗi ngày để đếm số người dùng. Mọi tính năng khác giữ nguyên như 2.3.0.",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.3.1/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "2.3.1",
+   "ngay": "21/12/2026",
+   "thay_doi": [
+    "App bắt đầu gửi thống kê ẩn danh 1 lần mỗi ngày để đếm số người dùng. Mọi tính năng khác giữ nguyên như 2.3.0."
+   ]
+  },
   {
    "ban": "2.3.0",
    "ngay": "21/12/2026",
@@ -382,5 +389,5 @@
    ]
   }
  ],
- "sha256": "85ab606d947e995dd3a491ec776645b204791de3a3cf81137cf1d5ae5bf28ecb"
+ "sha256": "11aebb7b832e2ce0d023190a5b872f2cbfd257cc8b96b0139d6bab3e3d6dae8c"
 }
