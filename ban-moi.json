@@ -1,8 +1,18 @@
 {
- "ban": "2.4.1",
- "ghi_chu": "Trang đầu có thẻ mã QR nhóm Zalo Hỗ Trợ App Dựng Đi luôn hiện sẵn, và nút Cộng đồng trên thanh đầu: quét vào nhóm để được hỗ trợ nhanh và gửi feedback.; Trợ Lý Lẹ hay hỏi thăm bạn hơn và nhắc góp ý cho app.; Khung Góp ý cũng có mã QR nhóm Zalo, đổi nốt chữ Editor Lỏ còn sót.; Logo Dựng Đi! có vệt sáng lướt và lấp lánh; Trợ Lý Lẹ có quầng vàng, nhún thở, bật nảy khi đổi mặt và sao lấp lánh.",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.4.1/editor-lo-cap-nhat.zip",
+ "ban": "2.4.2",
+ "ghi_chu": "Có Cẩm nang hướng dẫn sử dụng và Hướng dẫn cài (Windows, Mac) dạng slide: bấm nút ở chân trang để mở.; Thêm Muse AI (Meta) vào mục Khoá API.; Sửa logo Studio bị vỡ ảnh, đổi nốt chữ Editor Lỏ còn sót thành Dựng Đi.; Sửa lỗi thống kê số người dùng không gửi được.",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.4.2/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "2.4.2",
+   "ngay": "22/12/2026",
+   "thay_doi": [
+    "Có Cẩm nang hướng dẫn sử dụng và Hướng dẫn cài (Windows, Mac) dạng slide: bấm nút ở chân trang để mở.",
+    "Thêm Muse AI (Meta) vào mục Khoá API.",
+    "Sửa logo Studio bị vỡ ảnh, đổi nốt chữ Editor Lỏ còn sót thành Dựng Đi.",
+    "Sửa lỗi thống kê số người dùng không gửi được."
+   ]
+  },
   {
    "ban": "2.4.1",
    "ngay": "22/12/2026",
@@ -401,5 +411,5 @@
    ]
   }
  ],
- "sha256": "5e9c0f05f9e7fa168efcef4e447ebdd7089a133e7d413701575df45484fb2bf8"
+ "sha256": "30d87f2d124b3883aff217f36d04c4bf0f686dd2b9c7a605a3b1ecbed3347d19"
 }
