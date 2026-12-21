@@ -1,0 +1,60 @@
+# Đóng file cài Mac .dmg có sẵn mọi thứ (Node, Python, ffmpeg, thư viện, trình duyệt dựng) cho chip Apple và Intel.
+# Chạy trên máy Mac của GitHub mỗi khi có bản phát hành mới (hoặc bấm Run workflow), rồi gắn 2 file .dmg vào bản phát hành mới nhất.
+# Bản gốc nằm ở Drive: App Editor Lỏ/3. Đóng gói và phát hành/mac/mac-dmg.yml
+name: Mac dmg
+on:
+  release: { types: [published] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: mac-dmg, cancel-in-progress: true }
+jobs:
+  dmg:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { may: macos-15, ten: Dung-Di-Mac-ChipApple.dmg }
+          - { may: macos-15-intel, ten: Dung-Di-Mac-Intel.dmg }
+    runs-on: ${{ matrix.may }}
+    timeout-minutes: 120
+    env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
+    steps:
+      - name: Tải code bản mới nhất vào ~/EditorLo
+        run: |
+          ZIP=$(curl -fsL "https://raw.githubusercontent.com/$R/main/ban-moi.json" | python3 -c "import json,sys;print(json.load(sys.stdin)['zip'])")
+          mkdir -p ~/EditorLo && curl -fL --retry 3 -o /tmp/goi.zip "$ZIP" && unzip -q -o /tmp/goi.zip -d ~/EditorLo
+          test -f ~/EditorLo/mac/chay.sh
+      - name: Cài môi trường chạy (giống máy khách lần đầu)
+        run: /bin/bash ~/EditorLo/mac/chay.sh --cai
+      - name: Gói lại thành Dựng Đi.app + .dmg
+        run: |
+          set -e
+          G=~/EditorLo; rm -rf "$G/_may/tam-cai" "$G/_may/cai-dat.command"; echo "$G" > "$G/_may/goc-build"
+          W=$(mktemp -d); TAG=$(gh release view --repo "$R" --json tagName -q .tagName)
+          gh release download "$TAG" --repo "$R" -p EditorLo-Mac.zip -D "$W" && (cd "$W" && unzip -q EditorLo-Mac.zip)
+          APP=$(find "$W" -maxdepth 2 -name "*.app" | head -1); test -n "$APP"
+          tar -cf "$APP/Contents/Resources/goi.tar" -C "$G" .
+          cat > "$APP/Contents/MacOS/EditorLo" <<'EOF'
+          #!/bin/bash
+          # Dựng Đi.app (bản .dmg đóng sẵn): lần đầu bung gói có sẵn vào ~/EditorLo, sau đó chạy ~/EditorLo/mac/chay.sh như bản thường.
+          GOC="$HOME/EditorLo"; RS="$(cd "$(dirname "$0")/../Resources" && pwd)"
+          hop() { osascript -e "display dialog \"$1\" with title \"Dựng Đi\" buttons {\"OK\"} default button 1" >/dev/null 2>&1; }
+          if [ ! -f "$GOC/_may/san-sang" ] && [ -f "$RS/goi.tar" ]; then
+            osascript -e 'display notification "Đang chuẩn bị Dựng Đi lần đầu, khoảng 1 phút..." with title "Dựng Đi"' >/dev/null 2>&1
+            mkdir -p "$GOC" && tar -xf "$RS/goi.tar" -C "$GOC" || { hop "Ổ đĩa không đủ chỗ hoặc không ghi được vào thư mục EditorLo. Dọn bớt ổ đĩa rồi mở lại."; exit 1; }
+            CU=$(cat "$GOC/_may/goc-build" 2>/dev/null)
+            if [ -n "$CU" ] && [ "$CU" != "$GOC" ]; then   # gói làm trên máy khác: đổi đường dẫn cũ sang thư mục của máy này
+              find "$GOC/_runtime" -type l | while read -r l; do t=$(readlink "$l"); case "$t" in "$CU"*) ln -sfn "$GOC${t#"$CU"}" "$l";; esac; done
+              grep -rlI "$CU" "$GOC/_runtime/python/bin" "$GOC/_runtime/python/pyvenv.cfg" 2>/dev/null | while read -r f; do sed -i '' "s#$CU#$GOC#g" "$f"; done
+              echo "$GOC" > "$GOC/_may/goc-build"
+            fi
+          fi
+          exec /bin/bash "$GOC/mac/chay.sh"
+          EOF
+          sed -i '' 's/^          //' "$APP/Contents/MacOS/EditorLo"; chmod +x "$APP/Contents/MacOS/EditorLo"
+          codesign -s - -f --deep "$APP" || true
+          D=$(mktemp -d); cp -R "$APP" "$D/"; ln -s /Applications "$D/Applications"
+          printf 'KÉO "Dựng Đi" VÀO THƯ MỤC Applications, rồi mở từ Launchpad.\nLần đầu Mac chặn: vào Cài đặt hệ thống > Quyền riêng tư & Bảo mật > bấm "Vẫn mở".\n' > "$D/Đọc trước khi cài.txt"
+          hdiutil create -volname "Dựng Đi" -srcfolder "$D" -format ULMO -ov "$W/${{ matrix.ten }}"
+          ls -la "$W/${{ matrix.ten }}"
+          gh release upload "$TAG" "$W/${{ matrix.ten }}" --repo "$R" --clobber
