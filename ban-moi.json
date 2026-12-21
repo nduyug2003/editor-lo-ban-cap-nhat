@@ -1,8 +1,15 @@
 {
- "ban": "2.4.2",
- "ghi_chu": "Có Cẩm nang hướng dẫn sử dụng và Hướng dẫn cài (Windows, Mac) dạng slide: bấm nút ở chân trang để mở.; Thêm Muse AI (Meta) vào mục Khoá API.; Sửa logo Studio bị vỡ ảnh, đổi nốt chữ Editor Lỏ còn sót thành Dựng Đi.; Sửa lỗi thống kê số người dùng không gửi được.",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.4.2/editor-lo-cap-nhat.zip",
+ "ban": "2.4.3",
+ "ghi_chu": "Sửa nút Cẩm nang và Hướng dẫn cài ở chân trang không mở được.",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.4.3/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "2.4.3",
+   "ngay": "22/12/2026",
+   "thay_doi": [
+    "Sửa nút Cẩm nang và Hướng dẫn cài ở chân trang không mở được."
+   ]
+  },
   {
    "ban": "2.4.2",
    "ngay": "22/12/2026",
@@ -411,5 +418,5 @@
    ]
   }
  ],
- "sha256": "30d87f2d124b3883aff217f36d04c4bf0f686dd2b9c7a605a3b1ecbed3347d19"
+ "sha256": "f7a88b138a46d4ad0961d541812ca5a9c1c79fedf5fdd400d6f21255ab34d15b"
 }
