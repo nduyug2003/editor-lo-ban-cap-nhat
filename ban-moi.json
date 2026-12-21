@@ -1,8 +1,18 @@
 {
- "ban": "2.4.0",
- "ghi_chu": "App đổi tên thành Dựng Đi: logo, biểu tượng, lối tắt trên Desktop và Start, chữ trong app và Studio đều theo nhận diện mới.; Trợ lý góc phải giờ là Trợ Lý Lẹ, chữ Đ biết đi với 13 biểu cảm: kéo đi thì đổi mặt liên tục, chọc nhiều thì giận dỗi, khóc, xỉu, bỏ lâu thì ngủ gật.; Thanh đầu có logo Dựng Đi! và dòng Lười edit? Để Dựng Đi lo!",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.4.0/editor-lo-cap-nhat.zip",
+ "ban": "2.4.1",
+ "ghi_chu": "Trang đầu có thẻ mã QR nhóm Zalo Hỗ Trợ App Dựng Đi luôn hiện sẵn, và nút Cộng đồng trên thanh đầu: quét vào nhóm để được hỗ trợ nhanh và gửi feedback.; Trợ Lý Lẹ hay hỏi thăm bạn hơn và nhắc góp ý cho app.; Khung Góp ý cũng có mã QR nhóm Zalo, đổi nốt chữ Editor Lỏ còn sót.; Logo Dựng Đi! có vệt sáng lướt và lấp lánh; Trợ Lý Lẹ có quầng vàng, nhún thở, bật nảy khi đổi mặt và sao lấp lánh.",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.4.1/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "2.4.1",
+   "ngay": "22/12/2026",
+   "thay_doi": [
+    "Trang đầu có thẻ mã QR nhóm Zalo Hỗ Trợ App Dựng Đi luôn hiện sẵn, và nút Cộng đồng trên thanh đầu: quét vào nhóm để được hỗ trợ nhanh và gửi feedback.",
+    "Trợ Lý Lẹ hay hỏi thăm bạn hơn và nhắc góp ý cho app.",
+    "Khung Góp ý cũng có mã QR nhóm Zalo, đổi nốt chữ Editor Lỏ còn sót.",
+    "Logo Dựng Đi! có vệt sáng lướt và lấp lánh; Trợ Lý Lẹ có quầng vàng, nhún thở, bật nảy khi đổi mặt và sao lấp lánh."
+   ]
+  },
   {
    "ban": "2.4.0",
    "ngay": "22/12/2026",
@@ -391,5 +401,5 @@
    ]
   }
  ],
- "sha256": "50989c661f4fce62f04fe5d3c62a976e99924c098106debcdb532822c6dcc7db"
+ "sha256": "5e9c0f05f9e7fa168efcef4e447ebdd7089a133e7d413701575df45484fb2bf8"
 }
