@@ -1,13 +1,15 @@
 {
- "ban": "2.3.1",
- "ghi_chu": "App bắt đầu gửi thống kê ẩn danh 1 lần mỗi ngày để đếm số người dùng. Mọi tính năng khác giữ nguyên như 2.3.0.",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.3.1/editor-lo-cap-nhat.zip",
+ "ban": "2.4.0",
+ "ghi_chu": "App đổi tên thành Dựng Đi: logo, biểu tượng, lối tắt trên Desktop và Start, chữ trong app và Studio đều theo nhận diện mới.; Trợ lý góc phải giờ là Trợ Lý Lẹ, chữ Đ biết đi với 13 biểu cảm: kéo đi thì đổi mặt liên tục, chọc nhiều thì giận dỗi, khóc, xỉu, bỏ lâu thì ngủ gật.; Thanh đầu có logo Dựng Đi! và dòng Lười edit? Để Dựng Đi lo!",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.4.0/editor-lo-cap-nhat.zip",
  "lich_su": [
   {
-   "ban": "2.3.1",
-   "ngay": "21/12/2026",
+   "ban": "2.4.0",
+   "ngay": "22/12/2026",
    "thay_doi": [
-    "App bắt đầu gửi thống kê ẩn danh 1 lần mỗi ngày để đếm số người dùng. Mọi tính năng khác giữ nguyên như 2.3.0."
+    "App đổi tên thành Dựng Đi: logo, biểu tượng, lối tắt trên Desktop và Start, chữ trong app và Studio đều theo nhận diện mới.",
+    "Trợ lý góc phải giờ là Trợ Lý Lẹ, chữ Đ biết đi với 13 biểu cảm: kéo đi thì đổi mặt liên tục, chọc nhiều thì giận dỗi, khóc, xỉu, bỏ lâu thì ngủ gật.",
+    "Thanh đầu có logo Dựng Đi! và dòng Lười edit? Để Dựng Đi lo!"
    ]
   },
   {
@@ -389,5 +391,5 @@
    ]
   }
  ],
- "sha256": "11aebb7b832e2ce0d023190a5b872f2cbfd257cc8b96b0139d6bab3e3d6dae8c"
+ "sha256": "50989c661f4fce62f04fe5d3c62a976e99924c098106debcdb532822c6dcc7db"
 }
