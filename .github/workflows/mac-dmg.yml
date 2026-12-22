@@ -40,14 +40,18 @@ jobs:
           W=$(mktemp -d)
           gh release download "$TAG" --repo "$R" -p EditorLo-Mac.zip -D "$W" && (cd "$W" && unzip -q EditorLo-Mac.zip)
           APP=$(find "$W" -maxdepth 2 -name "*.app" | head -1); test -n "$APP"
-          tar -cf "$APP/Contents/Resources/goi.tar" -C "$G" .
+          tar -cf "$APP/Contents/Resources/goi.tar" -C "$G" .; echo "${TAG#v}" > "$APP/Contents/Resources/ban"
           cat > "$APP/Contents/MacOS/EditorLo" <<'EOF'
           #!/bin/bash
           # Dựng Đi.app (bản .dmg đóng sẵn): lần đầu bung gói có sẵn vào ~/EditorLo, sau đó chạy ~/EditorLo/mac/chay.sh như bản thường.
           GOC="$HOME/EditorLo"; RS="$(cd "$(dirname "$0")/../Resources" && pwd)"
           hop() { osascript -e "display dialog \"$1\" with title \"Dựng Đi\" buttons {\"OK\"} default button 1" >/dev/null 2>&1; }
           # bản .dmg cũ có Python hỏng (thiếu numpy): bung lại gói, video của khách không nằm trong gói nên giữ nguyên
-          if { [ ! -f "$GOC/_may/san-sang" ] || ! "$GOC/_runtime/python/bin/python3" -c "import numpy" 2>/dev/null; } && [ -f "$RS/goi.tar" ]; then
+          # cài đè .dmg mới lên máy đã có app: cũng bung, vì nút Cập nhật tới 2.5.0 trên Mac chỉ đổi số bản mà không chép code. Máy đã lên bản cao hơn .dmg thì để yên.
+          BAN=$(cat "$RS/ban"); DIA=$(sed -n 's/.*"ban": *"\([^"]*\)".*/\1/p' "$GOC/cap-nhat.json" 2>/dev/null | head -1); DE=""
+          [ "$(cat "$GOC/_may/ban-dmg" 2>/dev/null)" = "$BAN" ] || [ "$(printf '%s\n%s\n' "$DIA" "$BAN" | sort -V | tail -1)" != "$BAN" ] || DE=1
+          if { [ -n "$DE" ] || [ ! -f "$GOC/_may/san-sang" ] || ! "$GOC/_runtime/python/bin/python3" -c "import numpy" 2>/dev/null; } && [ -f "$RS/goi.tar" ]; then
+            pkill -f "$GOC/edit-bds-map-test/server.mjs"   # máy chủ bản cũ còn chạy ngầm thì cửa sổ mới vẫn hiện bản cũ
             [ ! -d "$GOC/_runtime/python" ] || rm -rf "$GOC/_runtime/python"
             osascript -e 'display notification "Đang chuẩn bị Dựng Đi lần đầu, khoảng 1 phút..." with title "Dựng Đi"' >/dev/null 2>&1
             mkdir -p "$GOC" && tar -xf "$RS/goi.tar" -C "$GOC" || { hop "Ổ đĩa không đủ chỗ hoặc không ghi được vào thư mục EditorLo. Dọn bớt ổ đĩa rồi mở lại."; exit 1; }
@@ -57,6 +61,7 @@ jobs:
               grep -rlI "$CU" "$GOC/_runtime/python/bin" "$GOC/_runtime/python/pyvenv.cfg" 2>/dev/null | while read -r f; do sed -i '' "s#$CU#$GOC#g" "$f"; done
               echo "$GOC" > "$GOC/_may/goc-build"
             fi
+            echo "$BAN" > "$GOC/_may/ban-dmg"
           fi
           exec /bin/bash "$GOC/mac/chay.sh"
           EOF
@@ -80,9 +85,10 @@ jobs:
           - { may: macos-15-intel, ten: Dung-Di-Mac-Intel.dmg }
     runs-on: ${{ matrix.may }}
     timeout-minutes: 90
-    env: { BAN_CU: v2.4.3 }   # bản đang công bố trước bản này
+    env: { BAN_CU: v2.4.3 }   # bản mà các máy Mac đang kẹt
     steps:
       - uses: actions/checkout@v4
+      - run: echo '0.0.0.0 dung-di-quan-ly.dungdi.workers.dev' | sudo tee -a /etc/hosts   # máy thử không báo lỗi về màn hình quản lý thật
       - uses: actions/download-artifact@v4
         with: { name: "${{ matrix.ten }}", path: "${{ runner.temp }}/dmg" }
       - name: Giả làm máy khách (không Python, Node riêng; thư mục nhà khác máy đóng gói)
@@ -165,8 +171,15 @@ jobs:
           for i in $(seq 60); do curl -fs http://localhost:5180/ >/dev/null && break; sleep 1; done; curl -fs http://localhost:5180/api/phien-ban
           export PATH="$HOME/EditorLo/_runtime/node/bin:$HOME/EditorLo/_runtime/ffmpeg:$PATH"
           node "$RUNNER_TEMP/chep.mjs" "$RUNNER_TEMP/noi.mp4" "khách zip"
-      - name: Khách bản cũ bấm Cập nhật trong app
-        run: bash kiem-mac/cap-nhat.sh /Users/Shared/khach-cu "$BAN_CU"
+      - name: Khách kẹt code 2.4.3 mà số bản đã là bản mới, cài đè .dmg
+        run: |
+          G="$HOME/EditorLo"; pkill -f edit-bds-map-test/server.mjs || true; sleep 3; rm -f "$G/_may/ban-dmg"
+          gh release download "$BAN_CU" --repo "$R" -p editor-lo-cap-nhat.zip -O "$RUNNER_TEMP/cu.zip"; unzip -q -o "$RUNNER_TEMP/cu.zip" -d "$G"; echo "{\"ban\":\"${TAG#v}\"}" > "$G/cap-nhat.json"
+          /bin/bash "$RUNNER_TEMP/mo.sh"
+          gh release download "$TAG" --repo "$R" -p editor-lo-cap-nhat.zip -O "$RUNNER_TEMP/moi.zip"; mkdir -p "$RUNNER_TEMP/moi"; unzip -q -o "$RUNNER_TEMP/moi.zip" -d "$RUNNER_TEMP/moi"
+          for f in server.mjs index.html editor.mjs; do cmp "$G/edit-bds-map-test/$f" "$RUNNER_TEMP/moi/edit-bds-map-test/$f"; done; ls -d "$G/Thử khách mới"
+      - name: Khách bấm Cập nhật trong app, so nội dung file
+        run: bash kiem-mac/cap-nhat.sh /Users/Shared/khach-cu
       - if: always()
         run: cat "$RUNNER_TEMP/app.txt" "/Users/Shared/khach-thu/EditorLo/_may/nhat-ky.txt" "/Users/Shared/khach-thu/EditorLo/_may/loi.txt" 2>/dev/null | tail -60
       - if: always()
@@ -186,6 +199,7 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+      - run: echo '0.0.0.0 dung-di-quan-ly.dungdi.workers.dev' | sudo tee -a /etc/hosts   # máy thử không báo lỗi về màn hình quản lý thật
       - uses: actions/download-artifact@v4
         with: { name: "${{ matrix.ten }}", path: "${{ runner.temp }}/dmg" }
       - name: Cài từ .dmg, mở app
