@@ -1,8 +1,35 @@
 {
- "ban": "2.4.3",
- "ghi_chu": "Sửa nút Cẩm nang và Hướng dẫn cài ở chân trang không mở được.",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.4.3/editor-lo-cap-nhat.zip",
+ "ban": "2.5.0",
+ "ghi_chu": "Sửa lỗi Windows dừng ở \"Làm clip bản đồ\" 20% (mklink, npx); Sửa lỗi tải 13 giọng Việt báo \"Errno 22 Invalid argument\"; Trả lại biểu tượng Dựng Đi ngoài Desktop và trong Start; Sửa đăng nhập ChatGPT, Claude, Gemini, khoá API; tên Windows có dấu cách vẫn đăng nhập được; AI Agent nhắn được ngay ở trang đầu, báo rõ khi không làm được; Thông báo lỗi không còn bị nút AI Agent che, đứng yên tới khi bạn tắt, có nút Chép lỗi để gửi hỗ trợ; Rời màn hình lúc đang lập kế hoạch: có thanh bấm để quay lại; Sửa lỗi máy Mac báo \"No module named 'numpy'\" ở bước Chép lời người nói; app tự cài lại phần thiếu khi phân tích; Sửa lỗi máy Mac cài mãi không xong, báo EACCES / EEXIST ở bước npm install; Phụ đề đúng chính tả hơn nhiều khi dùng AI trên máy (lần đầu tải thêm bộ nghe 1,6 GB); Sửa lỗi dừng ở bước \"Cắt và ghép lời nói\" trên Mac chip Apple (M1 trở lên); Đưa loại file nào vào cũng dựng được: ảnh HEIC, video iPhone HDR / 4K, ProRes, MTS, AVI, WMV, ghi âm AMR, WMA, tiếng nhiều kênh; file hỏng thì chỉ bỏ riêng file đó và báo tên; Đọc thêm tài liệu Word .doc, RTF, PowerPoint .pptx; Sửa làm ảnh thành cảnh 3D báo không đọc được ảnh khi thư mục có dấu (Windows); Bộ nghe tiếng Việt tải lỗi thì app tự thử lại và báo rõ lý do; Nút Model AI về lại hàng trên cùng khi cửa sổ hẹp; Thêm nút \"Donate duy trì app\": Trợ Lý Lẹ cầm mã QR ủng hộ; AI tận dụng tư liệu của bạn nhiều hơn: lấy cả ảnh trong brochure PDF, Word, PowerPoint, dùng được ảnh bảng giá, mặt bằng; bước Kế hoạch dựng hiện file nào chưa dùng, vì sao, và nút chèn thêm; Sửa lỗi video bản đồ dừng ở bước Chụp các cảnh để duyệt với câu \"Không đọc được file ho-so-….mp4\" trên máy yếu hoặc video dài: app chờ chuẩn bị xong video rồi mới chụp; Sửa lỗi \"Chưa tạo được giọng AI\": máy chủ giọng Microsoft hay ngắt thì app tự đọc lại từng đoạn, vẫn hỏng thì đọc tạm bằng giọng khác và báo rõ; thêm nút Thử lại; Sửa lỗi thiếu ctranslate2.dll trên máy Windows chưa có Visual C++: app mang sẵn thư viện cần dùng",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.5.0/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "2.5.0",
+   "ngay": "22/12/2026",
+   "thay_doi": [
+    "Sửa lỗi Windows dừng ở \"Làm clip bản đồ\" 20% (mklink, npx)",
+    "Sửa lỗi tải 13 giọng Việt báo \"Errno 22 Invalid argument\"",
+    "Trả lại biểu tượng Dựng Đi ngoài Desktop và trong Start",
+    "Sửa đăng nhập ChatGPT, Claude, Gemini, khoá API; tên Windows có dấu cách vẫn đăng nhập được",
+    "AI Agent nhắn được ngay ở trang đầu, báo rõ khi không làm được",
+    "Thông báo lỗi không còn bị nút AI Agent che, đứng yên tới khi bạn tắt, có nút Chép lỗi để gửi hỗ trợ",
+    "Rời màn hình lúc đang lập kế hoạch: có thanh bấm để quay lại",
+    "Sửa lỗi máy Mac báo \"No module named 'numpy'\" ở bước Chép lời người nói; app tự cài lại phần thiếu khi phân tích",
+    "Sửa lỗi máy Mac cài mãi không xong, báo EACCES / EEXIST ở bước npm install",
+    "Phụ đề đúng chính tả hơn nhiều khi dùng AI trên máy (lần đầu tải thêm bộ nghe 1,6 GB)",
+    "Sửa lỗi dừng ở bước \"Cắt và ghép lời nói\" trên Mac chip Apple (M1 trở lên)",
+    "Đưa loại file nào vào cũng dựng được: ảnh HEIC, video iPhone HDR / 4K, ProRes, MTS, AVI, WMV, ghi âm AMR, WMA, tiếng nhiều kênh; file hỏng thì chỉ bỏ riêng file đó và báo tên",
+    "Đọc thêm tài liệu Word .doc, RTF, PowerPoint .pptx",
+    "Sửa làm ảnh thành cảnh 3D báo không đọc được ảnh khi thư mục có dấu (Windows)",
+    "Bộ nghe tiếng Việt tải lỗi thì app tự thử lại và báo rõ lý do",
+    "Nút Model AI về lại hàng trên cùng khi cửa sổ hẹp",
+    "Thêm nút \"Donate duy trì app\": Trợ Lý Lẹ cầm mã QR ủng hộ",
+    "AI tận dụng tư liệu của bạn nhiều hơn: lấy cả ảnh trong brochure PDF, Word, PowerPoint, dùng được ảnh bảng giá, mặt bằng; bước Kế hoạch dựng hiện file nào chưa dùng, vì sao, và nút chèn thêm",
+    "Sửa lỗi video bản đồ dừng ở bước Chụp các cảnh để duyệt với câu \"Không đọc được file ho-so-….mp4\" trên máy yếu hoặc video dài: app chờ chuẩn bị xong video rồi mới chụp",
+    "Sửa lỗi \"Chưa tạo được giọng AI\": máy chủ giọng Microsoft hay ngắt thì app tự đọc lại từng đoạn, vẫn hỏng thì đọc tạm bằng giọng khác và báo rõ; thêm nút Thử lại",
+    "Sửa lỗi thiếu ctranslate2.dll trên máy Windows chưa có Visual C++: app mang sẵn thư viện cần dùng"
+   ]
+  },
   {
    "ban": "2.4.3",
    "ngay": "22/12/2026",
@@ -418,5 +445,5 @@
    ]
   }
  ],
- "sha256": "f7a88b138a46d4ad0961d541812ca5a9c1c79fedf5fdd400d6f21255ab34d15b"
+ "sha256": "6a7040471e98e89807d2adb48df42a93133495d4ac646d4baf4611e22663d5b1"
 }
