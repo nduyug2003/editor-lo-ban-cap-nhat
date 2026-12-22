@@ -1,8 +1,22 @@
 {
- "ban": "2.5.0",
- "ghi_chu": "Sửa lỗi Windows dừng ở \"Làm clip bản đồ\" 20% (mklink, npx); Sửa lỗi tải 13 giọng Việt báo \"Errno 22 Invalid argument\"; Trả lại biểu tượng Dựng Đi ngoài Desktop và trong Start; Sửa đăng nhập ChatGPT, Claude, Gemini, khoá API; tên Windows có dấu cách vẫn đăng nhập được; AI Agent nhắn được ngay ở trang đầu, báo rõ khi không làm được; Thông báo lỗi không còn bị nút AI Agent che, đứng yên tới khi bạn tắt, có nút Chép lỗi để gửi hỗ trợ; Rời màn hình lúc đang lập kế hoạch: có thanh bấm để quay lại; Sửa lỗi máy Mac báo \"No module named 'numpy'\" ở bước Chép lời người nói; app tự cài lại phần thiếu khi phân tích; Sửa lỗi máy Mac cài mãi không xong, báo EACCES / EEXIST ở bước npm install; Phụ đề đúng chính tả hơn nhiều khi dùng AI trên máy (lần đầu tải thêm bộ nghe 1,6 GB); Sửa lỗi dừng ở bước \"Cắt và ghép lời nói\" trên Mac chip Apple (M1 trở lên); Đưa loại file nào vào cũng dựng được: ảnh HEIC, video iPhone HDR / 4K, ProRes, MTS, AVI, WMV, ghi âm AMR, WMA, tiếng nhiều kênh; file hỏng thì chỉ bỏ riêng file đó và báo tên; Đọc thêm tài liệu Word .doc, RTF, PowerPoint .pptx; Sửa làm ảnh thành cảnh 3D báo không đọc được ảnh khi thư mục có dấu (Windows); Bộ nghe tiếng Việt tải lỗi thì app tự thử lại và báo rõ lý do; Nút Model AI về lại hàng trên cùng khi cửa sổ hẹp; Thêm nút \"Donate duy trì app\": Trợ Lý Lẹ cầm mã QR ủng hộ; AI tận dụng tư liệu của bạn nhiều hơn: lấy cả ảnh trong brochure PDF, Word, PowerPoint, dùng được ảnh bảng giá, mặt bằng; bước Kế hoạch dựng hiện file nào chưa dùng, vì sao, và nút chèn thêm; Sửa lỗi video bản đồ dừng ở bước Chụp các cảnh để duyệt với câu \"Không đọc được file ho-so-….mp4\" trên máy yếu hoặc video dài: app chờ chuẩn bị xong video rồi mới chụp; Sửa lỗi \"Chưa tạo được giọng AI\": máy chủ giọng Microsoft hay ngắt thì app tự đọc lại từng đoạn, vẫn hỏng thì đọc tạm bằng giọng khác và báo rõ; thêm nút Thử lại; Sửa lỗi thiếu ctranslate2.dll trên máy Windows chưa có Visual C++: app mang sẵn thư viện cần dùng",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.5.0/editor-lo-cap-nhat.zip",
+ "ban": "2.5.1",
+ "ghi_chu": "MÁY MAC: bản này phải cài lại 1 lần bằng file .dmg mới, nút Cập nhật ở bản cũ trên Mac không cài được. Từ 2.5.1 trở đi bấm Cập nhật là xong; App gặp lỗi giữa chừng thì tự đổi cách khác và làm tiếp: AI hỏng, chép lời hỏng, tải bản đồ hỏng hay xuất hỏng đều không đứng lại, chỉ ghi chú nhẹ; Sửa lỗi \"Chưa tạo được giọng AI\": giọng nam hỏng thì thay bằng giọng nam khác, giọng nữ thay bằng giọng nữ khác; Sửa lỗi video vệ tinh dừng ở bước Cắt và ghép lời nói, không bấm thử lại được; Bản đồ tìm đúng vị trí dự án khi địa chỉ ghi kèm tên đường, quận hoặc tỉnh cũ (Thủ Đức, Bình Dương, Đồng Nai...); App tự nhận ra video người nói khi không rõ file nào, không còn báo \"Chưa có video người nói\" rồi đứng lại; Có Mã hỗ trợ ở góc dưới bên trái: gửi mã này khi cần giúp, bên mình tìm ra máy và lỗi ngay; App gửi báo cáo lỗi ẩn danh để sửa nhanh hơn, không gửi video hay kịch bản",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.5.1/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "2.5.1",
+   "ngay": "23/12/2026",
+   "thay_doi": [
+    "MÁY MAC: bản này phải cài lại 1 lần bằng file .dmg mới, nút Cập nhật ở bản cũ trên Mac không cài được. Từ 2.5.1 trở đi bấm Cập nhật là xong",
+    "App gặp lỗi giữa chừng thì tự đổi cách khác và làm tiếp: AI hỏng, chép lời hỏng, tải bản đồ hỏng hay xuất hỏng đều không đứng lại, chỉ ghi chú nhẹ",
+    "Sửa lỗi \"Chưa tạo được giọng AI\": giọng nam hỏng thì thay bằng giọng nam khác, giọng nữ thay bằng giọng nữ khác",
+    "Sửa lỗi video vệ tinh dừng ở bước Cắt và ghép lời nói, không bấm thử lại được",
+    "Bản đồ tìm đúng vị trí dự án khi địa chỉ ghi kèm tên đường, quận hoặc tỉnh cũ (Thủ Đức, Bình Dương, Đồng Nai...)",
+    "App tự nhận ra video người nói khi không rõ file nào, không còn báo \"Chưa có video người nói\" rồi đứng lại",
+    "Có Mã hỗ trợ ở góc dưới bên trái: gửi mã này khi cần giúp, bên mình tìm ra máy và lỗi ngay",
+    "App gửi báo cáo lỗi ẩn danh để sửa nhanh hơn, không gửi video hay kịch bản"
+   ]
+  },
   {
    "ban": "2.5.0",
    "ngay": "22/12/2026",
@@ -445,5 +459,5 @@
    ]
   }
  ],
- "sha256": "6a7040471e98e89807d2adb48df42a93133495d4ac646d4baf4611e22663d5b1"
+ "sha256": "c350a095c4908eb1d6287effafc884e4a21c83a878a06f082417fe10a16caa6b"
 }
