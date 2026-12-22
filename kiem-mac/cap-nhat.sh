@@ -12,7 +12,7 @@ echo "{\"ban\":\"99.0.0\",\"zip\":\"http://127.0.0.1:8099/goi.zip\",\"sha256\":\
 if [ -n "$BO_CAI" ]; then nohup /bin/bash "$G/mac/chay.sh" >/dev/null 2>&1 & else /bin/bash "$G/mac/chay.sh" --cai; fi   # BO_CAI: máy thử đã có sẵn môi trường chạy
 for i in $(seq 90); do curl -fs http://localhost:5180/ >/dev/null && break; sleep 1; done
 export PATH="$G/_runtime/node/bin:$G/_runtime/python/bin:$G/_runtime/ffmpeg:$PATH"
-(cd "$CN" && exec python3 -m http.server 8099 --bind 127.0.0.1 >/dev/null 2>&1) & PM=$!
+(cd "$CN" && exec python3 -m http.server 8099 --bind 127.0.0.1 >/dev/null 2>&1) & PM=$!; for i in $(seq 30); do curl -fs http://127.0.0.1:8099/ban-moi.json >/dev/null && break; sleep 1; done
 curl -fs http://localhost:5180/api/phien-ban; curl -fs http://localhost:5180/api/cap-nhat | head -c 300; echo
 curl -fs -X POST -H "x-editor: 1" http://localhost:5180/api/cap-nhat/lam
 for i in $(seq 300); do T=$(curl -fs http://localhost:5180/api/cap-nhat/tien); case "$T" in *'"xong":true'*|*'"loi"'*) break;; esac; sleep 2; done; echo "$T"; kill $PM
