@@ -1,0 +1,8 @@
+name: Xem codemagic
+on: { push: { branches: [thu-tieng], paths: [codemagic.yaml, kiem-mac/codemagic.rb, .github/workflows/thu-tieng.yml] } }
+jobs:
+  xem:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ruby -v; ruby kiem-mac/codemagic.rb --xem
