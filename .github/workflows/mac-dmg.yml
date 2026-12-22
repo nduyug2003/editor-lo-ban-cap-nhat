@@ -1,6 +1,6 @@
 # Đóng file cài Mac .dmg có sẵn mọi thứ (Node, Python, ffmpeg, thư viện, trình duyệt dựng) cho chip Apple và Intel.
 # Chạy trên máy Mac của GitHub mỗi khi có bản phát hành mới, hoặc bấm Run workflow với số bản (nhận cả bản nháp chưa công bố).
-# Đóng xong thì cài thử trên máy Mac sạch: mở app, chép lời, cứu máy đang hỏng. Đạt mới gắn .dmg vào bản phát hành.
+# Đóng xong thì cài thử trên máy Mac sạch: mở app, chép lời, cứu máy đang hỏng; rồi cài lại từ .dmg và làm trọn 3 dạng video tới MP4, mở Studio, cập nhật từ bản cũ (kiem-mac/). Đạt hết mới gắn .dmg vào bản phát hành.
 # Bản gốc nằm ở Drive: App Editor Lỏ/3. Đóng gói và phát hành/mac/mac-dmg.yml
 name: Mac dmg
 on:
@@ -78,8 +78,10 @@ jobs:
           - { may: macos-15, ten: Dung-Di-Mac-ChipApple.dmg }
           - { may: macos-15-intel, ten: Dung-Di-Mac-Intel.dmg }
     runs-on: ${{ matrix.may }}
-    timeout-minutes: 60
+    timeout-minutes: 90
+    env: { BAN_CU: v2.4.3 }   # bản đang công bố trước bản này
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: "${{ matrix.ten }}", path: "${{ runner.temp }}/dmg" }
       - name: Giả làm máy khách (không Python, Node riêng; thư mục nhà khác máy đóng gói)
@@ -162,10 +164,59 @@ jobs:
           for i in $(seq 60); do curl -fs http://localhost:5180/ >/dev/null && break; sleep 1; done; curl -fs http://localhost:5180/api/phien-ban
           export PATH="$HOME/EditorLo/_runtime/node/bin:$HOME/EditorLo/_runtime/ffmpeg:$PATH"
           node "$RUNNER_TEMP/chep.mjs" "$RUNNER_TEMP/noi.mp4" "khách zip"
+      - name: Khách bản cũ bấm Cập nhật trong app
+        run: bash kiem-mac/cap-nhat.sh /Users/Shared/khach-cu "$BAN_CU"
       - if: always()
         run: cat "$RUNNER_TEMP/app.txt" "/Users/Shared/khach-thu/EditorLo/_may/nhat-ky.txt" "/Users/Shared/khach-thu/EditorLo/_may/loi.txt" 2>/dev/null | tail -60
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "man-hinh-${{ matrix.may }}", path: "${{ runner.temp }}/man-hinh.png", retention-days: 1, if-no-files-found: ignore }
-      - name: Đạt, gắn .dmg vào bản phát hành
-        run: HOME=/Users/runner gh release upload "$TAG" "$RUNNER_TEMP/dmg/${{ matrix.ten }}" --repo "$R" --clobber
+
+  tron-app:
+    needs: dmg
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { may: macos-15, ten: Dung-Di-Mac-ChipApple.dmg }
+          - { may: macos-15-intel, ten: Dung-Di-Mac-Intel.dmg }
+    runs-on: ${{ matrix.may }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: "${{ matrix.ten }}", path: "${{ runner.temp }}/dmg" }
+      - name: Cài từ .dmg, mở app
+        run: |
+          sudo rm -rf /Library/Frameworks/Python.framework /usr/local/bin/python3* /opt/homebrew/bin/python3* /usr/local/bin/node /opt/homebrew/bin/node
+          export HOME=/Users/Shared/khach-thu; mkdir -p "$HOME/.editor-lo"; echo "HOME=$HOME" >> "$GITHUB_ENV"; echo "{\"bao\":\"$(date -u +%F)\"}" > "$HOME/.editor-lo/ban-quyen.json"
+          V=$(hdiutil attach -nobrowse "$RUNNER_TEMP/dmg/${{ matrix.ten }}" | grep -o '/Volumes/.*' | head -1); cp -R "$V/Dựng Đi.app" /Applications/; hdiutil detach "$V" >/dev/null || true
+          nohup "/Applications/Dựng Đi.app/Contents/MacOS/EditorLo" > "$RUNNER_TEMP/app.txt" 2>&1 &
+          for i in $(seq 240); do curl -fs http://localhost:5180/ >/dev/null && break; sleep 1; done; curl -fs http://localhost:5180/api/phien-ban
+          for d in node/bin python/bin ffmpeg; do echo "$HOME/EditorLo/_runtime/$d" >> "$GITHUB_PATH"; done
+      - name: Tư liệu thử
+        run: bash kiem-mac/tu-lieu.sh
+      - name: App nhận mọi loại file
+        run: cp "$HOME/EditorLo/edit-bds-map-test/chuan-tep.mjs" kiem-mac/; node kiem-mac/thu-chuan-tep.mjs python3 tl
+      - name: Người nói + tư liệu
+        run: node kiem-mac/ra.mjs video "Người nói + tư liệu"
+      - name: Người nói + bản đồ
+        run: node kiem-mac/ra.mjs video "Người nói + bản đồ"
+      - name: Bản đồ (kịch bản, giọng AI)
+        run: node kiem-mac/ra.mjs video "Bản đồ"
+      - name: Studio
+        run: node kiem-mac/ra.mjs studio
+      - if: always()
+        run: tail -60 "$RUNNER_TEMP/app.txt" "$HOME/EditorLo/_may/loi.txt" "$HOME/EditorLo/_may/studio.txt"; mkdir -p ra; cp "${TMPDIR:-/tmp}"/studio*.png "$HOME"/EditorLo/*/*-edit.mp4 ra/ || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "tron-app-${{ matrix.may }}", path: ra, retention-days: 3, if-no-files-found: ignore }
+
+  gan:
+    needs: [thu, tron-app]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "Dung-Di-Mac-*.dmg", path: dmg, merge-multiple: true }
+      - name: Cả hai chip đạt hết, gắn .dmg vào bản phát hành
+        run: ls -la dmg; gh release upload "$TAG" dmg/Dung-Di-Mac-ChipApple.dmg dmg/Dung-Di-Mac-Intel.dmg --repo "$R" --clobber
