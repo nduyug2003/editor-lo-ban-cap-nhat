@@ -1,0 +1,225 @@
+# Đóng file cài Mac .dmg có sẵn mọi thứ (Node, Python, ffmpeg, thư viện, trình duyệt dựng) cho chip Apple và Intel.
+# Chạy trên máy Mac của GitHub mỗi khi có bản phát hành mới, hoặc bấm Run workflow với số bản (nhận cả bản nháp chưa công bố).
+# Đóng xong thì cài thử trên máy Mac sạch: mở app, chép lời, cứu máy đang hỏng; rồi cài lại từ .dmg và làm trọn 3 dạng video tới MP4, mở Studio, cập nhật từ bản cũ (kiem-mac/). Đạt hết mới gắn .dmg vào bản phát hành.
+# Bản gốc nằm ở Drive: App Editor Lỏ/3. Đóng gói và phát hành/mac/mac-dmg.yml
+name: Mac Apple 15
+on: { push: { branches: [thu-tieng], paths: [.github/workflows/ra-arm-15.yml] } }
+permissions: { contents: write }
+concurrency: { group: mac-arm-15, cancel-in-progress: true }
+env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v2.5.1 }
+jobs:
+  dmg:
+    # bản nháp đã thử và gắn sẵn .dmg thì lúc công bố không đóng lại
+    if: github.event_name != 'release' || !contains(github.event.release.assets.*.name, 'Dung-Di-Mac-Intel.dmg') || !contains(github.event.release.assets.*.name, 'Dung-Di-Mac-ChipApple.dmg')
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { may: macos-15, ten: Dung-Di-Mac-ChipApple.dmg }
+    runs-on: ${{ matrix.may }}
+    timeout-minutes: 120
+    steps:
+      - name: Tải code của bản này vào ~/EditorLo
+        run: |
+          gh release download "$TAG" --repo "$R" -p editor-lo-cap-nhat.zip -D /tmp/goi
+          mkdir -p ~/EditorLo && unzip -q -o /tmp/goi/editor-lo-cap-nhat.zip -d ~/EditorLo
+          test -f ~/EditorLo/mac/chay.sh
+      - name: Cài môi trường chạy (giống máy khách lần đầu)
+        env: { UV_PYTHON_PREFERENCE: only-managed }   # không mượn Python của máy GitHub: máy khách không có nó, app sẽ báo thiếu numpy
+        run: |
+          /bin/bash ~/EditorLo/mac/chay.sh --cai
+          P=$(~/EditorLo/_runtime/python/bin/python3 -c "import os,sys,numpy,faster_whisper;print(os.path.realpath(sys.executable))"); echo "$P"
+          case "$P" in "$HOME/EditorLo/_runtime/"*) ;; *) echo "Python nằm ngoài gói: $P"; exit 1;; esac
+      - name: Gói lại thành Dựng Đi.app + .dmg
+        run: |
+          set -e
+          G=~/EditorLo; rm -rf "$G/_may/tam-cai" "$G/_may/cai-dat.command"; echo "$G" > "$G/_may/goc-build"
+          W=$(mktemp -d)
+          gh release download "$TAG" --repo "$R" -p EditorLo-Mac.zip -D "$W" && (cd "$W" && unzip -q EditorLo-Mac.zip)
+          APP=$(find "$W" -maxdepth 2 -name "*.app" | head -1); test -n "$APP"
+          tar -cf "$APP/Contents/Resources/goi.tar" -C "$G" .; echo "${TAG#v}" > "$APP/Contents/Resources/ban"
+          cat > "$APP/Contents/MacOS/EditorLo" <<'EOF'
+          #!/bin/bash
+          # Dựng Đi.app (bản .dmg đóng sẵn): lần đầu bung gói có sẵn vào ~/EditorLo, sau đó chạy ~/EditorLo/mac/chay.sh như bản thường.
+          GOC="$HOME/EditorLo"; RS="$(cd "$(dirname "$0")/../Resources" && pwd)"
+          hop() { osascript -e "display dialog \"$1\" with title \"Dựng Đi\" buttons {\"OK\"} default button 1" >/dev/null 2>&1; }
+          # bản .dmg cũ có Python hỏng (thiếu numpy): bung lại gói, video của khách không nằm trong gói nên giữ nguyên
+          # cài đè .dmg mới lên máy đã có app: cũng bung, vì nút Cập nhật tới 2.5.0 trên Mac chỉ đổi số bản mà không chép code. Máy đã lên bản cao hơn .dmg thì để yên.
+          BAN=$(cat "$RS/ban"); DIA=$(sed -n 's/.*"ban": *"\([^"]*\)".*/\1/p' "$GOC/cap-nhat.json" 2>/dev/null | head -1); DE=""
+          [ "$(cat "$GOC/_may/ban-dmg" 2>/dev/null)" = "$BAN" ] || [ "$(printf '%s\n%s\n' "$DIA" "$BAN" | sort -V | tail -1)" != "$BAN" ] || DE=1
+          if { [ -n "$DE" ] || [ ! -f "$GOC/_may/san-sang" ] || ! "$GOC/_runtime/python/bin/python3" -c "import numpy" 2>/dev/null; } && [ -f "$RS/goi.tar" ]; then
+            pkill -f "$GOC/edit-bds-map-test/server.mjs"   # máy chủ bản cũ còn chạy ngầm thì cửa sổ mới vẫn hiện bản cũ
+            [ ! -d "$GOC/_runtime/python" ] || rm -rf "$GOC/_runtime/python"
+            osascript -e 'display notification "Đang chuẩn bị Dựng Đi lần đầu, khoảng 1 phút..." with title "Dựng Đi"' >/dev/null 2>&1
+            mkdir -p "$GOC" && tar -xf "$RS/goi.tar" -C "$GOC" || { hop "Ổ đĩa không đủ chỗ hoặc không ghi được vào thư mục EditorLo. Dọn bớt ổ đĩa rồi mở lại."; exit 1; }
+            CU=$(cat "$GOC/_may/goc-build" 2>/dev/null)
+            if [ -n "$CU" ] && [ "$CU" != "$GOC" ]; then   # gói làm trên máy khác: đổi đường dẫn cũ sang thư mục của máy này
+              find "$GOC/_runtime" -type l | while read -r l; do t=$(readlink "$l"); case "$t" in "$CU"*) ln -sfn "$GOC${t#"$CU"}" "$l";; esac; done
+              grep -rlI "$CU" "$GOC/_runtime/python/bin" "$GOC/_runtime/python/pyvenv.cfg" 2>/dev/null | while read -r f; do sed -i '' "s#$CU#$GOC#g" "$f"; done
+              echo "$GOC" > "$GOC/_may/goc-build"
+            fi
+            echo "$BAN" > "$GOC/_may/ban-dmg"
+          fi
+          exec /bin/bash "$GOC/mac/chay.sh"
+          EOF
+          sed -i '' 's/^          //' "$APP/Contents/MacOS/EditorLo"; chmod +x "$APP/Contents/MacOS/EditorLo"
+          codesign -s - -f --deep "$APP" || true
+          D=$(mktemp -d); cp -R "$APP" "$D/"; ln -s /Applications "$D/Applications"
+          printf 'KÉO "Dựng Đi" VÀO THƯ MỤC Applications, rồi mở từ Launchpad.\nLần đầu Mac chặn: vào Cài đặt hệ thống > Quyền riêng tư & Bảo mật > bấm "Vẫn mở".\n' > "$D/Đọc trước khi cài.txt"
+          hdiutil create -volname "Dựng Đi" -srcfolder "$D" -format ULMO -ov "$RUNNER_TEMP/${{ matrix.ten }}"
+          ls -la "$RUNNER_TEMP/${{ matrix.ten }}"
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.ten }}", path: "${{ runner.temp }}/${{ matrix.ten }}", retention-days: 1, compression-level: 0 }
+
+  thu:
+    needs: dmg
+    if: ${{ !cancelled() && needs.dmg.result != 'skipped' }}   # một chip bị GitHub hết máy thì chip kia vẫn thử, chạy lại riêng phần hỏng sau
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { may: macos-15, ten: Dung-Di-Mac-ChipApple.dmg }
+    runs-on: ${{ matrix.may }}
+    timeout-minutes: 90
+    env: { BAN_CU: v2.4.3 }   # bản mà các máy Mac đang kẹt
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo '0.0.0.0 dung-di-quan-ly.dungdi.workers.dev' | sudo tee -a /etc/hosts   # máy thử không báo lỗi về màn hình quản lý thật
+      - uses: actions/download-artifact@v4
+        with: { name: "${{ matrix.ten }}", path: "${{ runner.temp }}/dmg" }
+      - name: Giả làm máy khách (không Python, Node riêng; thư mục nhà khác máy đóng gói)
+        run: |
+          sudo rm -rf /Library/Frameworks/Python.framework /usr/local/bin/python3* /opt/homebrew/bin/python3* /usr/local/bin/node /opt/homebrew/bin/node
+          H="/Users/Shared/khach-thu"; mkdir -p "$H/.editor-lo"
+          echo "{\"bao\":\"$(date -u +%F)\"}" > "$H/.editor-lo/ban-quyen.json"   # không tính máy thử vào thống kê người dùng
+          # Ollama giả: chỉ để app chọn "AI trên máy" và nghe bằng bộ lớn; phần AI viết kế hoạch không thử ở đây
+          sudo mkdir -p /usr/local/bin; printf '#!/bin/bash\nexit 0\n' | sudo tee /usr/local/bin/ollama >/dev/null; sudo chmod +x /usr/local/bin/ollama
+          cat > "$RUNNER_TEMP/ollama.mjs" <<'EOF'
+          import http from "node:http";
+          http.createServer((q, s) => s.end(JSON.stringify(q.url === "/api/tags" ? { models: ["2b", "4b"].map((x) => ({ name: `qwen3-vl:${x}-instruct` })) } : q.url === "/api/version" ? { version: "0" } : { error: "Ollama giả" }))).listen(11434, "127.0.0.1");
+          EOF
+          cat > "$RUNNER_TEMP/chep.mjs" <<'EOF'
+          // tạo dự án, gửi video người nói, bấm Phân tích, đợi có phụ đề (hoặc hết giờ)
+          import fs from "node:fs"; import path from "node:path";
+          const G = "http://localhost:5180", goi = async (u, b) => { const r = await fetch(G + u, b === undefined ? {} : { method: "POST", headers: { "x-editor": "1" }, body: b }); const j = await r.json(); if (!r.ok) throw new Error(u + ": " + JSON.stringify(j)); return j; };
+          const { job } = await goi("/api/ed/moi", JSON.stringify({ ten: "Thử " + process.argv[3] }));
+          const { ten } = await goi(`/api/ed/tep?job=${encodeURIComponent(job)}&ten=noi.mp4`, fs.readFileSync(process.argv[2]));
+          await goi("/api/ai/chon", JSON.stringify({ nha: "local" }));
+          await goi("/api/ed/luu", JSON.stringify({ job, file: ten, loai: "nguoi-noi" }));
+          await goi("/api/ed/phan-tich", JSON.stringify({ job }));
+          const t0 = Date.now(); let cau, x;
+          for (;;) {
+            await new Promise((r) => setTimeout(r, 3000)); x = await goi("/api/tien-trinh");
+            cau = JSON.parse(fs.readFileSync(path.join(path.dirname(job), "editor.json"), "utf8")).cau;
+            if (cau?.length || (!x.dang && Date.now() - t0 > 6000) || Date.now() - t0 > 20 * 60e3) break;
+          }
+          console.log(x.log.join("\n")); console.log(`${process.argv[3]}: ${Math.round((Date.now() - t0) / 1000)} giây`, "PHỤ ĐỀ:", (cau || []).map((c) => c.text).join(" "));
+          if (!/thành phố|căn nhà|dự án/i.test((cau || []).map((c) => c.text).join(" "))) { console.error("KHÔNG CHÉP ĐƯỢC LỜI", x.loi); process.exit(1); }
+          EOF
+          cat > "$RUNNER_TEMP/mo.sh" <<'EOF'
+          # mở app như khách bấm đúp, đợi trang lên
+          "/Applications/Dựng Đi.app/Contents/MacOS/EditorLo" > "$RUNNER_TEMP/app.txt" 2>&1 &
+          for i in $(seq 240); do curl -fs http://localhost:5180/ >/dev/null && exit 0; sleep 1; done
+          echo "APP KHÔNG MỞ ĐƯỢC"; cat "$RUNNER_TEMP/app.txt" "$HOME/EditorLo/_may/loi.txt"; ps aux | grep -i "EditorLo\|osascript" ; exit 1
+          EOF
+          for f in ollama.mjs chep.mjs mo.sh; do sed -i '' 's/^          //' "$RUNNER_TEMP/$f"; done
+          echo "HOME=$H" >> "$GITHUB_ENV"
+      - name: Khách mới, cài từ .dmg, mở app
+        run: |
+          V=$(hdiutil attach -nobrowse "$RUNNER_TEMP/dmg/${{ matrix.ten }}" | grep -o '/Volumes/.*' | head -1)
+          cp -R "$V/Dựng Đi.app" /Applications/; hdiutil detach "$V" >/dev/null || true
+          codesign --verify --deep "/Applications/Dựng Đi.app"
+          /bin/bash "$RUNNER_TEMP/mo.sh"
+          curl -fs http://localhost:5180/api/phien-ban; echo
+          P="$HOME/EditorLo/_runtime/python/bin/python3"; "$P" -c "import os,sys,numpy;p=os.path.realpath(sys.executable);print(p);assert p.startswith(os.path.realpath(os.environ['HOME']))"
+          ps aux | grep -c "[-]-app=http://localhost:5180" || echo "không thấy cửa sổ app"
+          screencapture -x "$RUNNER_TEMP/man-hinh.png" || true
+      - name: Khách mới, chép lời người nói
+        run: |
+          RT="$HOME/EditorLo/_runtime"; export PATH="$RT/node/bin:$RT/ffmpeg:$PATH"
+          nohup node "$RUNNER_TEMP/ollama.mjs" >/dev/null 2>&1 &
+          L="Xin chào các bạn, hôm nay mình giới thiệu một căn nhà ở thành phố Thủ Đức. Dự án này nằm gần ga metro, đi vào trung tâm chỉ mất hai mươi phút."
+          "$RT/python/bin/python3" -m edge_tts --voice vi-VN-HoaiMyNeural --text "$L" --write-media "$RUNNER_TEMP/noi.mp3" || { say -v Linh -o "$RUNNER_TEMP/noi.aiff" "$L"; ffmpeg -y -v error -i "$RUNNER_TEMP/noi.aiff" "$RUNNER_TEMP/noi.mp3"; }
+          ffmpeg -y -v error -f lavfi -i color=c=gray:s=720x1280:r=30 -i "$RUNNER_TEMP/noi.mp3" -shortest -pix_fmt yuv420p "$RUNNER_TEMP/noi.mp4"
+          node "$RUNNER_TEMP/chep.mjs" "$RUNNER_TEMP/noi.mp4" "khách mới"
+      - name: Khách đang lỗi numpy, bấm Phân tích thì app tự sửa
+        run: |
+          RT="$HOME/EditorLo/_runtime"; export PATH="$RT/node/bin:$RT/ffmpeg:$PATH"
+          ln -sfn /Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12 "$RT/python/bin/python"   # đúng kiểu hỏng của .dmg 2.4.3
+          ln -sfn python "$RT/python/bin/python3"; ! "$RT/python/bin/python3" -c "" 2>/dev/null
+          node "$RUNNER_TEMP/chep.mjs" "$RUNNER_TEMP/noi.mp4" "khách đang lỗi"
+          "$RT/python/bin/python3" -c "import numpy, faster_whisper"
+      - name: Khách đang lỗi, cài đè .dmg mới
+        run: |
+          RT="$HOME/EditorLo/_runtime"; pkill -f edit-bds-map-test/server.mjs || true; sleep 3
+          ln -sfn /Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12 "$RT/python/bin/python"; ln -sfn python "$RT/python/bin/python3"
+          /bin/bash "$RUNNER_TEMP/mo.sh"
+          "$RT/python/bin/python3" -c "import numpy, faster_whisper"
+          ls -d "$HOME/EditorLo/Thử khách mới" "$HOME/EditorLo/Thử khách đang lỗi"   # video của khách còn nguyên
+      - name: Khách cài bản .zip, thư mục ~/.npm và ~/.cache thuộc quyền root
+        run: |
+          pkill -f edit-bds-map-test/server.mjs || true; sleep 3
+          export HOME=/Users/Shared/khach-zip; mkdir -p "$HOME/.editor-lo" "$HOME/.npm/_cacache/tmp" "$HOME/.cache/uv" "$HOME/EditorLo"
+          cp /Users/Shared/khach-thu/.editor-lo/ban-quyen.json "$HOME/.editor-lo/"
+          sudo chown -R root "$HOME/.npm" "$HOME/.cache"; sudo chmod -R 755 "$HOME/.npm" "$HOME/.cache"
+          gh release download "$TAG" --repo "$R" -p editor-lo-cap-nhat.zip -D "$RUNNER_TEMP/zip"; unzip -q -o "$RUNNER_TEMP/zip/editor-lo-cap-nhat.zip" -d "$HOME/EditorLo"
+          /bin/bash "$HOME/EditorLo/mac/chay.sh" --cai
+          for i in $(seq 60); do curl -fs http://localhost:5180/ >/dev/null && break; sleep 1; done; curl -fs http://localhost:5180/api/phien-ban
+          export PATH="$HOME/EditorLo/_runtime/node/bin:$HOME/EditorLo/_runtime/ffmpeg:$PATH"
+          node "$RUNNER_TEMP/chep.mjs" "$RUNNER_TEMP/noi.mp4" "khách zip"
+      - name: Khách kẹt code 2.4.3 mà số bản đã là bản mới, cài đè .dmg
+        run: |
+          G="$HOME/EditorLo"; pkill -f edit-bds-map-test/server.mjs || true; sleep 3; rm -f "$G/_may/ban-dmg"
+          gh release download "$BAN_CU" --repo "$R" -p editor-lo-cap-nhat.zip -O "$RUNNER_TEMP/cu.zip"; unzip -q -o "$RUNNER_TEMP/cu.zip" -d "$G"; echo "{\"ban\":\"${TAG#v}\"}" > "$G/cap-nhat.json"
+          /bin/bash "$RUNNER_TEMP/mo.sh"
+          gh release download "$TAG" --repo "$R" -p editor-lo-cap-nhat.zip -O "$RUNNER_TEMP/moi.zip"; mkdir -p "$RUNNER_TEMP/moi"; unzip -q -o "$RUNNER_TEMP/moi.zip" -d "$RUNNER_TEMP/moi"
+          for f in server.mjs index.html editor.mjs; do cmp "$G/edit-bds-map-test/$f" "$RUNNER_TEMP/moi/edit-bds-map-test/$f"; done; ls -d "$G/Thử khách mới"
+      - name: Khách bấm Cập nhật trong app, so nội dung file
+        run: bash kiem-mac/cap-nhat.sh /Users/Shared/khach-cu
+      - if: always()
+        run: cat "$RUNNER_TEMP/app.txt" "/Users/Shared/khach-thu/EditorLo/_may/nhat-ky.txt" "/Users/Shared/khach-thu/EditorLo/_may/loi.txt" 2>/dev/null | tail -60
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "man-hinh-${{ matrix.may }}", path: "${{ runner.temp }}/man-hinh.png", retention-days: 1, if-no-files-found: ignore }
+
+  tron-app:
+    needs: dmg
+    if: ${{ !cancelled() && needs.dmg.result != 'skipped' }}   # một chip bị GitHub hết máy thì chip kia vẫn thử, chạy lại riêng phần hỏng sau
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { may: macos-15, ten: Dung-Di-Mac-ChipApple.dmg }
+    runs-on: ${{ matrix.may }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo '0.0.0.0 dung-di-quan-ly.dungdi.workers.dev' | sudo tee -a /etc/hosts   # máy thử không báo lỗi về màn hình quản lý thật
+      - uses: actions/download-artifact@v4
+        with: { name: "${{ matrix.ten }}", path: "${{ runner.temp }}/dmg" }
+      - name: Cài từ .dmg, mở app
+        run: |
+          sudo rm -rf /Library/Frameworks/Python.framework /usr/local/bin/python3* /opt/homebrew/bin/python3* /usr/local/bin/node /opt/homebrew/bin/node
+          export HOME=/Users/Shared/khach-thu; mkdir -p "$HOME/.editor-lo"; echo "HOME=$HOME" >> "$GITHUB_ENV"; echo "{\"bao\":\"$(date -u +%F)\"}" > "$HOME/.editor-lo/ban-quyen.json"
+          V=$(hdiutil attach -nobrowse "$RUNNER_TEMP/dmg/${{ matrix.ten }}" | grep -o '/Volumes/.*' | head -1); cp -R "$V/Dựng Đi.app" /Applications/; hdiutil detach "$V" >/dev/null || true
+          nohup "/Applications/Dựng Đi.app/Contents/MacOS/EditorLo" > "$RUNNER_TEMP/app.txt" 2>&1 &
+          for i in $(seq 240); do curl -fs http://localhost:5180/ >/dev/null && break; sleep 1; done; curl -fs http://localhost:5180/api/phien-ban
+          for d in node/bin python/bin ffmpeg; do echo "$HOME/EditorLo/_runtime/$d" >> "$GITHUB_PATH"; done
+      - name: Tư liệu thử
+        run: bash kiem-mac/tu-lieu.sh
+      - name: App nhận mọi loại file
+        run: cp "$HOME/EditorLo/edit-bds-map-test/chuan-tep.mjs" kiem-mac/; node kiem-mac/thu-chuan-tep.mjs python3 tl
+      - name: Người nói + tư liệu
+        run: node kiem-mac/ra.mjs video "Người nói + tư liệu"
+      - name: Người nói + bản đồ
+        run: node kiem-mac/ra.mjs video "Người nói + bản đồ"
+      - name: Bản đồ (kịch bản, giọng AI)
+        run: node kiem-mac/ra.mjs video "Bản đồ"
+      - name: Studio
+        run: node kiem-mac/ra.mjs studio
+      - if: always()
+        run: tail -60 "$RUNNER_TEMP/app.txt" "$HOME/EditorLo/_may/loi.txt" "$HOME/EditorLo/_may/studio.txt"; mkdir -p ra; cp "${TMPDIR:-/tmp}"/studio*.png "$HOME"/EditorLo/*/*-edit.mp4 ra/ || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "tron-app-${{ matrix.may }}", path: ra, retention-days: 3, if-no-files-found: ignore }
+
