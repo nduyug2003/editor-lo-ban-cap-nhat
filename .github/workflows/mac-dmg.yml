@@ -69,7 +69,9 @@ jobs:
           codesign -s - -f --deep "$APP" || true
           D=$(mktemp -d); cp -R "$APP" "$D/"; ln -s /Applications "$D/Applications"
           printf 'KÉO "Dựng Đi" VÀO THƯ MỤC Applications, rồi mở từ Launchpad.\nLần đầu Mac chặn: vào Cài đặt hệ thống > Quyền riêng tư & Bảo mật > bấm "Vẫn mở".\n' > "$D/Đọc trước khi cài.txt"
-          hdiutil create -volname "Dựng Đi" -srcfolder "$D" -format ULMO -ov "$RUNNER_TEMP/${{ matrix.ten }}"
+          # máy GitHub hay báo "Resource busy" (còn app vừa cài đang mở, trình quét virus): tắt app rồi thử lại
+          pkill -f edit-bds-map-test/server.mjs || true; pkill -f "app=http://localhost:5180" || true; sleep 3
+          for i in 1 2 3 4; do hdiutil create -volname "Dựng Đi" -srcfolder "$D" -format ULMO -ov "$RUNNER_TEMP/${{ matrix.ten }}" && break; [ $i = 4 ] && exit 1; sleep 20; done
           ls -la "$RUNNER_TEMP/${{ matrix.ten }}"
       - uses: actions/upload-artifact@v4
         with: { name: "${{ matrix.ten }}", path: "${{ runner.temp }}/${{ matrix.ten }}", retention-days: 1, compression-level: 0 }
