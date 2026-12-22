@@ -1,0 +1,21 @@
+# Thử bản mới trên Mac chip Apple của Codemagic, dùng khi GitHub hết máy. Chạy đúng các bước trong .github/workflows/mac-dmg.yml (kiem-mac/codemagic.rb đọc file đó).
+# Chỉ chạy khi bấm Start new build và nhập số bản: gói miễn phí có giới hạn phút mỗi tháng nên không tự chạy khi đẩy code.
+# Không cần mã GitHub: bản chưa phát hành thì đưa gói lên bản thử (prerelease) tên thu-<bản>, vd thu-v2.5.2. App khách chỉ đọc ban-moi.json trên main nên không nhận bản thử.
+workflows:
+  mac-chip-apple:
+    name: Mac chip Apple
+    instance_type: mac_mini_m2
+    max_build_duration: 75
+    inputs:
+      tag:
+        description: Bản cần thử, vd v2.5.1 (bản đã phát hành, hoặc có bản thử thu-<bản>)
+        type: string
+        default: v2.5.1
+    environment:
+      vars:
+        R: nduyug2003/editor-lo-ban-cap-nhat
+    scripts:
+      - name: Đóng .dmg, cài như khách, làm trọn 3 dạng video, Studio, cập nhật từ bản cũ
+        script: TAG="${{ inputs.tag }}" /usr/bin/ruby kiem-mac/codemagic.rb
+    artifacts:
+      - ket-qua/**
