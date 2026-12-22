@@ -1,0 +1,16 @@
+name: Thu tieng
+on: { push: { branches: [thu-tieng] } }
+jobs:
+  t:
+    strategy: { fail-fast: false, matrix: { may: [macos-14, macos-15] } }
+    runs-on: ${{ matrix.may }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          brew install ffmpeg >/dev/null 2>&1 || true
+          ffmpeg -version | head -1
+          cd thu-tieng; curl -fsL https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-darwin-arm64.gz | gunzip > ff6; chmod +x ff6; codesign -s - -f ff6 || true; ./ff6 -version | head -1
+          bash tao.sh
+          echo "=== CU 2.4.3"; node thu.mjs ./ff6 cu
+          echo "=== MOI 2.5.0"; node thu.mjs ./ff6 moi

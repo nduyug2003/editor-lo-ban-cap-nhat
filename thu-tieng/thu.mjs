@@ -1,0 +1,13 @@
+import {spawnSync} from "node:child_process";import fs from "node:fs";
+const FF=process.argv[2],moi=process.argv[3]==="moi",W=1080,H=1920,FPS=30;
+const ff=(a)=>{const r=spawnSync(FF,a,{encoding:"utf8"});return r.status?{d:(r.stderr||"").trim().split("\n")}:null};
+const vol=(f)=>{const r=spawnSync("ffmpeg",["-hide_banner","-i",f,"-vn","-af","volumedetect","-f","null","-"],{encoding:"utf8"});return /mean_volume: *(\S+)/.exec(r.stderr)?.[1]||"khong tieng"};
+fs.mkdirSync("ra",{recursive:true});
+const doan1=(f,vao,dai,co,out,wav)=>ff(["-y","-v","error","-err_detect","ignore_err","-fflags","+discardcorrupt","-ss",vao.toFixed(3),"-i",f,...(wav?["-ss",vao.toFixed(3),"-i",wav]:[]),...(co?[]:["-f","lavfi","-i",`color=c=0x0b0e0f:s=${W}x${H}:r=${FPS}`]),"-map",co?"0:v:0":wav?"2:v:0":"1:v:0","-map",wav?"1:a:0":"0:a:0",
+"-vf",`scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},fps=${FPS},setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=1${moi?`,trim=end_frame=${Math.round(dai*FPS)}`:""}`,"-af",`aresample=48000:async=1,aformat=channel_layouts=stereo,apad,afade=t=in:d=0.012,afade=t=out:st=${Math.max(0,dai-0.02).toFixed(3)}:d=0.02`,"-t",dai.toFixed(4),...(moi?[]:["-frames:v",String(Math.round(dai*FPS))]),
+"-c:v","libx264","-preset","ultrafast","-crf","30","-g","30","-c:a","pcm_s16le","-ac","2",out]);
+const ghep=(ds,deu)=>{fs.writeFileSync("ra/ds.txt",ds.map(x=>`file '${x}'`).join("\n"));return ff(["-y","-v","error","-f","concat","-i","ra/ds.txt","-c:v","copy","-af",(moi?"channelmap=0|1:stereo,":"")+deu+"aresample=48000","-c:a","aac","-b:a","192k","-movflags","+faststart","ra/ra.mp4"])};
+for(const f of fs.readdirSync(".").filter(x=>/\.(mp4|mkv|mov|webm|m4a|mp3)$/.test(x))){const co=!f.startsWith("chi.");let kq=[];const cat=[[0,2.5],[4,0.6],[5,2.4]];let w=null,hong="";
+ for(const[i,[v,d]] of cat.entries()){let e=doan1(f,v,d,co,`ra/${i}.mkv`,w);if(e&&!w){kq.push("doan"+i+": "+e.d[0].slice(0,90));w="ra/am.wav";const y=ff(["-y","-v","error","-err_detect","ignore_err","-fflags","+discardcorrupt","-i",f,"-vn","-map","0:a:0","-af","aresample=48000:async=1","-ac","2","-c:a","pcm_s16le",w]);if(y){hong="WAV: "+y.d[0].slice(0,90);break}e=doan1(f,v,d,co,`ra/${i}.mkv`,w)}if(e){hong="doan "+i+": "+e.d[0].slice(0,90)+" || "+e.d.at(-1).slice(0,90);break}}
+ if(!hong){let e=ghep(["0.mkv","1.mkv","2.mkv"],"loudnorm=I=-14:TP=-1.5:LRA=11,");if(e){kq.push("loudnorm: "+e.d[0].slice(0,80)+" || "+e.d.at(-1).slice(0,80));if(moi){e=ghep(["0.mkv","1.mkv","2.mkv"],"")}if(e)hong="GHEP "+e.d.at(-1).slice(0,100)}}
+ console.log((hong?"HONG ":"dat  ")+f.padEnd(15)+(hong||vol("ra/ra.mp4"))+(kq.length?"   ["+kq.join("; ")+"]":""))}
