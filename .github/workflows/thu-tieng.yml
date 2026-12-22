@@ -5,4 +5,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: ruby -v; ruby kiem-mac/codemagic.rb --xem
+      - run: ruby -v; ruby kiem-mac/codemagic.rb --xem | tail -3; TAG=v2.5.0 R=${{ github.repository }} CM_BUILD_ID=1 ruby kiem-mac/codemagic.rb --tai; ! TAG=v2.5.1 R=${{ github.repository }} CM_BUILD_ID=1 ruby kiem-mac/codemagic.rb --tai

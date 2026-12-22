@@ -3,10 +3,22 @@
 require "yaml"; require "tmpdir"; require "fileutils"
 THU = ARGV.include?("--xem")   # chỉ in các bước, không chạy
 abort "chỉ chạy trên Codemagic" unless THU || ENV["CM_BUILD_ID"]
-abort "thiếu GH_TOKEN (nhóm github trong Codemagic)" unless THU || !ENV["GH_TOKEN"].to_s.empty?
 TEN = "Dung-Di-Mac-ChipApple.dmg"; NHA = ENV["HOME"]; TAM = Dir.mktmpdir; KQ = File.join(Dir.pwd, "ket-qua")
 jobs = YAML.load(File.read(".github/workflows/mac-dmg.yml", encoding: "UTF-8"))["jobs"]
 FileUtils.mkdir_p([KQ, "#{TAM}/dmg"]) unless THU
+# Codemagic không giữ mã GitHub nào: thay "gh release download" bằng tải công khai. Gói chưa phát hành nằm ở bản thử (prerelease) tên thu-<bản>.
+FileUtils.mkdir_p("#{TAM}/gia")
+File.write("#{TAM}/gia/gh", <<'EOF')
+#!/bin/bash
+[ "$1 $2" = "release download" ] || { echo "gh giả: không hỗ trợ $*"; exit 1; }
+T=$3; shift 3; D=.; O=""
+while [ $# -gt 0 ]; do case "$1" in --repo) K=$2; shift 2;; -p) F=$2; shift 2;; -D) D=$2; shift 2;; -O) O=$2; shift 2;; *) shift;; esac; done
+[ -n "$O" ] || { mkdir -p "$D"; O="$D/$F"; }
+for t in "thu-$T" "$T"; do curl -fsSL --retry 5 -o "$O" "https://github.com/$K/releases/download/$t/$F" && { echo "tải $F từ $t"; exit 0; }; done
+echo "không tải được $F của $T"; exit 1
+EOF
+File.chmod(0755, "#{TAM}/gia/gh"); ENV["PATH"] = "#{TAM}/gia:#{ENV["PATH"]}"
+exit(system("gh", "release", "download", ENV["TAG"], "--repo", ENV["R"], "-p", "EditorLo-Mac.zip", "-D", TAM) ? 0 : 1) if ARGV.include?("--tai")
 hong = []
 %w[dmg thu tron-app].each do |j|
   moi = { "HOME" => NHA, "RUNNER_TEMP" => TAM, "GITHUB_ENV" => "#{TAM}/env", "GITHUB_PATH" => "#{TAM}/path", "PATH" => ENV["PATH"] }

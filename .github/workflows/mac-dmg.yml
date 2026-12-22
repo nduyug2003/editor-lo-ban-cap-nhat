@@ -12,7 +12,8 @@ env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: "${{
 jobs:
   dmg:
     # bản nháp đã thử và gắn sẵn .dmg thì lúc công bố không đóng lại
-    if: github.event_name != 'release' || !contains(github.event.release.assets.*.name, 'Dung-Di-Mac-Intel.dmg') || !contains(github.event.release.assets.*.name, 'Dung-Di-Mac-ChipApple.dmg')
+    # bản thử (prerelease) thì bỏ qua
+    if: ${{ !github.event.release.prerelease && (github.event_name != 'release' || !contains(github.event.release.assets.*.name, 'Dung-Di-Mac-Intel.dmg') || !contains(github.event.release.assets.*.name, 'Dung-Di-Mac-ChipApple.dmg')) }}
     strategy:
       fail-fast: false
       matrix:
