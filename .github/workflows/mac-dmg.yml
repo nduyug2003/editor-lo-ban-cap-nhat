@@ -71,6 +71,7 @@ jobs:
 
   thu:
     needs: dmg
+    if: ${{ !cancelled() && needs.dmg.result != 'skipped' }}   # một chip bị GitHub hết máy thì chip kia vẫn thử, chạy lại riêng phần hỏng sau
     strategy:
       fail-fast: false
       matrix:
@@ -174,6 +175,7 @@ jobs:
 
   tron-app:
     needs: dmg
+    if: ${{ !cancelled() && needs.dmg.result != 'skipped' }}   # một chip bị GitHub hết máy thì chip kia vẫn thử, chạy lại riêng phần hỏng sau
     strategy:
       fail-fast: false
       matrix:
