@@ -1,16 +1,33 @@
-name: Thu tieng
+name: Thu cap nhat Mac
 on: { push: { branches: [thu-tieng] } }
+permissions: { contents: read }
 jobs:
   t:
-    strategy: { fail-fast: false, matrix: { may: [macos-14, macos-15] } }
-    runs-on: ${{ matrix.may }}
+    strategy: { fail-fast: false, matrix: { m: [ { may: macos-15, d: Dung-Di-Mac-ChipApple.dmg }, { may: macos-15-intel, d: Dung-Di-Mac-Intel.dmg } ] } }
+    runs-on: ${{ matrix.m.may }}
     timeout-minutes: 40
+    env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
     steps:
-      - uses: actions/checkout@v4
-      - run: |
-          brew install ffmpeg >/dev/null 2>&1 || true
-          ffmpeg -version | head -1
-          cd thu-tieng; curl -fsL https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-darwin-arm64.gz | gunzip > ff6; chmod +x ff6; codesign -s - -f ff6 || true; ./ff6 -version | head -1
-          bash tao.sh
-          echo "=== CU 2.4.3"; node thu.mjs ./ff6 cu
-          echo "=== MOI 2.5.0"; node thu.mjs ./ff6 moi
+      - name: Cap nhat trong app tu 2.4.3
+        run: |
+          G=~/EditorLo; mkdir -p $G /tmp/a; echo "TMPDIR=$TMPDIR"
+          mkdir -p ~/.editor-lo; echo "{\"bao\":\"$(date -u +%F)\"}" > ~/.editor-lo/ban-quyen.json
+          gh release download v2.4.3 --repo $R -p editor-lo-cap-nhat.zip -D /tmp/a; unzip -q -o /tmp/a/editor-lo-cap-nhat.zip -d $G
+          xem() { echo "$1: nhan=$(grep -o '[0-9]*\.[0-9]*\.[0-9]*' $G/cap-nhat.json | head -1) giao-dien-moi=$(grep -c cheploi $G/edit-bds-map-test/index.html) $(shasum $G/edit-bds-map-test/editor.mjs | cut -c1-10)"; }
+          xem "truoc"
+          cat > /tmp/a/cn.mjs <<'EOF'
+          const { taoCapNhat } = await import(process.env.HOME + "/EditorLo/edit-bds-map-test/cap-nhat.mjs");
+          const c = taoCapNhat({ DRIVE: process.env.HOME + "/EditorLo", PY: "python3" }); await c.lam(); console.log(JSON.stringify(c.tienDo()));
+          EOF
+          node /tmp/a/cn.mjs; xem "sau cap nhat trong app"
+      - name: Cai de .dmg 2.5.0
+        run: |
+          G=~/EditorLo; xem() { echo "$1: nhan=$(grep -o '[0-9]*\.[0-9]*\.[0-9]*' $G/cap-nhat.json | head -1) giao-dien-moi=$(grep -c cheploi $G/edit-bds-map-test/index.html) $(shasum $G/edit-bds-map-test/editor.mjs | cut -c1-10)"; }
+          mkdir -p "$G/_may" "$G/_runtime/python/bin" "$G/Du an cua khach"; echo giu > "$G/Du an cua khach/video.txt"; printf '#!/bin/bash\nexit 0\n' > $G/_runtime/python/bin/python3; chmod +x $G/_runtime/python/bin/python3
+          echo "bo-cai-2 $(shasum $G/edit-bds/edit-bds/engine/package.json | cut -c1-40)" > $G/_may/san-sang
+          gh release download v2.5.0 --repo $R -p ${{ matrix.m.d }} -D /tmp/a
+          V=$(hdiutil attach -nobrowse /tmp/a/${{ matrix.m.d }} | grep -o '/Volumes/.*' | head -1); cp -R "$V/Dựng Đi.app" /Applications/
+          mo() { "/Applications/Dựng Đi.app/Contents/MacOS/EditorLo" >/tmp/a/app.txt 2>&1 & for i in $(seq 90); do curl -fs http://localhost:5180/ >/dev/null && break; sleep 2; done; }
+          mo; xem "cai de .dmg, mo app"; pkill -f server.mjs || true; pkill -f chay.sh || true; sleep 3
+          rm ~/EditorLo/_may/san-sang; mo; xem "xoa san-sang roi mo app"; cat "$G/Du an cua khach/video.txt"
+          echo "trang dang chay co nut Chep loi: $(curl -s http://localhost:5180/ | grep -c cheploi)"; pkill -f server.mjs || true
