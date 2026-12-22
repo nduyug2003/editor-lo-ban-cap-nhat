@@ -9,7 +9,7 @@ for f in server.mjs index.html editor.mjs; do printf '\n' >> "$CN/sau/edit-bds-m
 # mã đã làm rối nên không sửa link trong file được: chỉ chuyển câu hỏi "có bản mới không" sang máy này
 echo 'const f=globalThis.fetch;globalThis.fetch=(u,o)=>f(String(u).endsWith("/main/ban-moi.json")?"http://127.0.0.1:8099/ban-moi.json":u,o);' > "$CN/chuyen.mjs"; export NODE_OPTIONS="--import file://$CN/chuyen.mjs"
 echo "{\"ban\":\"99.0.0\",\"zip\":\"http://127.0.0.1:8099/goi.zip\",\"sha256\":\"$(shasum -a 256 "$CN/goi.zip" | cut -d' ' -f1)\"}" > "$CN/ban-moi.json"
-[ -n "$BO_CAI" ] || /bin/bash "$G/mac/chay.sh" --cai
+if [ -n "$BO_CAI" ]; then nohup /bin/bash "$G/mac/chay.sh" >/dev/null 2>&1 & else /bin/bash "$G/mac/chay.sh" --cai; fi   # BO_CAI: máy thử đã có sẵn môi trường chạy
 for i in $(seq 90); do curl -fs http://localhost:5180/ >/dev/null && break; sleep 1; done
 export PATH="$G/_runtime/node/bin:$G/_runtime/python/bin:$G/_runtime/ffmpeg:$PATH"
 (cd "$CN" && exec python3 -m http.server 8099 --bind 127.0.0.1 >/dev/null 2>&1) & PM=$!
@@ -17,6 +17,6 @@ curl -fs http://localhost:5180/api/phien-ban; curl -fs http://localhost:5180/api
 curl -fs -X POST -H "x-editor: 1" http://localhost:5180/api/cap-nhat/lam
 for i in $(seq 300); do T=$(curl -fs http://localhost:5180/api/cap-nhat/tien); case "$T" in *'"xong":true'*|*'"loi"'*) break;; esac; sleep 2; done; echo "$T"; kill $PM
 curl -fs -X POST -H "x-editor: 1" http://localhost:5180/api/cap-nhat/mo-lai; sleep 8
-for i in $(seq 60); do curl -fs http://localhost:5180/ >/dev/null && break; sleep 1; done; V=$(curl -fs http://localhost:5180/api/phien-ban); echo "$V"; [ "$V" = '{"ban":"99.0.0"}' ]
+for i in $(seq 60); do curl -fs http://localhost:5180/ >/dev/null && break; sleep 1; done; V=$(curl -fs http://localhost:5180/api/phien-ban); echo "$V"; case "$V" in *'"ban":"99.0.0"'*) ;; *) exit 1;; esac
 for f in server.mjs index.html editor.mjs file-moi.txt; do cmp "$G/edit-bds-map-test/$f" "$CN/sau/edit-bds-map-test/$f"; done
 echo "== Bấm Cập nhật từ $TAG: code mới đã vào máy, ĐẠT"

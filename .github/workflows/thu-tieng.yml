@@ -36,7 +36,6 @@ jobs:
         run: |
           W=/tmp/w; mkdir -p /tmp/khach2/EditorLo; gh() { while [ $# -gt 0 ]; do [ "$1" = -O ] && cp /tmp/w/nay.zip "$2"; shift; done; }; export -f gh
           unzip -q $W/nay.zip -d /tmp/khach2/EditorLo; bash $W/may.sh /tmp/khach2/EditorLo
-          (sleep 6; HOME=/tmp/khach2 NODE_OPTIONS="--import file://$RUNNER_TEMP/cn/chuyen.mjs" nohup /bin/bash /tmp/khach2/EditorLo/mac/chay.sh >/tmp/app3.txt 2>&1) &
-          sed 's/-x-khong//' kiem-mac/cap-nhat.sh > $W/cn.sh; bash $W/cn.sh /tmp/khach2
+          bash kiem-mac/cap-nhat.sh /tmp/khach2
       - if: always()
         run: tail -20 /tmp/app*.txt /tmp/khach*/EditorLo/_may/loi.txt || true
