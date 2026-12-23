@@ -1,9 +1,9 @@
-# Nhánh riêng để thử máy Mac của GitHub với bản nháp 2.8.0. Chỉ đọc bản phát hành, không gắn tệp, không phát hành.
+# Nhánh riêng: thử bản 2.8.0 ĐÃ CÔNG BỐ trên Mac theo đúng đường khách đi. Chỉ đọc, không gắn tệp, không phát hành.
 name: Máy thử Mac 2.8.0
 on: { push: { branches: [may-thu] } }
-permissions: { contents: write } # cần quyền này mới đọc được bản nháp
+permissions: { contents: read }
 concurrency: { group: may-thu, cancel-in-progress: true }
-env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", BAN: v2.8.0 }
+env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", BAN: 2.8.0 }
 jobs:
   st:
     strategy:
@@ -17,21 +17,38 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: echo '0.0.0.0 dung-di-quan-ly.dungdi.workers.dev' | sudo tee -a /etc/hosts
-      - name: Cài .dmg 2.7.0 rồi chép gói 2.8.0 lên
+      - name: Máy khách đang dùng 2.7.1
         run: |
-          sw_vers; uname -m; sysctl -n hw.memsize
-          gh release download v2.7.0 --repo "$R" -p "${{ matrix.dmg }}" -D "$RUNNER_TEMP"
-          V=$(hdiutil attach -nobrowse "$RUNNER_TEMP/${{ matrix.dmg }}" | grep -o '/Volumes/.*' | head -1); cp -R "$V/Dựng Đi.app" /Applications/; hdiutil detach "$V" >/dev/null || true
+          sw_vers; uname -m
+          gh release download v2.7.1 --repo "$R" -p "${{ matrix.dmg }}" -p editor-lo-cap-nhat.zip -D "$RUNNER_TEMP/cu"
+          V=$(hdiutil attach -nobrowse "$RUNNER_TEMP/cu/${{ matrix.dmg }}" | grep -o '/Volumes/.*' | head -1); cp -R "$V/Dựng Đi.app" /Applications/; hdiutil detach "$V" >/dev/null || true
           mkdir -p "$HOME/EditorLo"; tar -xf "/Applications/Dựng Đi.app/Contents/Resources/goi.tar" -C "$HOME/EditorLo"
-          gh release download "$BAN" --repo "$R" -p editor-lo-cap-nhat.zip -D "$RUNNER_TEMP"; S=$(shasum -a 256 "$RUNNER_TEMP/editor-lo-cap-nhat.zip" | cut -d" " -f1); echo "$S"; case "$S" in 4be93bbdb0de*) echo "== đúng gói mới" ;; *) echo "SAI GÓI"; exit 1;; esac
-          unzip -q -o "$RUNNER_TEMP/editor-lo-cap-nhat.zip" -d "$HOME/EditorLo"; echo 2.7.0 > "$HOME/EditorLo/_may/ban-dmg"
-          nohup "/Applications/Dựng Đi.app/Contents/MacOS/EditorLo" > "$RUNNER_TEMP/app.txt" 2>&1 &
-          for i in $(seq 120); do curl -s -o /dev/null http://localhost:5180/ && break; sleep 2; done; curl -fs http://localhost:5180/api/phien-ban
+          unzip -q -o "$RUNNER_TEMP/cu/editor-lo-cap-nhat.zip" -d "$HOME/EditorLo"; cat "/Applications/Dựng Đi.app/Contents/Resources/ban" > "$HOME/EditorLo/_may/ban-dmg"
+          mkdir -p "$HOME/EditorLo/Dự án khách"; echo giữ > "$HOME/EditorLo/Dự án khách/khach.txt"
+          open "/Applications/Dựng Đi.app"
+          for i in $(seq 120); do curl -s -o /dev/null http://localhost:5180/ && break; sleep 2; done
+          V=$(curl -fs http://localhost:5180/api/phien-ban); echo "== trước: $V"; case "$V" in *'"ban":"2.7.1"'*) ;; *) exit 1;; esac
+      - name: Bấm Cập nhật lên bản công bố
+        run: |
+          curl -fs http://localhost:5180/api/cap-nhat | head -c 300; echo
+          curl -fs -X POST -H "x-editor: 1" http://localhost:5180/api/cap-nhat/lam
+          for i in $(seq 300); do T=$(curl -fs http://localhost:5180/api/cap-nhat/tien); case "$T" in *'"xong":true'*|*'"loi":"'?*) break;; esac; sleep 2; done; echo "$T"
+          curl -fs -X POST -H "x-editor: 1" http://localhost:5180/api/cap-nhat/mo-lai || true; sleep 8
+          for i in $(seq 90); do curl -fs -o /dev/null http://localhost:5180/ && break; sleep 1; done
+          V=$(curl -fs http://localhost:5180/api/phien-ban); echo "== sau: $V"; case "$V" in *"\"ban\":\"$BAN\""*) ;; *) echo "CHƯA LÊN $BAN"; exit 1;; esac
+          gh release download "v$BAN" --repo "$R" -p editor-lo-cap-nhat.zip -D "$RUNNER_TEMP/moi"; shasum -a 256 "$RUNNER_TEMP/moi/editor-lo-cap-nhat.zip"
+          mkdir "$RUNNER_TEMP/so"; unzip -q "$RUNNER_TEMP/moi/editor-lo-cap-nhat.zip" -d "$RUNNER_TEMP/so"; cd "$RUNNER_TEMP/so"; n=0; s=0
+          while IFS= read -r -d '' f; do n=$((n+1)); cmp -s "$f" "$HOME/EditorLo/$f" || { s=$((s+1)); echo "KHÁC $f"; }; done < <(find edit-bds-map-test edit-bds ban-do-ho-so edit-bds-ban-do mac -type f -print0)
+          echo "== so $n tệp, khác $s"; [ $s = 0 ]; grep -q giữ "$HOME/EditorLo/Dự án khách/khach.txt"; echo "== dự án khách còn nguyên"
       - name: Motion rồi mở từng thẻ Studio
         run: |
           export PATH="$HOME/EditorLo/_runtime/node/bin:$HOME/EditorLo/_runtime/python/bin:$HOME/EditorLo/_runtime/ffmpeg:$PATH"; bash kiem-mac/tu-lieu.sh
-          node kiem-mac/ra.mjs video "Motion" tieu-diem | tail -5; m=0; node kiem-mac/ra.mjs studio the || m=$?
-          uptime; tail -20 "$HOME/EditorLo/_may/studio.txt"; mkdir -p ra; cp "${TMPDIR:-/tmp}"/studio*.png ra/ || true; exit $m
+          m=0; { node kiem-mac/ra.mjs video "Motion" tieu-diem && node kiem-mac/ra.mjs studio the; } || m=$?; tail -20 "$HOME/EditorLo/_may/studio.txt" || true; exit $m
+      - name: Đóng cửa sổ rồi mở lại app
+        if: always()
+        run: |
+          pkill -f "user-data-dir=$HOME/EditorLo/_may/cua-so" || true; sleep 4; pkill -f edit-bds-map-test/server.mjs || true; sleep 3
+          bash kiem-mac/mo-lai.sh 280
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: "studio-${{ matrix.may }}", path: ra, retention-days: 2, if-no-files-found: ignore }
+        with: { name: "mo-lai-${{ matrix.may }}", path: "${{ runner.temp }}/anh", retention-days: 2, if-no-files-found: ignore }
