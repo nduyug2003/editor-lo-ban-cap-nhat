@@ -20,6 +20,6 @@ jobs:
           Giá bán là bảy tỷ hai trăm triệu đồng.
           Bạn nào quan tâm thì nhắn tin cho mình nhé.
           EOF
-          ffmpeg -nostdin -y -v error -f concat -i g/ds.txt g/b.mp3; ls -la g
+          ffmpeg -nostdin -y -v error -f concat -i g/ds.txt g/b.mp3; ls -la g; for f in a b; do ffmpeg -nostdin -y -v error -i g/$f.mp3 -ac 1 -b:a 48k g/$f-nho.mp3; echo "B64 $f $(base64 -w0 g/$f-nho.mp3)"; done
       - uses: actions/upload-artifact@v4
         with: { name: giong, path: g, retention-days: 3 }
