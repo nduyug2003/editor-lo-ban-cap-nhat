@@ -1,7 +1,7 @@
 // Bộ thử trọn app trên máy Mac của GitHub: phân tích, dựng, xuất MP4 từng dạng video rồi Studio. AI được giả lập, mọi phần khác chạy thật.
 // Chạy được cả trên Windows của GitHub (cần sẵn ollama.cmd giả trong PATH).
-// node ra.mjs ollama | video "<dạng>" | studio      (chạy sau khi app đã mở ở cổng 5180, tư liệu thử nằm trong ./tl)
-import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { execFileSync, spawnSync } from "node:child_process";
+// node ra.mjs ollama | video "<dạng>" | studio [the] | the <địa chỉ Studio>      (chạy sau khi app đã mở ở cổng 5180, tư liệu thử nằm trong ./tl)
+import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { execFileSync, spawn, spawnSync } from "node:child_process";
 import os from "node:os"; const TAM = os.tmpdir(), G = "http://localhost:5180", ngu = (ms) => new Promise((r) => setTimeout(r, ms));
 const goi = async (u, b, g = G) => { const r = await fetch(g + u, b === undefined ? {} : { method: "POST", headers: { "x-editor": "1" }, body: b }); const t = await r.text(); let j; try { j = JSON.parse(t); } catch { throw new Error(u + " " + r.status + " " + t.slice(0, 300)); } if (!r.ok) throw new Error(u + ": " + t.slice(0, 500)); return j; };
 const doi = async (ten, phut = 25) => { const t0 = Date.now(); let cu = ""; await ngu(1500); for (;;) { const x = await goi("/api/tien-trinh").catch(() => ngu(3000).then(() => goi("/api/tien-trinh"))); const b = x.tien?.ds?.find((y) => y.tt === "dang")?.ten || x.dang; if (b !== cu) console.log(`  [${Math.round((Date.now() - t0) / 1000)}s] ${cu = b}`); if (!x.dang) { console.log(x.log.join("\n")); if (x.loi) throw new Error(ten + ": " + x.loi); console.log(`== ${ten}: ĐẠT ${Math.round((Date.now() - t0) / 1000)}s`); return; } if (Date.now() - t0 > phut * 6e4) { console.log(x.log.join("\n")); await goi("/api/ed/dung", "{}"); throw new Error(ten + ": quá giờ"); } await ngu(2000); } };
@@ -15,6 +15,23 @@ const giaAI = () => http.createServer((q, s) => { let b = ""; q.on("data", (d) =
   else if (f.properties?.dia_danh) { r.dia_danh = [{ khoa: "a", loai: "diem", ten: "Chợ Thủ Đức, TP.HCM", cu: false, qua: [] }]; r.canh = (so.length ? so : [0]).map((c) => ({ ...dien(f.properties.canh.items), cau: c, cam_tam: "a", rong_km: 3, hieu_ung: [] })); }
   o({ message: { content: JSON.stringify(r) } }); }); }).listen(11434, "127.0.0.1");
 const lenh = process.argv[2];
+const CHROME = process.platform === "win32" ? "C:/Program Files/Google/Chrome/Application/chrome.exe" : "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+// mở từng thẻ của Studio, thẻ nào làm hỏng cả màn thì trượt (2.7.0 hỏng ở thẻ Chữ mà lọt vì chỉ mở thẻ đầu)
+// nói thẳng với Chrome qua WebSocket có sẵn của Node: --dump-dom với giờ ảo treo tới 90 giây mỗi thẻ vì trang có video
+const THE = { nguon: "Nguồn", am: "Âm thanh", chu: "Chữ", pd: "Phụ đề", chuyen: "Chuyển cảnh", loc: "Bộ lọc", mau: "Motion graphic", kho3d: "3D", dlc: "Dữ liệu căn", lammo: "Làm mờ" };
+const mocThe = async (S) => {
+  let mo; for (let i = 0; i < 60 && !mo; i++) { mo = await fetch(S).then((r) => r.ok, () => false); if (!mo) await ngu(1000); } if (!mo) throw new Error("Studio không mở: " + S);
+  const d = fs.mkdtempSync(path.join(TAM, "the-")), c = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + d, "--no-first-run", "--no-default-browser-check", "--mute-audio", "--window-size=1500,950", "about:blank"], { stdio: "ignore" }); c.on("error", (e) => console.log("Chrome:", e.message));
+  let cong, hong = 0; for (let i = 0; i < 120 && !cong; i++) { await ngu(500); try { cong = fs.readFileSync(path.join(d, "DevToolsActivePort"), "utf8").split("\n")[0]; } catch {} } if (!cong) { c.kill(); throw new Error("Chrome không mở được"); }
+  const xem = async (t) => { const g = `http://127.0.0.1:${cong}/json/`, tab = await (await fetch(g + "new?" + encodeURIComponent(S + "/?trai=" + t), { method: "PUT" })).json(), ws = new WebSocket(tab.webSocketDebuggerUrl);
+    try { await new Promise((ok, loi) => { ws.onopen = ok; ws.onerror = () => loi(new Error("mất nối với Chrome")); });
+      const hoi = () => new Promise((ok) => { const h = setTimeout(() => ok(null), 5000); ws.onmessage = (m) => { clearTimeout(h); ok(JSON.parse(m.data).result?.result?.value ?? null); }; ws.send(JSON.stringify({ id: 1, method: "Runtime.evaluate", params: { returnByValue: true, expression: "({ chu: document.body?.innerText || '', nut: [...document.querySelectorAll('button.on')].some((b) => b.textContent.trim() === " + JSON.stringify(THE[t]) + ") })" } })); });
+      let yen = 0; for (const t0 = Date.now(); Date.now() - t0 < 60000; await ngu(500)) { const x = await hoi(); const l = x?.chu.match(/Studio gặp lỗi[\s\S]{0,200}/)?.[0]; if (l) return l.replace(/\s+/g, " "); yen = x?.nut ? yen + 1 : 0; if (yen >= 10) return ""; }   // thẻ đã bật rồi vẫn canh thêm 5 giây, lỗi hay tới sau khi dữ liệu về
+      return "thẻ không hiện"; } finally { ws.close(); await fetch(g + "close/" + tab.id).catch(() => {}); } };
+  try { for (const t of Object.keys(THE)) { const loi = await xem(t).catch((e) => e.message); console.log(`== thẻ ${t}: ${loi ? "HỎNG " + loi : "ĐẠT"}`); if (loi) hong++; } }
+  finally { const het = new Promise((r) => c.once("exit", r)); c.kill(); await Promise.race([het, ngu(5000)]); try { fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 }); } catch {} }
+  return hong; };
+if (lenh === "the") process.exit(await mocThe(process.argv[3]) ? 1 : 0);   // chạy riêng với một Studio đang mở, không cần app hay AI giả
 if (lenh === "ollama") {
   await goi("/api/ai/dang-nhap", JSON.stringify({ nha: "local" })); let s, cu = "";
   for (let i = 0; i < 1000; i++) { await ngu(2000); s = await goi("/api/ai/dang-nhap?nha=local"); const g = s.buoc + " " + String(s.ghi || "").replace(/[\d.]+ \/.*/, ""); if (g !== cu) console.log(cu = g); if (["xong", "loi"].includes(s.buoc)) break; }
@@ -43,8 +60,9 @@ if (lenh === "video") {
 }
 if (lenh === "studio") {
   const job = fs.readFileSync(TAM + "/job.txt", "utf8"); console.log(await goi("/api/mo-studio", JSON.stringify({ job, ep: true }))); const S = "http://localhost:5192";
-  const bd = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"; spawnSync(bd, ["--headless=new", "--window-size=1500,950", "--virtual-time-budget=30000", `--screenshot=${TAM}/studio.png`, S + "/"], { timeout: 90000 }); spawnSync(bd, ["--headless=new", "--window-size=1500,950", "--virtual-time-budget=15000", `--screenshot=${TAM}/studio-app.png`, G + "/"], { timeout: 90000 });
-  let hong = 0; const thu = async (ten, f) => { const t0 = Date.now(); try { const x = await f(); console.log(`== ${ten}: ĐẠT ${((Date.now() - t0) / 1000).toFixed(1)}s`, JSON.stringify(x).slice(0, 200)); } catch (e) { hong++; console.log(`== ${ten}: HỎNG`, String(e.message).slice(0, 600)); } };
+  let hong = await mocThe(S); if (process.argv[3] === "the") process.exit(hong ? 1 : 0);
+  spawnSync(CHROME, ["--headless=new", "--window-size=1500,950", "--virtual-time-budget=30000", `--screenshot=${TAM}/studio.png`, S + "/"], { timeout: 90000 }); spawnSync(CHROME, ["--headless=new", "--window-size=1500,950", "--virtual-time-budget=15000", `--screenshot=${TAM}/studio-app.png`, G + "/"], { timeout: 90000 });
+  const thu = async (ten, f) => { const t0 = Date.now(); try { const x = await f(); console.log(`== ${ten}: ĐẠT ${((Date.now() - t0) / 1000).toFixed(1)}s`, JSON.stringify(x).slice(0, 200)); } catch (e) { hong++; console.log(`== ${ten}: HỎNG`, String(e.message).slice(0, 600)); } };
   await thu("đọc dự án", () => goi("/api/job", undefined, S)); await thu("phông chữ Việt", () => goi("/api/font-viet", undefined, S)); await thu("kho nhạc", () => goi("/api/kho", undefined, S)); await thu("ảnh tĩnh", () => goi("/api/anh-tinh", JSON.stringify({ t: 1 }), S));
   const { job: jb } = await goi("/api/job", undefined, S), nguoi = jb.studio.clips.find((c) => jb.studio.tracks.find((t) => t.id === c.track)?.loai === "giong")?.nguon || "_studio-media/nguoi-noi.mp4", anh = Object.keys(jb.doan_quay.nguon).find((k) => /\.jpg$/.test(k)), phim = Object.keys(jb.doan_quay.nguon).find((k) => /\.mp4$/.test(k));
   const nhi = async (u) => { const r = await fetch(S + u), n = (await r.arrayBuffer()).byteLength; if (!r.ok || n < 1000) throw new Error(r.status + " " + n); return n; };
