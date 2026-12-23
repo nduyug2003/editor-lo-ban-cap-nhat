@@ -1,8 +1,21 @@
 {
- "ban": "2.5.1",
- "ghi_chu": "MÁY MAC: bản này phải cài lại 1 lần bằng file .dmg mới, nút Cập nhật ở bản cũ trên Mac không cài được. Từ 2.5.1 trở đi bấm Cập nhật là xong; App gặp lỗi giữa chừng thì tự đổi cách khác và làm tiếp: AI hỏng, chép lời hỏng, tải bản đồ hỏng hay xuất hỏng đều không đứng lại, chỉ ghi chú nhẹ; Sửa lỗi \"Chưa tạo được giọng AI\": giọng nam hỏng thì thay bằng giọng nam khác, giọng nữ thay bằng giọng nữ khác; Sửa lỗi video vệ tinh dừng ở bước Cắt và ghép lời nói, không bấm thử lại được; Bản đồ tìm đúng vị trí dự án khi địa chỉ ghi kèm tên đường, quận hoặc tỉnh cũ (Thủ Đức, Bình Dương, Đồng Nai...); App tự nhận ra video người nói khi không rõ file nào, không còn báo \"Chưa có video người nói\" rồi đứng lại; Có Mã hỗ trợ ở góc dưới bên trái: gửi mã này khi cần giúp, bên mình tìm ra máy và lỗi ngay; App gửi báo cáo lỗi ẩn danh để sửa nhanh hơn, không gửi video hay kịch bản",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.5.1/editor-lo-cap-nhat.zip",
+ "ban": "2.6.0",
+ "ghi_chu": "Video bản đồ vệ tinh đẹp hơn: camera bay vào khu đất rồi lượn nhẹ, khung hình tự ôm trọn khu đất, tuyến đường, nhà ga và đường ray vẽ theo mạng đường thật; Thêm 3 hiệu ứng bản đồ: khối kính minh hoạ, mạng đường sáng quanh dự án, cột sáng đánh dấu vị trí; Video người nói có thêm 3 phong cách dựng: Chữ Cao Cấp, Sub và Hiệu Ứng, Edit Toàn Diện; Mở Studio là thấy từng lớp riêng: chữ, khung, nhãn bản đồ, thẻ, icon, biểu đồ, âm thanh đều chỉnh được màu, chữ, vị trí; Studio có thêm các mẫu chữ mới; Bỏ bước chọn \"Kiểu khung chữ\", app tự chọn khung hợp với video. Video cũ giữ nguyên như trước; Mạng chặn phông chữ thì video vẫn dựng tiếp, không dừng giữa chừng",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.6.0/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "2.6.0",
+   "ngay": "23/12/2026",
+   "thay_doi": [
+    "Video bản đồ vệ tinh đẹp hơn: camera bay vào khu đất rồi lượn nhẹ, khung hình tự ôm trọn khu đất, tuyến đường, nhà ga và đường ray vẽ theo mạng đường thật",
+    "Thêm 3 hiệu ứng bản đồ: khối kính minh hoạ, mạng đường sáng quanh dự án, cột sáng đánh dấu vị trí",
+    "Video người nói có thêm 3 phong cách dựng: Chữ Cao Cấp, Sub và Hiệu Ứng, Edit Toàn Diện",
+    "Mở Studio là thấy từng lớp riêng: chữ, khung, nhãn bản đồ, thẻ, icon, biểu đồ, âm thanh đều chỉnh được màu, chữ, vị trí",
+    "Studio có thêm các mẫu chữ mới",
+    "Bỏ bước chọn \"Kiểu khung chữ\", app tự chọn khung hợp với video. Video cũ giữ nguyên như trước",
+    "Mạng chặn phông chữ thì video vẫn dựng tiếp, không dừng giữa chừng"
+   ]
+  },
   {
    "ban": "2.5.1",
    "ngay": "23/12/2026",
@@ -436,28 +449,7 @@
     "Nút đang chạy AI hiện số giây đã chờ, biết app vẫn đang làm",
     "Mac: cửa sổ Terminal lúc cài lần đầu tự đóng khi xong"
    ]
-  },
-  {
-   "ban": "1.1.0",
-   "ngay": "10/12/2026",
-   "thay_doi": [
-    "Trợ lý Robo Lỏ: linh vật ở cột phải, bấm vào để hỏi cách dùng app, trả lời bằng AI bạn đang dùng",
-    "Nút Đăng nhập AI ở góc trên: Gemini miễn phí bằng tài khoản Google của bạn (khuyên dùng), hoặc Claude / ChatGPT",
-    "AI trên máy mạnh và nhanh hơn nhiều: chạy bằng card đồ hoạ, xem ảnh khoảng 3 giây, viết kịch bản khoảng 15 giây",
-    "Gemini hết lượt miễn phí hoặc mất mạng thì app tự chuyển sang AI trên máy",
-    "Màn chào lần đầu: nút Đăng nhập Google miễn phí nổi bật",
-    "Sửa lỗi nút Lập kế hoạch dựng bị xoay chéo",
-    "Studio mở ngay trong cửa sổ app, bố cục giống CapCut, chọn tỉ lệ khung 9:16 / 16:9 / 1:1 / 4:5",
-    "Studio: thêm ô chữ, chọn font Việt hoá, phụ đề tự động sửa từng dòng, 24 chuyển cảnh, 16 bộ lọc, hoạt ảnh Vào / Ra, lật gương",
-    "Trang đầu: ô Tự edit video (như CapCut)",
-    "Giọng đọc làm lại: tạo giọng từ kịch bản, nghe từng câu, chỉnh tốc độ; kết nối ElevenLabs có hướng dẫn; giọng dự phòng khi mất mạng",
-    "Phong cách edit: 8 mẫu + ô tự mô tả, đổi lại được sau khi dựng",
-    "Video người nói: chữ nhấn theo bộ mẫu chữ Studio, phụ đề hiện cả cụm",
-    "Đổi tên, xoá, mở thư mục dự án; hộp thoại và menu chuột phải riêng của app",
-    "Bảng cập nhật mới trong app: xem có gì mới, Cập nhật ngay hoặc Để sau",
-    "Mac: sửa lỗi cài thư viện Python trên Mac đời cũ"
-   ]
   }
  ],
- "sha256": "c350a095c4908eb1d6287effafc884e4a21c83a878a06f082417fe10a16caa6b"
+ "sha256": "5d459f4ac859af60e8d1cf14a3fdead79d399aee88ec047c12766cc5538c7a50"
 }
