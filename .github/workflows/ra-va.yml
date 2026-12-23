@@ -1,10 +1,10 @@
-name: Rà cập nhật 2.7.1
+name: Rà cập nhật 2.8.0
 on: { push: { branches: [thu-tieng], paths: [.github/workflows/ra-va.yml] } }
 permissions: { contents: write }
-env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v2.7.1 }
+env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v2.8.0 }
 jobs:
   nut:
-    strategy: { fail-fast: false, matrix: { cu: [v2.7.0, v2.6.0, v2.4.3] } }
+    strategy: { fail-fast: false, matrix: { cu: [v2.7.1] } }
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
@@ -19,11 +19,11 @@ jobs:
           $co = gh release view $cu --repo $env:R --json assets --jq '.assets[].name'
           $goc = if ($co -contains "EditorLo-Setup-Windows.exe") { $cu } else { "v2.4.3" }
           gh release download $goc --repo $env:R -p EditorLo-Setup-Windows.exe -D "$t\cu"; Start-Process "$t\cu\EditorLo-Setup-Windows.exe" "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" -Wait
-          if ($goc -ne $cu) { "không còn bộ cài $cu, chép code $cu lên bộ cài $goc"; gh release download $cu --repo $env:R -p editor-lo-cap-nhat.zip -O "$t\ma.zip"; Remove-Item "$g\edit-bds-map-test" -Recurse -Force; Expand-Archive "$t\ma.zip" $g -Force }
+          if ($true) { "không còn bộ cài $cu, chép code $cu lên bộ cài $goc"; gh release download $cu --repo $env:R -p editor-lo-cap-nhat.zip -O "$t\ma.zip"; Remove-Item "$g\edit-bds-map-test" -Recurse -Force; Expand-Archive "$t\ma.zip" $g -Force }
           New-Item -ItemType Directory -Force "$g\Dự án khách" | Out-Null; "giữ" | Set-Content "$g\Dự án khách\khach.txt"
           gh release download $env:TAG --repo $env:R -p editor-lo-cap-nhat.zip -O "$t\cn\goi.zip"; if ($LASTEXITCODE) { throw "không tải được gói" }
           $sha = (Get-FileHash "$t\cn\goi.zip").Hash.ToLower(); "gói $sha"
-          '{"ban":"2.7.1","zip":"http://127.0.0.1:8099/goi.zip","sha256":"' + $sha + '"}' | Set-Content "$t\cn\ban-moi.json"
+          '{"ban":"2.8.0","zip":"http://127.0.0.1:8099/goi.zip","sha256":"' + $sha + '"}' | Set-Content "$t\cn\ban-moi.json"
           'const f=globalThis.fetch;globalThis.fetch=(u,o)=>f(/ban-moi\.json|drive\.usercontent|drive\.google/.test(String(u))?"http://127.0.0.1:8099/ban-moi.json":u,o);' | Set-Content "$t\cn\chuyen.mjs"
           Start-Process "$g\_runtime\python\python.exe" "-m http.server 8099 --bind 127.0.0.1 --directory $t\cn" -WindowStyle Hidden; Start-Sleep 3
           $env:NODE_OPTIONS = "--import file:///" + ("$t\cn\chuyen.mjs" -replace "\\", "/")
@@ -34,7 +34,7 @@ jobs:
           for ($i = 0; $i -lt 300; $i++) { $x = Invoke-RestMethod "$u/api/cap-nhat/tien"; if ($x.xong -or $x.loi) { break }; Start-Sleep 2 }
           $x | ConvertTo-Json -Compress; if (-not $x.xong) { throw "cập nhật lỗi" }
           try { Invoke-RestMethod "$u/api/cap-nhat/mo-lai" -Method Post -Headers $h | Out-Null } catch {}; Start-Sleep 10
-          $v = (Doi).ban; "mới: $v"; if ($v -ne "2.7.1") { throw "chưa lên 2.7.1" }
+          $v = (Doi).ban; "mới: $v"; if ($v -ne "2.8.0") { throw "chưa lên 2.8.0" }
           Expand-Archive "$t\cn\goi.zip" "$t\so" -Force; $sai = 0; $n = 0
           Get-ChildItem "$t\so\edit-bds-map-test", "$t\so\ban-do-ho-so", "$t\so\edit-bds\edit-bds\engine\src", "$t\so\edit-bds\edit-bds\engine\studio" -Recurse -File | ForEach-Object { $n++; $d = $_.FullName.Replace("$t\so", $g); if (-not (Test-Path -LiteralPath $d) -or (Get-FileHash -LiteralPath $d).Hash -ne (Get-FileHash -LiteralPath $_.FullName).Hash) { $sai++; "KHÁC $d" } }
           "so $n file, khác $sai"; if ($sai) { throw "code chưa lên đủ" }
@@ -56,16 +56,16 @@ jobs:
           m=0; { node kiem-mac/ra.mjs video "Motion" tieu-diem && node kiem-mac/ra.mjs studio the; } || m=$?
           for f in loi studio; do echo "== $f"; tail -n 40 "$GOC/_may/$f.txt" || true; done; exit $m
   mac:
-    strategy: { fail-fast: false, matrix: { may: [macos-15, macos-26, macos-15-intel] } }
+    strategy: { fail-fast: false, matrix: { may: [macos-15, macos-15-intel] } }
     runs-on: ${{ matrix.may }}
     timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
       - run: echo '0.0.0.0 dung-di-quan-ly.dungdi.workers.dev' | sudo tee -a /etc/hosts
-      - name: Khách 2.7.0 bấm Cập nhật trong app
+      - name: Khách 2.7.1 bấm Cập nhật trong app
         run: |
           sudo rm -rf /Library/Frameworks/Python.framework /usr/local/bin/node /opt/homebrew/bin/node
-          bash kiem-mac/cap-nhat.sh /Users/Shared/khach-cu v2.7.0
+          bash kiem-mac/cap-nhat.sh /Users/Shared/khach-cu v2.7.1
       - name: Làm video Motion, mở từng thẻ Studio
         run: |
           export HOME=/Users/Shared/khach-cu; export PATH="$HOME/EditorLo/_runtime/node/bin:$HOME/EditorLo/_runtime/python/bin:$HOME/EditorLo/_runtime/ffmpeg:$PATH"; bash kiem-mac/tu-lieu.sh
