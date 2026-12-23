@@ -1,8 +1,20 @@
 {
- "ban": "2.7.0",
- "ghi_chu": "Sửa lỗi xuất MP4 bị dừng giữa chừng: hình hay video nào đọc không được thì app tự sửa rồi dựng tiếp, bấm Xuất một lần là ra video; Xuất dở mà bị ngắt thì lần sau làm tiếp từ chỗ đã dựng, nút Xuất ngoài app không tự bỏ hình của bạn nữa; Thêm 3 phong cách cho video người nói: Chữ Cao Cấp, Sub và Hiệu Ứng, Edit Toàn Diện; Thêm 2 kiểu video motion: Bản Thảo và Tiêu Điểm, kèm kho 500 hình minh hoạ; Video bản đồ vệ tinh có thêm logo, ảnh đại diện, tên và số hotline của bạn; App tự tìm vị trí và khoanh ranh dự án sát hơn; có ô gửi tài liệu ranh đất để đối chiếu; Hai ô nhắn sửa video nay bỏ câu đọc, tắt bật và chỉnh nhạc nền được theo lời nhắn; Kết nối ElevenLabs tự thử lại khi mạng chập chờn và báo đúng chỗ cần sửa; Gemini miễn phí không còn dừng giữa chừng vì đòi quyền chạy lệnh trên máy; Nút Mở thư mục trên Windows đưa thư mục lên trước app; Mac: bộ cài mới xử lý lỗi báo không thể mở python3.12. Máy đang bị thì tải lại bộ cài rồi cài đè, video cũ giữ nguyên; Mac chạy macOS cũ không còn mất phần chép lời nói. Dựng Đi cần macOS 13.5 trở lên; Giọng Hoài My, Nam Minh đọc đúng giọng đã chọn, không tự đổi sang giọng khác; Đăng nhập ChatGPT: ô dán nhận nhiều dạng địa chỉ, lượt đăng nhập đã đóng thì app tự mở lại; Sửa kế hoạch bằng lời nhắn không còn lỗi với dự án làm từ bản cũ; Bỏ nút AI Agent sửa video",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.7.0/editor-lo-cap-nhat.zip",
+ "ban": "2.7.1",
+ "ghi_chu": "Sửa lỗi Studio hiện \"Studio gặp lỗi\" khi bấm thẻ Chữ; Góp ý trong app gửi được trở lại, kèm ảnh; mất mạng thì app tự gửi lại sau; Đổi tên Motion Địa Ốc thành Motion Graphic, thêm video xem thử; Thanh bước hiện rõ chữ Hoàn thành khi đang chọn; Gemini bị Google từ chối thì báo rõ bằng tiếng Việt và làm tiếp bằng AI trên máy nếu có; Máy thiếu thư viện chép lời thì app tự cài lại ngay, không cần mở lại app",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.7.1/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "2.7.1",
+   "ngay": "23/12/2026",
+   "thay_doi": [
+    "Sửa lỗi Studio hiện \"Studio gặp lỗi\" khi bấm thẻ Chữ",
+    "Góp ý trong app gửi được trở lại, kèm ảnh; mất mạng thì app tự gửi lại sau",
+    "Đổi tên Motion Địa Ốc thành Motion Graphic, thêm video xem thử",
+    "Thanh bước hiện rõ chữ Hoàn thành khi đang chọn",
+    "Gemini bị Google từ chối thì báo rõ bằng tiếng Việt và làm tiếp bằng AI trên máy nếu có",
+    "Máy thiếu thư viện chép lời thì app tự cài lại ngay, không cần mở lại app"
+   ]
+  },
   {
    "ban": "2.7.0",
    "ngay": "23/12/2026",
@@ -452,15 +464,7 @@
    "thay_doi": [
     "Hiện dòng bản quyền Editor Lỏ — © nduyug trong app"
    ]
-  },
-  {
-   "ban": "1.2.0",
-   "ngay": "10/12/2026",
-   "thay_doi": [
-    "Tăng bảo mật: làm rối mã nguồn, chống sao chép phần mềm",
-    "Thêm bản quyền Editor Lỏ — © nduyug"
-   ]
   }
  ],
- "sha256": "0035ded01dc0732e25105bccc6f40fe321acf74464d38b269b07b6b4b04fb719"
+ "sha256": "f890c65ea5d42b04be7113957466e64e503c0956f61721f1b1cc37c58374c24e"
 }
