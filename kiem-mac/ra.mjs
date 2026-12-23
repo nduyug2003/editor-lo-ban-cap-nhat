@@ -15,7 +15,7 @@ const giaAI = () => http.createServer((q, s) => { let b = ""; q.on("data", (d) =
   else if (f.properties?.dia_danh) { r.dia_danh = [{ khoa: "a", loai: "diem", ten: "Chợ Thủ Đức, TP.HCM", cu: false, qua: [] }]; r.canh = (so.length ? so : [0]).map((c) => ({ ...dien(f.properties.canh.items), cau: c, cam_tam: "a", rong_km: 3, hieu_ung: [] })); }
   o({ message: { content: JSON.stringify(r) } }); }); }).listen(11434, "127.0.0.1");
 const lenh = process.argv[2];
-const CHROME = process.platform === "win32" ? "C:/Program Files/Google/Chrome/Application/chrome.exe" : "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = process.platform === "win32" ? "C:/Program Files/Google/Chrome/Application/chrome.exe" : process.platform === "linux" ? "/opt/pw-browsers/chromium" : "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 // mở từng thẻ của Studio, thẻ nào làm hỏng cả màn thì trượt (2.7.0 hỏng ở thẻ Chữ mà lọt vì chỉ mở thẻ đầu)
 // nói thẳng với Chrome qua WebSocket có sẵn của Node: --dump-dom với giờ ảo treo tới 90 giây mỗi thẻ vì trang có video
 const THE = { nguon: "Nguồn", am: "Âm thanh", chu: "Chữ", pd: "Phụ đề", chuyen: "Chuyển cảnh", loc: "Bộ lọc", mau: "Motion graphic", kho3d: "3D", dlc: "Dữ liệu căn", lammo: "Làm mờ" };
@@ -42,8 +42,9 @@ if (lenh === "ollama") {
 const WIN = process.platform === "win32"; if (!WIN) { spawnSync("pkill", ["-if", "ollama"]); await ngu(3000); } if (!WIN && !fs.existsSync("/Applications/Ollama.app") && !fs.existsSync("/usr/local/bin/ollama")) execFileSync("sudo", ["bash", "-c", "mkdir -p /usr/local/bin; printf '#!/bin/bash\\nexit 0\\n' > /usr/local/bin/ollama; chmod +x /usr/local/bin/ollama"]);
 giaAI(); await goi("/api/ai/chon", JSON.stringify({ nha: "local" }));
 for (let i = 0; i < 40 && !(await goi("/api/ai")).ds.find((x) => x.id === "local")?.dn; i++) await ngu(2000);   // app nhớ "chưa đăng nhập" 60 giây từ lúc AI giả chưa chạy
+if (lenh === "ky") { await (await import("./thu-ky.mjs")).default({ goi, doi, ngu, TAM }); process.exit(process.exitCode || 0); }
 if (lenh === "video") {
-  const PC = { "chu-cao-cap": "c0ca0ca901", "sub-hieu-ung": "50b41e0002", "edit-toan-dien": "ed17d1e003", "ban-thao": "ba47a00004", "tieu-diem": "71e0d1e005" }, loai = process.argv[3], pm = PC[process.argv[4]], bd = loai === "Bản đồ", kin = bd || loai === "Motion", { job } = await goi("/api/ed/moi", JSON.stringify({ ten: "Rà " + loai, loai })); 
+  const PC = { "chu-cao-cap": "c0ca0ca901", "sub-hieu-ung": "50b41e0002", "edit-toan-dien": "ed17d1e003", "ban-thao": "ba47a00004", "tieu-diem": "71e0d1e005" }, loai = process.argv[3], pm = PC[process.argv[4]] || process.argv[4], bd = loai === "Bản đồ", kin = bd || loai === "Motion", { job } = await goi("/api/ed/moi", JSON.stringify({ ten: "Rà " + loai, loai })); 
   if (!kin) { const { ten } = await goi(`/api/ed/tep?job=${encodeURIComponent(job)}&ten=${encodeURIComponent("người nói.mov".normalize("NFD"))}`, fs.readFileSync("tl/noi.mov")); await goi("/api/ed/luu", JSON.stringify({ job, file: ten, loai: "nguoi-noi" })); }
   for (const f of ["anh.heic", "iphone.mov", "anh.jpg", "anh2.jpg", "anh3.jpg", "brochure.pdf", "may-quay.mts", "ghi.amr", "hong.mp4", "hong.jpg"]) if (fs.existsSync("tl/" + f)) console.log(f, JSON.stringify(await goi(`/api/ed/tep?job=${encodeURIComponent(job)}&ten=${encodeURIComponent("cảnh " + f)}`, fs.readFileSync("tl/" + f)).catch((e) => e.message)));
   await goi("/api/ed/luu", JSON.stringify({ job, thong_tin: { du_an: "Nhà Thủ Đức", vi_tri: "10.8497, 106.7537" }, yeu_cau: { ...(pm && { phong_mau: pm }), ...(kin && { giong: "nu" }) }, ...(kin ? { kich_ban: "Thủ Đức nằm ở phía đông thành phố Hồ Chí Minh. Từ chợ Thủ Đức đi vào trung tâm khoảng mười lăm cây số." } : {}) }));

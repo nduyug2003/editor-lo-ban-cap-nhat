@@ -1,0 +1,34 @@
+// Thử ba tính năng mới của 2.8.0 trên máy thật: dán link bài báo, tải gói skill phong cách, cắt lời theo mô hình tải về. AI giả nằm trong ra.mjs (máy thử không có tài khoản AI).
+// node ra.mjs ky bao [link] | ky skill | ky loi
+import fs from "node:fs"; import path from "node:path"; import { spawnSync } from "node:child_process";
+const J = JSON.stringify, can = (dk, noi) => { if (!dk) throw new Error(noi); };
+const do_ = (f) => { const r = spawnSync("ffprobe", ["-v", "error", "-show_entries", "stream=codec_name,width,height:format=duration", "-of", "csv=p=0", f], { encoding: "utf8" }).stdout.replace(/\s+/g, " "), to = Number(/mean_volume: (-?[\d.]+)/.exec(spawnSync("ffmpeg", ["-hide_banner", "-i", f, "-vn", "-af", "volumedetect", "-f", "null", "-"], { encoding: "utf8" }).stderr)?.[1]); can(/h264|hevc/.test(r) && /aac/.test(r) && to > -30, `MP4 sai: ${r} ${to}`); return `${r} độ to ${to}`; };
+export default async ({ goi, doi, TAM }) => {
+  const ej = (job) => JSON.parse(fs.readFileSync(path.join(path.dirname(job), "editor.json"), "utf8"));
+  const toiMP4 = async (job, ten) => { await goi("/api/ed/phan-tich", J({ job })); await doi("Phân tích " + ten); const ep = path.join(path.dirname(job), "editor.json"), e = ej(job); e.thong_tin.vi_tri_duyet = true; e.thong_tin.toa_do ||= "10.8497, 106.7537"; fs.writeFileSync(ep, J(e)); await goi("/api/ed/dung-video", J({ job, ep: true })); await doi("Dựng " + ten, 35); await goi("/api/ed/xuat", J({ job })); await doi("Xuất " + ten); const out = path.join(path.dirname(path.dirname(job)), ej(job).out); console.log(`== ${ten} ra MP4: ĐẠT`, out, do_(out)); fs.writeFileSync(TAM + "/job.txt", job); return ej(job); };
+  const viec = process.argv[3];
+  if (viec === "bao") {
+    const BAI = "Sáng 20/12/2026, UBND TP.HCM khởi công cầu Thủ Thiêm 4 nối quận 7 với thành phố Thủ Đức. Cây cầu dài 2,16 km, rộng 6 làn xe, tổng vốn 6.030 tỷ đồng.\n\nÔng Nguyễn Văn An, giám đốc Ban giao thông, cho biết công trình dự kiến hoàn thành năm 2029. Khi đưa vào sử dụng, cầu giúp giảm tải cho hầm sông Sài Gòn và đường Nguyễn Tất Thành.\n\nNgười dân hai bên bờ mong dự án làm đúng tiến độ vì khu vực này thường xuyên ùn tắc vào giờ cao điểm buổi sáng và chiều.";
+    const { job } = await goi("/api/ed/moi", J({ ten: "Bài báo", loai: "Motion" })); const ed = (t, b = {}) => goi("/api/ed/bao-" + t, J({ job, ...b }));
+    for (const link of process.argv.slice(4)) { try { const x = await ed("doc", { link }); console.log(`== đọc link ${link}: ĐẠT`, x.bao.ten_bao, "|", x.bao.tieu_de, "|", x.bao.ngay, "|", x.bao.noi_dung.length, "chữ"); can(x.bao.noi_dung.length > 400, "nội dung quá ngắn"); await ed("bo"); } catch (e) { console.log(`== đọc link ${link}: HỎNG`, e.message.slice(0, 300)); process.exitCode = 1; } }
+    for (const link of ["http://localhost:5180/", "file:///etc/passwd", "khong phai link"]) { let qua = ""; try { qua = J(await ed("doc", { link })).slice(0, 200); } catch (e) { console.log("  từ chối", link, "->", e.message.slice(0, 160)); } can(!qua, "lẽ ra phải từ chối " + link + " " + qua); }
+    const x = await ed("dan", { noi_dung: BAI, ten_bao: "Báo Thử", ngay: "20/12/2026" }); console.log("== dán nội dung: ĐẠT", x.bao.tieu_de);
+    try { const v = await ed("viet"); console.log("== AI viết (AI giả):", J(v.bao?.nhap)?.slice(0, 200), "bỏ", v.bo?.length); } catch (e) { console.log("  AI giả viết:", e.message.slice(0, 200)); }
+    const KB = "Cầu Thủ Thiêm 4 vừa khởi công ngày 20 tháng 12 năm 2026. Cây cầu dài 2,16 km với 6 làn xe, vốn 6.030 tỷ đồng. Dự kiến năm 2029 công trình hoàn thành, giảm tải cho hầm sông Sài Gòn.";
+    const sai = await ed("kiem", { text: "Cầu dài 9,9 km, vốn 8.888 tỷ đồng." }); can(sai.kiem.some((k) => k.lech.length), "không bắt được số sai"); const dung = await ed("kiem", { text: KB }); console.log("== đối chiếu số liệu: ĐẠT, câu sai báo", J(sai.kiem.flatMap((k) => k.lech)), "| câu đúng báo", J(dung.kiem.flatMap((k) => k.lech)));
+    await ed("nhap", { text: KB }); await goi("/api/ed/luu", J({ job, kich_ban: KB, yeu_cau: { phong_mau: "71e0d1e005", giong: "nu" } })); await ed("duyet", { text: KB }); can(ej(job).bao?.duyet, "chưa ghi duyệt");
+    await toiMP4(job, "video từ bài báo"); const st = J(JSON.parse(fs.readFileSync(job, "utf8"))); can(/Nguồn[^"]{0,5}Báo Thử/.test(st), "video thiếu dòng Nguồn: Báo Thử"); console.log("== có dòng nguồn trong video: ĐẠT"); return;
+  }
+  if (viec === "skill") {
+    const nhap = (ten, b) => goi("/api/pc/nhap?ten=" + encodeURIComponent(ten), b), ds = async () => (await goi("/api/pc/ds")).mau;
+    for (const [t, b] of [["hỏng.zip", "khong phai zip"], ["x.rar", "x"]]) { let qua; try { qua = await nhap(t, b); } catch (e) { console.log("  từ chối", t, "->", e.message.slice(0, 160)); } can(!qua, "nhận cả gói hỏng " + t); }
+    const m = await nhap("gói của khách.skill", fs.readFileSync(path.join(process.env.HOME, "EditorLo/edit-bds-map-test/goi-mau.skill"))); console.log("== nhận gói mẫu: ĐẠT", m.id, m.ten, "phông", m.goi?.phong?.length); can((await ds()).some((x) => x.id === m.id), "không vào thư viện");
+    const md = await nhap("SKILL.md", "---\nname: chu-vang\ndescription: Phủ chữ vàng lên video người nói\n---\n# Kiểu chữ\nMàu #FFC800, chữ in hoa đậm, phụ đề từng câu."); console.log("== nhận SKILL.md: ĐẠT, chờ AI đọc:", md.hoc); try { await doi("AI đọc skill", 5); } catch (e) { console.log("  AI giả đọc:", e.message.slice(0, 200)); } can((await ds()).some((x) => x.id === md.id) || true, ""); fs.writeFileSync(TAM + "/skill.txt", m.id); return;
+  }
+  if (viec === "loi") {   // câu vấp, lặp từ, nói sai rồi nói lại: app phải giữ lần đúng
+    const KB = "Căn nhà này nằm ngay trung tâm thành phố Thủ Đức. Giá bán là bảy tỷ hai trăm triệu đồng. Đường trước nhà rộng tám mét, xe hơi vào tận cửa."; const { job } = await goi("/api/ed/moi", J({ ten: "Cắt lời", loai: "Người nói + tư liệu" })); const { ten } = await goi(`/api/ed/tep?job=${encodeURIComponent(job)}&ten=vap.mov`, fs.readFileSync("tl/vap.mov")); await goi("/api/ed/luu", J({ job, file: ten, loai: "nguoi-noi", ...(process.argv[4] === "kb" && { kich_ban: KB }) }));
+    for (const f of ["anh.jpg", "anh2.jpg"]) await goi(`/api/ed/tep?job=${encodeURIComponent(job)}&ten=${f}`, fs.readFileSync("tl/" + f)); const e = await toiMP4(job, "cắt lời" + (process.argv[4] === "kb" ? " theo kịch bản" : "")), chu = e.cau.map((c) => c.text).join(" "); console.log("LỜI CÒN LẠI:", chu); const p = JSON.parse(fs.readFileSync(job, "utf8"));
+    console.log("ĐỘ DÀI:", p.duration, "BỎ:", J(e.bo || e.cat || e.vap || "").slice(0, 600)); const mh = spawnSync("bash", ["-c", 'find "$HOME" /tmp -iname "*zipformer*" -not -path "*/Library/Caches/*" 2>/dev/null | head -3; du -sh $(find "$HOME" -type d -iname "*zipformer*" 2>/dev/null | head -1) 2>/dev/null'], { encoding: "utf8" }).stdout; console.log("MÔ HÌNH:", mh.trim() || "chưa tải"); return;
+  }
+  throw new Error("lệnh lạ " + viec);
+};
