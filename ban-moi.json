@@ -1,8 +1,30 @@
 {
- "ban": "2.6.0",
- "ghi_chu": "Video bản đồ vệ tinh đẹp hơn: camera bay vào khu đất rồi lượn nhẹ, khung hình tự ôm trọn khu đất, tuyến đường, nhà ga và đường ray vẽ theo mạng đường thật; Thêm 3 hiệu ứng bản đồ: khối kính minh hoạ, mạng đường sáng quanh dự án, cột sáng đánh dấu vị trí; Video người nói có thêm 3 phong cách dựng: Chữ Cao Cấp, Sub và Hiệu Ứng, Edit Toàn Diện; Mở Studio là thấy từng lớp riêng: chữ, khung, nhãn bản đồ, thẻ, icon, biểu đồ, âm thanh đều chỉnh được màu, chữ, vị trí; Studio có thêm các mẫu chữ mới; Bỏ bước chọn \"Kiểu khung chữ\", app tự chọn khung hợp với video. Video cũ giữ nguyên như trước; Mạng chặn phông chữ thì video vẫn dựng tiếp, không dừng giữa chừng",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.6.0/editor-lo-cap-nhat.zip",
+ "ban": "2.7.0",
+ "ghi_chu": "Sửa lỗi xuất MP4 bị dừng giữa chừng: hình hay video nào đọc không được thì app tự sửa rồi dựng tiếp, bấm Xuất một lần là ra video; Xuất dở mà bị ngắt thì lần sau làm tiếp từ chỗ đã dựng, nút Xuất ngoài app không tự bỏ hình của bạn nữa; Thêm 3 phong cách cho video người nói: Chữ Cao Cấp, Sub và Hiệu Ứng, Edit Toàn Diện; Thêm 2 kiểu video motion: Bản Thảo và Tiêu Điểm, kèm kho 500 hình minh hoạ; Video bản đồ vệ tinh có thêm logo, ảnh đại diện, tên và số hotline của bạn; App tự tìm vị trí và khoanh ranh dự án sát hơn; có ô gửi tài liệu ranh đất để đối chiếu; Hai ô nhắn sửa video nay bỏ câu đọc, tắt bật và chỉnh nhạc nền được theo lời nhắn; Kết nối ElevenLabs tự thử lại khi mạng chập chờn và báo đúng chỗ cần sửa; Gemini miễn phí không còn dừng giữa chừng vì đòi quyền chạy lệnh trên máy; Nút Mở thư mục trên Windows đưa thư mục lên trước app; Mac: bộ cài mới xử lý lỗi báo không thể mở python3.12. Máy đang bị thì tải lại bộ cài rồi cài đè, video cũ giữ nguyên; Mac chạy macOS cũ không còn mất phần chép lời nói. Dựng Đi cần macOS 13.5 trở lên; Giọng Hoài My, Nam Minh đọc đúng giọng đã chọn, không tự đổi sang giọng khác; Đăng nhập ChatGPT: ô dán nhận nhiều dạng địa chỉ, lượt đăng nhập đã đóng thì app tự mở lại; Sửa kế hoạch bằng lời nhắn không còn lỗi với dự án làm từ bản cũ; Bỏ nút AI Agent sửa video",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.7.0/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "2.7.0",
+   "ngay": "23/12/2026",
+   "thay_doi": [
+    "Sửa lỗi xuất MP4 bị dừng giữa chừng: hình hay video nào đọc không được thì app tự sửa rồi dựng tiếp, bấm Xuất một lần là ra video",
+    "Xuất dở mà bị ngắt thì lần sau làm tiếp từ chỗ đã dựng, nút Xuất ngoài app không tự bỏ hình của bạn nữa",
+    "Thêm 3 phong cách cho video người nói: Chữ Cao Cấp, Sub và Hiệu Ứng, Edit Toàn Diện",
+    "Thêm 2 kiểu video motion: Bản Thảo và Tiêu Điểm, kèm kho 500 hình minh hoạ",
+    "Video bản đồ vệ tinh có thêm logo, ảnh đại diện, tên và số hotline của bạn",
+    "App tự tìm vị trí và khoanh ranh dự án sát hơn; có ô gửi tài liệu ranh đất để đối chiếu",
+    "Hai ô nhắn sửa video nay bỏ câu đọc, tắt bật và chỉnh nhạc nền được theo lời nhắn",
+    "Kết nối ElevenLabs tự thử lại khi mạng chập chờn và báo đúng chỗ cần sửa",
+    "Gemini miễn phí không còn dừng giữa chừng vì đòi quyền chạy lệnh trên máy",
+    "Nút Mở thư mục trên Windows đưa thư mục lên trước app",
+    "Mac: bộ cài mới xử lý lỗi báo không thể mở python3.12. Máy đang bị thì tải lại bộ cài rồi cài đè, video cũ giữ nguyên",
+    "Mac chạy macOS cũ không còn mất phần chép lời nói. Dựng Đi cần macOS 13.5 trở lên",
+    "Giọng Hoài My, Nam Minh đọc đúng giọng đã chọn, không tự đổi sang giọng khác",
+    "Đăng nhập ChatGPT: ô dán nhận nhiều dạng địa chỉ, lượt đăng nhập đã đóng thì app tự mở lại",
+    "Sửa kế hoạch bằng lời nhắn không còn lỗi với dự án làm từ bản cũ",
+    "Bỏ nút AI Agent sửa video"
+   ]
+  },
   {
    "ban": "2.6.0",
    "ngay": "23/12/2026",
@@ -438,18 +460,7 @@
     "Tăng bảo mật: làm rối mã nguồn, chống sao chép phần mềm",
     "Thêm bản quyền Editor Lỏ — © nduyug"
    ]
-  },
-  {
-   "ban": "1.1.1",
-   "ngay": "10/12/2026",
-   "thay_doi": [
-    "Robo Lỏ: bấm vào là mở khung hỏi ngay, kéo thả đặt đâu cũng được",
-    "Robo Lỏ: tự hỏi thăm bạn đang vướng bước nào, nói chuyện vui hơn, đổi biểu cảm liên tục",
-    "Tạo giọng AI: không còn treo, câu bị lỗi sẽ tự đọc lại; giọng nam và nữ đều chạy",
-    "Nút đang chạy AI hiện số giây đã chờ, biết app vẫn đang làm",
-    "Mac: cửa sổ Terminal lúc cài lần đầu tự đóng khi xong"
-   ]
   }
  ],
- "sha256": "5d459f4ac859af60e8d1cf14a3fdead79d399aee88ec047c12766cc5538c7a50"
+ "sha256": "0035ded01dc0732e25105bccc6f40fe321acf74464d38b269b07b6b4b04fb719"
 }
