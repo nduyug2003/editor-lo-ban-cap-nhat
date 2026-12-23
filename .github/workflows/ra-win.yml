@@ -95,3 +95,4 @@ jobs:
           & "$g\_runtime\python\python.exe" -c "import ctranslate2,edge_tts;print('OK')"; if ($LASTEXITCODE) { throw "thư viện" }
           "trang mở: " + (Invoke-WebRequest $u).StatusCode
 # goi 0035ded0, bo cai c3397e94
+# sua buoc thu Motion

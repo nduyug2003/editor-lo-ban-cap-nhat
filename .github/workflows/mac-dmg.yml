@@ -66,8 +66,8 @@ jobs:
           V=$(sw_vers -productVersion); [ "$(printf '13.5\n%s\n' "$V" | sort -V | head -1)" = 13.5 ] || { hop "Dựng Đi cần macOS 13.5 trở lên, máy này đang dùng macOS $V. Vào Cài đặt hệ thống > Cài đặt chung > Cập nhật phần mềm để nâng cấp, rồi mở lại Dựng Đi. Video của bạn vẫn còn nguyên."; exit 1; }
           # bản .dmg cũ có Python hỏng (thiếu numpy): bung lại gói, video của khách không nằm trong gói nên giữ nguyên
           # cài đè .dmg mới lên máy đã có app: cũng bung, vì nút Cập nhật tới 2.5.0 trên Mac chỉ đổi số bản mà không chép code. Máy đã lên bản cao hơn .dmg thì để yên.
-          # .dmg tải bằng trình duyệt mang cờ cách ly, tar chép cờ đó sang từng tệp bung ra: khách đã bấm "Vẫn mở" cho app mà Mac vẫn chặn riêng python, node... Chỉ gỡ trong thư mục của app, không đụng video hay cài đặt bảo mật của máy.
-          go_co() { for d in _runtime _may mac edit-bds edit-bds-ban-do edit-bds-map-test; do [ ! -d "$GOC/$d" ] || { chmod -R u+w "$GOC/$d"; xattr -dr com.apple.quarantine "$GOC/$d"; }; done 2>/dev/null; }
+          # .dmg tải bằng trình duyệt mang cờ cách ly, tar chép cờ đó sang từng tệp bung ra: khách đã bấm "Vẫn mở" cho app mà Mac vẫn chặn riêng python, node... Chỉ gỡ ở những thứ app mang theo trong gói, không đụng video hay cài đặt bảo mật của máy.
+          go_co() { for d in $(tar -tf "$RS/goi.tar" | cut -d/ -f2 | sort -u | grep -v "^[.]*$"); do [ ! -e "$GOC/$d" ] || { chmod -R u+w "$GOC/$d"; xattr -dr com.apple.quarantine "$GOC/$d"; }; done 2>/dev/null; }
           ! xattr -p com.apple.quarantine "$GOC/_runtime/node/bin/node" >/dev/null 2>&1 || go_co
           BAN=$(cat "$RS/ban"); DIA=$(sed -n 's/.*"ban": *"\([^"]*\)".*/\1/p' "$GOC/cap-nhat.json" 2>/dev/null | head -1); DE=""
           [ "$(cat "$GOC/_may/ban-dmg" 2>/dev/null)" = "$BAN" ] || [ "$(printf '%s\n%s\n' "$DIA" "$BAN" | sort -V | tail -1)" != "$BAN" ] || DE=1
