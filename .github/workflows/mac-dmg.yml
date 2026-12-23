@@ -183,6 +183,7 @@ jobs:
       - name: Khách đang lỗi numpy, bấm Phân tích thì app tự sửa
         run: |
           RT="$HOME/EditorLo/_runtime"; export PATH="$RT/node/bin:$RT/ffmpeg:$PATH"
+          pkill -f edit-bds-map-test/server.mjs || true; sleep 3; /bin/bash "$RUNNER_TEMP/mo.sh"   # app chỉ kiểm thư viện một lần mỗi lần mở
           ln -sfn /Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12 "$RT/python/bin/python"   # đúng kiểu hỏng của .dmg 2.4.3
           ln -sfn python "$RT/python/bin/python3"; ! "$RT/python/bin/python3" -c "" 2>/dev/null
           node "$RUNNER_TEMP/chep.mjs" "$RUNNER_TEMP/noi.mp4" "khách đang lỗi"
