@@ -1,10 +1,10 @@
 name: Mac mở Studio
 on: { push: { branches: [thu-tieng], paths: [.github/workflows/studio-mac.yml] } }
-permissions: { contents: read }
+permissions: { contents: write }
 env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
 jobs:
   st:
-    strategy: { fail-fast: false, matrix: { ban: [v2.7.1, v2.7.0] } }
+    strategy: { fail-fast: false, matrix: { ban: [thuong, shared] } }
     runs-on: macos-15-intel
     timeout-minutes: 50
     steps:
@@ -12,16 +12,29 @@ jobs:
       - run: echo '0.0.0.0 dung-di-quan-ly.dungdi.workers.dev' | sudo tee -a /etc/hosts
       - name: Cài
         run: |
+          if [ "${{ matrix.ban }}" = shared ]; then mkdir -p /Users/Shared/khach-st; echo "HOME=/Users/Shared/khach-st" >> "$GITHUB_ENV"; export HOME=/Users/Shared/khach-st; fi
           gh release download v2.7.0 --repo "$R" -p Dung-Di-Mac-Intel.dmg -D "$RUNNER_TEMP"
           V=$(hdiutil attach -nobrowse "$RUNNER_TEMP/Dung-Di-Mac-Intel.dmg" | grep -o '/Volumes/.*' | head -1); cp -R "$V/Dựng Đi.app" /Applications/; hdiutil detach "$V" >/dev/null || true
           mkdir -p "$HOME/EditorLo"; tar -xf "/Applications/Dựng Đi.app/Contents/Resources/goi.tar" -C "$HOME/EditorLo"
-          [ "${{ matrix.ban }}" = v2.7.0 ] || { gh release download v2.7.1 --repo "$R" -p editor-lo-cap-nhat.zip -D "$RUNNER_TEMP"; unzip -q -o "$RUNNER_TEMP/editor-lo-cap-nhat.zip" -d "$HOME/EditorLo"; echo 2.7.0 > "$HOME/EditorLo/_may/ban-dmg"; }
-          nohup "/Applications/Dựng Đi.app/Contents/MacOS/EditorLo" > "$RUNNER_TEMP/app.txt" 2>&1 &
-          for i in $(seq 120); do curl -s -o /dev/null http://localhost:5180/ && break; sleep 2; done; curl -s http://localhost:5180/ -o /dev/null
+          gh release download v2.8.0 --repo "$R" -p editor-lo-cap-nhat.zip -D "$RUNNER_TEMP"; unzip -q -o "$RUNNER_TEMP/editor-lo-cap-nhat.zip" -d "$HOME/EditorLo"
+          nohup /bin/bash "$HOME/EditorLo/mac/chay.sh" > "$RUNNER_TEMP/app.txt" 2>&1 &
+          for i in $(seq 200); do curl -s -o /dev/null http://localhost:5180/ && break; sleep 2; done; curl -s http://localhost:5180/ -o /dev/null
       - name: Motion rồi mở Studio
         run: |
           export PATH="$HOME/EditorLo/_runtime/node/bin:$HOME/EditorLo/_runtime/python/bin:$HOME/EditorLo/_runtime/ffmpeg:$PATH"; bash kiem-mac/tu-lieu.sh
-          node kiem-mac/ra.mjs video "Motion" tieu-diem | tail -5; m=0; node kiem-mac/ra.mjs studio the || m=$?
+          node kiem-mac/ra.mjs video "Motion" tieu-diem | tail -5
+          (sleep 45; cat > "$RUNNER_TEMP/soi.mjs" <<'EOF'
+          import { spawn } from "node:child_process"; import fs from "node:fs"; import os from "node:os"; import path from "node:path";
+          const ngu = (m) => new Promise((r) => setTimeout(r, m)), d = fs.mkdtempSync(path.join(os.tmpdir(), "soi-"));
+          const c = spawn("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + d, "--no-first-run", "about:blank"], { stdio: "ignore" });
+          let g; for (let i = 0; i < 120 && !g; i++) { await ngu(500); try { g = fs.readFileSync(d + "/DevToolsActivePort", "utf8").split("\n")[0]; } catch {} }
+          const t = await (await fetch(`http://127.0.0.1:${g}/json/new?about:blank`, { method: "PUT" })).json(), w = new WebSocket(t.webSocketDebuggerUrl); await new Promise((r) => (w.onopen = r)); let n = 0; const url = {}, gui = (method, params = {}) => w.send(JSON.stringify({ id: ++n, method, params })), xong = new Set();
+          w.onmessage = (m) => { const j = JSON.parse(m.data), p = j.params; if (j.method === "Network.requestWillBeSent") url[p.requestId] = p.request.url; else if (j.method === "Network.loadingFinished") xong.add(p.requestId); else if (j.method === "Network.loadingFailed") { xong.add(p.requestId); console.log("SOI hong", url[p.requestId], p.errorText, p.blockedReason || ""); } else if (j.method === "Network.responseReceived" && p.response.status >= 400) console.log("SOI", p.response.status, p.response.url); else if (j.method === "Runtime.exceptionThrown") console.log("SOI loi", (p.exceptionDetails.exception?.description || p.exceptionDetails.text).slice(0, 400)); else if (j.result?.result?.value !== undefined) console.log("SOI chu:", String(j.result.result.value).slice(0, 200)); };
+          gui("Network.enable"); gui("Runtime.enable"); gui("Page.enable"); gui("Page.navigate", { url: "http://localhost:5192/?trai=chu" });
+          for (const s of [10, 30, 60]) { await ngu(s * 1000); gui("Runtime.evaluate", { returnByValue: true, expression: "document.readyState + ' | ' + document.body.innerText.length + ' | ' + document.body.innerText.slice(0,80)" }); await ngu(1500); const treo = Object.entries(url).filter(([k]) => !xong.has(k)); console.log("SOI yêu cầu", Object.keys(url).length, "treo", treo.length, treo.slice(0, 6).map((x) => x[1]).join(" ")); }
+          c.kill(); process.exit(0);
+          EOF
+          node "$RUNNER_TEMP/soi.mjs") & m=0; node kiem-mac/ra.mjs studio the || m=$?; wait %1 || true
           uptime; tail -20 "$HOME/EditorLo/_may/studio.txt"; mkdir -p ra; cp "${TMPDIR:-/tmp}"/studio*.png ra/ || true; exit $m
       - if: always()
         uses: actions/upload-artifact@v4
