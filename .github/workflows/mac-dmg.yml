@@ -34,6 +34,22 @@ jobs:
           /bin/bash ~/EditorLo/mac/chay.sh --cai
           P=$(~/EditorLo/_runtime/python/bin/python3 -c "import os,sys,numpy,faster_whisper;print(os.path.realpath(sys.executable))"); echo "$P"
           case "$P" in "$HOME/EditorLo/_runtime/"*) ;; *) echo "Python nằm ngoài gói: $P"; exit 1;; esac
+      - name: Thư viện trong gói phải chạy được từ macOS 13.5
+        run: |
+          cat > /tmp/soi.py <<'EOF'
+          import collections, os, re, subprocess, sys
+          x = collections.defaultdict(list)
+          for goc in sys.argv[1:]:
+              for d, _, fs in os.walk(goc):
+                  for f in fs:
+                      p = os.path.join(d, f)
+                      if os.path.islink(p) or not (f.endswith((".so", ".dylib", ".node")) or os.access(p, os.X_OK)): continue
+                      for m in re.findall(r"minos (\d+)\.(\d+)", subprocess.run(["vtool", "-show-build", p], capture_output=True, text=True).stdout):
+                          if tuple(map(int, m)) > (13, 5): x[".".join(m)].append(p)
+          for m in x: print("cần macOS", m, len(x[m]), x[m][:5])
+          sys.exit(1 if x else 0)
+          EOF
+          G=~/EditorLo; "$G/_runtime/python/bin/python3" /tmp/soi.py "$G/_runtime" || true; "$G/_runtime/python/bin/python3" /tmp/soi.py "$G/_runtime/python"
       - name: Gói lại thành Dựng Đi.app + .dmg
         run: |
           set -e
@@ -47,6 +63,7 @@ jobs:
           # Dựng Đi.app (bản .dmg đóng sẵn): lần đầu bung gói có sẵn vào ~/EditorLo, sau đó chạy ~/EditorLo/mac/chay.sh như bản thường.
           GOC="$HOME/EditorLo"; RS="$(cd "$(dirname "$0")/../Resources" && pwd)"
           hop() { osascript -e "display dialog \"$1\" with title \"Dựng Đi\" buttons {\"OK\"} default button 1" >/dev/null 2>&1; }
+          V=$(sw_vers -productVersion); [ "$(printf '13.5\n%s\n' "$V" | sort -V | head -1)" = 13.5 ] || { hop "Dựng Đi cần macOS 13.5 trở lên, máy này đang dùng macOS $V. Vào Cài đặt hệ thống > Cài đặt chung > Cập nhật phần mềm để nâng cấp, rồi mở lại Dựng Đi. Video của bạn vẫn còn nguyên."; exit 1; }
           # bản .dmg cũ có Python hỏng (thiếu numpy): bung lại gói, video của khách không nằm trong gói nên giữ nguyên
           # cài đè .dmg mới lên máy đã có app: cũng bung, vì nút Cập nhật tới 2.5.0 trên Mac chỉ đổi số bản mà không chép code. Máy đã lên bản cao hơn .dmg thì để yên.
           # .dmg tải bằng trình duyệt mang cờ cách ly, tar chép cờ đó sang từng tệp bung ra: khách đã bấm "Vẫn mở" cho app mà Mac vẫn chặn riêng python, node... Chỉ gỡ trong thư mục của app, không đụng video hay cài đặt bảo mật của máy.
