@@ -31,7 +31,7 @@ workflows:
         script: |
           export RUNNER_TEMP="${TMPDIR:-/tmp}"
           export PATH="$HOME/EditorLo/_runtime/node/bin:$HOME/EditorLo/_runtime/python/bin:$HOME/EditorLo/_runtime/ffmpeg:$PATH"
-          bash kiem-mac/tu-lieu.sh && node kiem-mac/ra.mjs video "Motion" tieu-diem && node kiem-mac/ra.mjs studio the; m=$?
+          m=0; { bash kiem-mac/tu-lieu.sh && node kiem-mac/ra.mjs video "Motion" tieu-diem && node kiem-mac/ra.mjs studio the; } || m=$?
           mkdir -p ket-qua; cp "${TMPDIR:-/tmp}"/studio*.png "$HOME/EditorLo/_may/studio.txt" ket-qua/ || true; exit $m
     artifacts:
       - ket-qua/**
