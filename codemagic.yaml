@@ -56,5 +56,20 @@ workflows:
           sed 's/%w\[dmg thu tron-app\]/%w[dmg]/' kiem-mac/codemagic.rb > kiem-mac/chi-dmg.rb
           TAG="${{ inputs.tag }}" /usr/bin/ruby kiem-mac/chi-dmg.rb
           shasum -a 256 ket-qua/*.dmg
+      - name: Cài .dmg vừa đóng như khách mới, mở app
+        script: |
+          #!/bin/bash
+          set -e
+          T="${{ inputs.tag }}"; echo '0.0.0.0 dung-di-quan-ly.dungdi.workers.dev' | sudo tee -a /etc/hosts
+          pkill -f edit-bds-map-test/server.mjs || true; rm -rf "$HOME/EditorLo"; sudo rm -rf "/Applications/Dựng Đi.app"
+          V=$(hdiutil attach -nobrowse ket-qua/Dung-Di-Mac-ChipApple.dmg | grep -o '/Volumes/.*' | head -1); cp -R "$V/Dựng Đi.app" /Applications/; hdiutil detach "$V" >/dev/null || true
+          codesign -dv "/Applications/Dựng Đi.app" 2>&1 | head -5 || true
+          nohup "/Applications/Dựng Đi.app/Contents/MacOS/EditorLo" > /tmp/app.txt 2>&1 &
+          for i in $(seq 150); do curl -s -o /dev/null http://localhost:5180/ && break; sleep 2; done
+          B=$(curl -fs http://localhost:5180/api/phien-ban); echo "$B"; case "$B" in *"\"ban\":\"${T#v}\""*) echo "MỞ ĐƯỢC, đúng $T" ;; *) echo "SAI BẢN: cần $T"; exit 1;; esac
+          curl -fsSL --retry 5 -o /tmp/g.zip "https://github.com/$R/releases/download/$T/editor-lo-cap-nhat.zip"; shasum -a 256 /tmp/g.zip
+          mkdir -p /tmp/so; unzip -q -o /tmp/g.zip -d /tmp/so; cd /tmp/so; n=0; k=0
+          while IFS= read -r -d '' f; do n=$((n+1)); cmp -s "$f" "$HOME/EditorLo/$f" || { k=$((k+1)); echo "KHÁC $f"; }; done < <(find edit-bds-map-test edit-bds ban-do-ho-so edit-bds-ban-do mac -type f ! -name 'cau-hinh.json' -print0)
+          echo "so $n tệp, khác $k"
     artifacts:
       - ket-qua/*.dmg
