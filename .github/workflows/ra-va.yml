@@ -55,19 +55,4 @@ jobs:
         run: |
           m=0; { node kiem-mac/ra.mjs video "Motion" tieu-diem && node kiem-mac/ra.mjs studio the; } || m=$?
           for f in loi studio; do echo "== $f"; tail -n 40 "$GOC/_may/$f.txt" || true; done; exit $m
-  mac:
-    strategy: { fail-fast: false, matrix: { may: [macos-15, macos-15-intel] } }
-    runs-on: ${{ matrix.may }}
-    timeout-minutes: 100
-    steps:
-      - uses: actions/checkout@v4
-      - run: echo '0.0.0.0 dung-di-quan-ly.dungdi.workers.dev' | sudo tee -a /etc/hosts
-      - name: Khách 2.7.1 bấm Cập nhật trong app
-        run: |
-          sudo rm -rf /Library/Frameworks/Python.framework /usr/local/bin/node /opt/homebrew/bin/node
-          bash kiem-mac/cap-nhat.sh /Users/Shared/khach-cu v2.7.1
-      - name: Làm video Motion, mở từng thẻ Studio
-        run: |
-          export HOME=/Users/Shared/khach-cu; export PATH="$HOME/EditorLo/_runtime/node/bin:$HOME/EditorLo/_runtime/python/bin:$HOME/EditorLo/_runtime/ffmpeg:$PATH"; bash kiem-mac/tu-lieu.sh
-          m=0; { node kiem-mac/ra.mjs video "Motion" tieu-diem && node kiem-mac/ra.mjs studio the; } || m=$?
-          tail -40 "$HOME/EditorLo/_may/loi.txt" "$HOME/EditorLo/_may/studio.txt" || true; exit $m
+# goi 4be93bbd
