@@ -1,0 +1,45 @@
+# Thử như khách tải .dmg bằng Safari: tệp mang cờ cách ly, mở app bằng lệnh open. Lần lượt: bản cũ, hai lệnh chữa tạm, bộ mở mới.
+name: Thu cach ly
+on: { push: { branches: [cach-ly] } }
+env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v2.6.0 }
+jobs:
+  thu:
+    strategy:
+      fail-fast: false
+      matrix: { include: [ { may: macos-26, ten: Dung-Di-Mac-ChipApple.dmg }, { may: macos-15, ten: Dung-Di-Mac-ChipApple.dmg }, { may: macos-15-intel, ten: Dung-Di-Mac-Intel.dmg } ] }
+    runs-on: ${{ matrix.may }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo '0.0.0.0 dung-di-quan-ly.dungdi.workers.dev' | sudo tee -a /etc/hosts
+      - name: Thử
+        run: |
+          sw_vers -productVersion; spctl --status || true; sudo spctl --global-enable 2>&1 || sudo spctl --master-enable 2>&1 || true; spctl --status || true
+          mkdir -p ~/.editor-lo; echo "{\"bao\":\"$(date -u +%F)\"}" > ~/.editor-lo/ban-quyen.json
+          gh release download "$TAG" --repo "$R" -p "${{ matrix.ten }}" -D /tmp/tai; D="/tmp/tai/${{ matrix.ten }}"
+          CO="0083;$(printf %x "$(date +%s)");Safari;$(uuidgen)"; xattr -w com.apple.quarantine "$CO" "$D"
+          V=$(hdiutil attach -nobrowse "$D" | grep -o '/Volumes/.*' | head -1); cp -R "$V/Dựng Đi.app" /Applications/; hdiutil detach "$V" >/dev/null || true
+          A="/Applications/Dựng Đi.app"; echo "cờ trên goi.tar sau khi chép: $(xattr -p com.apple.quarantine "$A/Contents/Resources/goi.tar" 2>&1)"
+          # giả khách đã bấm "Vẫn mở": app được phép, gói bên trong vẫn mang cờ
+          xattr -dr com.apple.quarantine "$A" 2>/dev/null || true; xattr -w com.apple.quarantine "$CO" "$A/Contents/Resources/goi.tar"
+          dem() { find ~/EditorLo -xattrname com.apple.quarantine 2>/dev/null | wc -l | tr -d ' '; }
+          tat() { pkill -f server.mjs || true; pkill -f chay.sh || true; pkill -x Terminal || true; pkill -f cua-so || true; pkill CoreServicesUIAgent || true; sleep 3; }
+          mo() { echo "=== $1"; open "$A"; KQ=KHONG; for i in $(seq "$2"); do curl -fs http://localhost:5180/ >/dev/null && { KQ=MO-DUOC; break; }; sleep 2; done
+            echo "$1: $KQ sau $((i*2)) giây, tệp còn cờ: $(dem), python: $(ls ~/EditorLo/_runtime/python/bin/python3 2>&1 | tail -c 60)"; ls -t ~/Library/Logs/DiagnosticReports 2>/dev/null | head -2; screencapture -x "/tmp/anh-$3.png" || true; tat; }
+          set +e
+          mo "1. bản $TAG như khách" 90 1
+          xattr -dr com.apple.quarantine ~/EditorLo 2>/dev/null; echo "sau lệnh chỉ ~/EditorLo, còn cờ: $(dem)"; mo "2. lệnh chỉ ~/EditorLo" 90 2
+          xattr -dr com.apple.quarantine "$A" ~/EditorLo 2>&1 | tail -2; echo "sau lệnh cả hai, còn cờ: $(dem)"; mo "3. lệnh cả app và ~/EditorLo" 150 3
+          # bộ mở mới lấy đúng từ mac-dmg.yml
+          Y=.github/workflows/mac-dmg.yml; W=/tmp/w; mkdir -p $W; APP="$A"; export APP W
+          sed -n '/Resources\/mo.sh" <</,/^ *EOF$/p' $Y | sed '1d;$d' | sed 's/^          //' > "$A/Contents/Resources/mo.sh"
+          { grep -E 'NSGetExecutablePath|clang -O2|lipo -archs "\$APP' $Y | sed 's/^          //'; } > $W/dong.sh; bash -e $W/dong.sh || exit 1
+          codesign -s - -f --deep "$A"; codesign --verify --deep "$A" || exit 1
+          moi() { xattr -w com.apple.quarantine "$CO" "$A/Contents/Resources/goi.tar"; }
+          moi; rm -rf ~/EditorLo; mo "4. bộ mở mới, máy sạch" 150 4; K4=$KQ
+          # máy đang kẹt như khách: tệp mang cờ, python đã bị xoá
+          moi; rm -rf ~/EditorLo; mkdir ~/EditorLo; tar -xf "$A/Contents/Resources/goi.tar" -C ~/EditorLo; rm -rf ~/EditorLo/_runtime/python; mkdir -p "$HOME/EditorLo/Dự án khách/_edit"; echo '{}' > "$HOME/EditorLo/Dự án khách/_edit/job.json"; echo "máy kẹt, tệp mang cờ: $(dem)"
+          mo "5. bộ mở mới, cài đè máy đang kẹt" 150 5; ls "$HOME/EditorLo/Dự án khách/_edit/job.json"; [ $? = 0 ] && [ $K4 = MO-DUOC ] && [ $KQ = MO-DUOC ] && [ "$(dem)" = 0 ]
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "anh-${{ matrix.may }}", path: /tmp/anh-*.png, if-no-files-found: ignore }
