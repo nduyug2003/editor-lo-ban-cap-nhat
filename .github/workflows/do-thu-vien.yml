@@ -4,19 +4,32 @@ on:
     branches: [do-thu-vien]
 jobs:
   do:
-    strategy: { fail-fast: false, matrix: { may: [macos-14, macos-14-large, macos-13] } }
-    runs-on: ${{ matrix.may }}
+    runs-on: macos-15-intel
     timeout-minutes: 15
     steps:
       - run: |
-          sw_vers; uname -m; mkdir e; cd e; echo '{}' > package.json
-          npm install --no-audit --no-fund remotion@4.0.535 @remotion/cli@4.0.535 @remotion/bundler@4.0.535 @remotion/renderer@4.0.535 react@19 react-dom@19 2>&1 | tail -2
-          C=$(ls -d node_modules/@remotion/compositor-darwin-*); (cd $C; ls; DYLD_LIBRARY_PATH=. ./ffmpeg -version | head -1; DYLD_LIBRARY_PATH=. ./remotion --help 2>&1 | head -3) || true
-          curl -sfL https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-darwin-$([ $(uname -m) = arm64 ] && echo arm64 || echo x64).gz | gunzip > ff; chmod +x ff; codesign -s - -f ff || true
-          mkdir -p public src; ./ff -v error -f lavfi -i testsrc2=s=640x360:d=2 -f lavfi -i sine=d=2 -pix_fmt yuv420p -shortest public/a.mp4
-          cat > src/index.jsx <<'X'
-          import React from "react"; import { registerRoot, Composition, OffthreadVideo, staticFile } from "remotion";
-          const V = () => <OffthreadVideo src={staticFile("a.mp4")} />;
-          registerRoot(() => <Composition id="V" component={V} width={640} height={360} fps={30} durationInFrames={45} />);
-          X
-          npx remotion render src/index.jsx V ra.mp4 2>&1 | tail -15; ls -la ra.mp4 && echo "XUAT DAT $(sw_vers -productVersion)"
+          ls -d /Library/Developer/CommandLineTools/SDKs/* /Applications/Xcode*/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/* | sort -u
+          cat > ky.py <<'P'
+          import subprocess,glob,os,re,sys
+          sdk=sorted(set(map(os.path.realpath,glob.glob('/Library/Developer/CommandLineTools/SDKs/MacOSX1[3-5]*.sdk')+glob.glob('/Applications/Xcode*/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX*.sdk'))))
+          def ky(p):
+              s=set()
+              for l in subprocess.run(['nm','-um',p],capture_output=True,text=True).stdout.splitlines():
+                  m=re.search(r'external (\S+) \(from (\S+)\)',l)
+                  if m and 'weak' not in l.split('external')[0]: s.add((m[1],m[2]))
+              return s
+          for a in ('arm64','x64'):
+              d=f'e{a}/node_modules/@remotion/compositor-darwin-{a}'; noi={os.path.basename(f).rsplit('.dylib')[0].split('.')[0] for f in glob.glob(d+'/*.dylib')}
+              for S in sdk:
+                  kho={}
+                  tb=subprocess.run(f"find {S}/usr/lib {S}/System/Library/Frameworks -name '*.tbd' | xargs cat",shell=True,capture_output=True,text=True).stdout
+                  co=set(re.findall(r"[_$][\w$.]+",tb)); thieu={}
+                  for f in glob.glob(d+'/*'):
+                      if os.path.isdir(f): continue
+                      for s,l in ky(f):
+                          if l.split('.')[0] in noi: continue
+                          if s not in co: thieu.setdefault(os.path.basename(f),set()).add(s+'@'+l)
+                  print('KQ',a,os.path.basename(S),{k:sorted(v)[:5] for k,v in thieu.items()} or 'du')
+          P
+          for a in arm64 x64; do mkdir e$a; (cd e$a; echo '{}' > package.json; npm install --no-audit --no-fund --force --ignore-scripts --os=darwin --cpu=$a @remotion/compositor-darwin-$a@4.0.535 >/dev/null 2>&1); done
+          python3 ky.py
