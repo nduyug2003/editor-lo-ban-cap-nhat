@@ -1,0 +1,43 @@
+name: do-thu-vien
+on:
+  push:
+    branches: [do-thu-vien]
+jobs:
+  do:
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    steps:
+      - run: |
+          curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR="$PWD/uv" UV_NO_MODIFY_PATH=1 sh
+          cat > soi.py <<'P'
+          import subprocess,sys,os,re,collections
+          goc,tran=sys.argv[1],sys.argv[2]; T=tuple(map(int,tran.split('.'))); x=collections.defaultdict(list)
+          for d,_,fs in os.walk(goc):
+              for f in fs:
+                  p=os.path.join(d,f)
+                  if os.path.islink(p) or not (f.endswith(('.so','.dylib')) or os.access(p,os.X_OK)): continue
+                  o=subprocess.run(['vtool','-show-build',p],capture_output=True,text=True).stdout
+                  for m in re.findall(r'(?:minos|version) (\d+\.\d+)',o):
+                      v=tuple(map(int,m.split('.')))
+                      if v>T: x[m].append(os.path.relpath(p,goc))
+          for m in sorted(x): print('   can',m,len(x[m]),x[m][:6])
+          if not x: print('   dat')
+          P
+      - name: bo cai hien tai theo tung doi may
+        run: |
+          for A in aarch64 x86_64; do for T in 13.0 14.0; do
+            echo "== $A macOS $T"; rm -rf o; export MACOSX_DEPLOYMENT_TARGET=$T
+            uv/uv pip install -q --target o --python-platform $A-apple-darwin --python-version 3.12 --only-binary :all: pypdf faster-whisper pillow edge-tts requests numpy shapely opencv-python-headless onnxruntime huggingface_hub av || echo "   KHONG CAI DUOC"
+            ls o | grep dist-info | grep -E '^(av|ctranslate2|onnxruntime|numpy|tokenizers|opencv|shapely|faster|hf_xet|pillow)' | tr '\n' ' '; echo; python3 soi.py o $T
+          done; done
+      - name: lui tung ban
+        run: |
+          for A in aarch64 x86_64; do export MACOSX_DEPLOYMENT_TARGET=14.0
+            for P in av==14.2.0 av==14.4.0 av==15.0.0 av==15.1.0 av==16.0.1 av==17.0.1 av==18.1.1 av==19.1.0 ctranslate2==4.5.0 ctranslate2==4.6.0 ctranslate2==4.6.3 ctranslate2==4.7.2 ctranslate2==4.8.5 ctranslate2==4.9.4 onnxruntime==1.20.1 onnxruntime==1.22.1 onnxruntime==1.23.2; do
+              echo "-- $A $P"; rm -rf o; uv/uv pip install -q --no-deps --target o --python-platform $A-apple-darwin --python-version 3.12 --only-binary :all: $P 2>/dev/null && python3 soi.py o 11.0 || echo "   khong co"
+            done; done
+      - name: node ffmpeg trinh duyet python
+        run: |
+          for a in arm64 x64; do echo "== $a"; rm -rf n; mkdir n; curl -sfL https://nodejs.org/dist/v26.13.1/node-v26.13.1-darwin-$a.tar.gz | tar xz -C n; python3 soi.py n 10.0
+            rm -rf f; mkdir f; for f in ffmpeg ffprobe; do curl -sfL https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/$f-darwin-$a.gz | gunzip > f/$f; chmod +x f/$f; done; python3 soi.py f 10.0; done
+          for a in aarch64 x86_64; do UV_PYTHON_INSTALL_DIR=$PWD/p uv/uv python install -q cpython-3.12-macos-$a-none; done; python3 soi.py p 10.0
