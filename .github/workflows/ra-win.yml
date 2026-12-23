@@ -94,3 +94,4 @@ jobs:
           if ((Get-Content "$g\Dự án khách\khach.txt") -ne "giữ") { throw "mất dự án khách" }
           & "$g\_runtime\python\python.exe" -c "import ctranslate2,edge_tts;print('OK')"; if ($LASTEXITCODE) { throw "thư viện" }
           "trang mở: " + (Invoke-WebRequest $u).StatusCode
+# goi 0035ded0, bo cai c3397e94
