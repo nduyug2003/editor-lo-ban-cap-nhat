@@ -139,9 +139,11 @@ jobs:
           V=$(hdiutil attach -nobrowse "$RUNNER_TEMP/dmg/${{ matrix.ten }}" | grep -o '/Volumes/.*' | head -1)
           cp -R "$V/Dựng Đi.app" /Applications/; hdiutil detach "$V" >/dev/null || true
           codesign --verify --deep "/Applications/Dựng Đi.app"
+          xattr -w com.apple.quarantine "0083;$(printf %x "$(date +%s)");Safari;$(uuidgen)" "/Applications/Dựng Đi.app/Contents/Resources/goi.tar"   # như khách tải bằng Safari
           A=$(lipo -archs "/Applications/Dựng Đi.app/Contents/MacOS/EditorLo"); echo "app: $A, máy: $(uname -m)"; [ "$A" = "$(uname -m)" ]
           /bin/bash "$RUNNER_TEMP/mo.sh"
           curl -fs http://localhost:5180/api/phien-ban; echo
+          [ "$(find "$HOME/EditorLo" -type f -xattrname com.apple.quarantine | wc -l | tr -d " ")" = 0 ] || { echo "CÒN TỆP MANG CỜ CÁCH LY"; find "$HOME/EditorLo" -type f -xattrname com.apple.quarantine | head; exit 1; }
           # không tệp chạy chính nào được khác chip máy (máy khách không có Rosetta là hỏng); thư viện kèm bản cho chip khác thì chỉ in ra
           M=$(uname -m); RT="$HOME/EditorLo/_runtime"; for f in "$RT/node/bin/node" "$RT/ffmpeg/ffmpeg" "$RT/ffmpeg/ffprobe" "$RT/python/bin/python3" $(find "$HOME/EditorLo" -type f -name "*headless-shell" -o -type f -name "chrome-headless-shell*" -perm +111 | grep -v "\.\(js\|json\|md\)$"); do lipo -archs "$f" | grep -qw "$M" || { echo "SAI CHIP: $f $(lipo -archs "$f" 2>&1)"; exit 1; }; done
           find -L "$RT/python" "$RT/node" -type f \( -name "*.so" -o -name "*.dylib" -o -name "*.node" \) 2>/dev/null | while read -r f; do lipo -archs "$f" 2>/dev/null | grep -qwE "$M|arm64e" || echo "khác chip: ${f#"$HOME"/}"; done | tee "$RUNNER_TEMP/khac-chip.txt" | head -40; echo "thư viện khác chip: $(wc -l < "$RUNNER_TEMP/khac-chip.txt")"

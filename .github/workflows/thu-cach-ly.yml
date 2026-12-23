@@ -22,7 +22,7 @@ jobs:
           A="/Applications/Dựng Đi.app"; echo "cờ trên goi.tar sau khi chép: $(xattr -p com.apple.quarantine "$A/Contents/Resources/goi.tar" 2>&1)"
           # giả khách đã bấm "Vẫn mở": app được phép, gói bên trong vẫn mang cờ
           xattr -dr com.apple.quarantine "$A" 2>/dev/null || true; xattr -w com.apple.quarantine "$CO" "$A/Contents/Resources/goi.tar"
-          dem() { find ~/EditorLo -xattrname com.apple.quarantine 2>/dev/null | wc -l | tr -d ' '; }
+          dem() { find ~/EditorLo -type f -xattrname com.apple.quarantine 2>/dev/null | wc -l | tr -d ' '; }
           tat() { pkill -f server.mjs || true; pkill -f chay.sh || true; pkill -x Terminal || true; pkill -f cua-so || true; pkill CoreServicesUIAgent || true; sleep 3; }
           mo() { echo "=== $1"; open "$A"; KQ=KHONG; for i in $(seq "$2"); do curl -fs http://localhost:5180/ >/dev/null && { KQ=MO-DUOC; break; }; sleep 2; done
             echo "$1: $KQ sau $((i*2)) giây, tệp còn cờ: $(dem), python: $(ls ~/EditorLo/_runtime/python/bin/python3 2>&1 | tail -c 60)"; ls -t ~/Library/Logs/DiagnosticReports 2>/dev/null | head -2; screencapture -x "/tmp/anh-$3.png" || true; tat; }
