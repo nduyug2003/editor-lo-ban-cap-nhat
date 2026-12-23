@@ -15,7 +15,7 @@ jobs:
           PY=_runtime/python/bin/python3; S=$($PY -c 'import site;print(site.getsitepackages()[0])')
           $PY -m pip list 2>/dev/null | grep -iE "^(av|onnxruntime|numpy|ctranslate2) "
           # máy khách đang hỏng: đủ tệp nhưng nạp không được, chưa có dấu py-tot như bản 2.6.0
-          for t in av/_core onnxruntime/capi/onnxruntime_pybind11_state; do f=$(ls $S/$t*.so); echo "pha $f"; head -c 4096 /dev/urandom > "$f"; done; rm -f _may/py-tot
+          find $S/av $S/onnxruntime -name "*.so" | while read f; do head -c 4096 /dev/urandom > "$f"; done; rm -f _may/py-tot
           ! $PY -c 'import av' 2>/dev/null; ! $PY -c 'import onnxruntime' 2>/dev/null; echo "da hong"
           time /bin/bash mac/chay.sh --cai
           $PY -c 'import av,onnxruntime,ctranslate2,faster_whisper;print("CUU DAT")'; cat _may/py-tot
