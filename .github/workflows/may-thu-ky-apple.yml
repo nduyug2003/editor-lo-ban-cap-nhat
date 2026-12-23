@@ -1,8 +1,8 @@
 # Nhánh riêng: thử bản 2.8.0 ĐÃ CÔNG BỐ trên Mac theo đúng đường khách đi. Chỉ đọc, không gắn tệp, không phát hành.
-name: Mac thử kỹ 2.8.0
-on: { push: { branches: [may-thu-ky] } }
+name: Mac Apple thử kỹ 2.8.0
+on: { push: { branches: [may-thu-ky-apple] } }
 permissions: { contents: read }
-concurrency: { group: may-thu-ky, cancel-in-progress: true }
+concurrency: { group: may-thu-ky-apple, cancel-in-progress: true }
 env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", BAN: 2.8.0 }
 defaults: { run: { shell: "bash -eo pipefail {0}" } }
 jobs:
@@ -11,7 +11,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { may: macos-15-intel, dmg: Dung-Di-Mac-Intel.dmg }
           - { may: macos-15, dmg: Dung-Di-Mac-ChipApple.dmg }
     runs-on: ${{ matrix.may }}
     timeout-minutes: 120
