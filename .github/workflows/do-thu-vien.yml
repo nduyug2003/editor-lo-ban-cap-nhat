@@ -4,28 +4,19 @@ on:
     branches: [do-thu-vien]
 jobs:
   do:
-    runs-on: macos-15-intel
-    timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { may: [macos-14, macos-14-large, macos-13] } }
+    runs-on: ${{ matrix.may }}
+    timeout-minutes: 15
     steps:
       - run: |
-          curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR="$PWD/uv" UV_NO_MODIFY_PATH=1 sh
-          cat > soi.py <<'P'
-          import subprocess,sys,os,re,collections
-          goc,tran=sys.argv[1],sys.argv[2]; T=tuple(map(int,tran.split('.'))); x=collections.defaultdict(list)
-          for d,_,fs in os.walk(goc):
-              for f in fs:
-                  p=os.path.join(d,f)
-                  if os.path.islink(p) or not (f.endswith(('.so','.dylib')) or os.access(p,os.X_OK)): continue
-                  o=subprocess.run(['vtool','-show-build',p],capture_output=True,text=True).stdout
-                  for m in re.findall(r'(?:minos|LC_VERSION_MIN_MACOSX[\s\S]*?version) (\d+\.\d+)',o):
-                      v=tuple(map(int,m.split('.')))
-                      if v>T: x[m].append(os.path.relpath(p,goc))
-          for m in sorted(x): print('   can',m,len(x[m]),x[m][:6])
-          if not x: print('   dat')
-          P
-      - name: bo dung
-        run: |
-          for a in arm64 x64; do echo "== $a"; rm -rf e; mkdir e; (cd e; echo '{}' > package.json; npm install --no-audit --no-fund --force --ignore-scripts --os=darwin --cpu=$a remotion@4.0.535 @remotion/cli@4.0.535 @remotion/bundler@4.0.535 @remotion/renderer@4.0.535 >/dev/null 2>&1; ls node_modules/@remotion | grep compositor; if [ $a = x64 ]; then npx remotion browser ensure | tail -1; fi); python3 soi.py e 13.5; done
-          sed -n '/minimum/p' /dev/null
-          grep -rho 'chrome-headless-shell[^"` ]*' e/node_modules/@remotion/renderer/dist/browser/*.js | sort -u | head
-          grep -rho "https://[^'\"\`]*" e/node_modules/@remotion/renderer/dist/browser/get-chrome-download-url.js | head
+          sw_vers; uname -m; mkdir e; cd e; echo '{}' > package.json
+          npm install --no-audit --no-fund remotion@4.0.535 @remotion/cli@4.0.535 @remotion/bundler@4.0.535 @remotion/renderer@4.0.535 react@19 react-dom@19 2>&1 | tail -2
+          C=$(ls -d node_modules/@remotion/compositor-darwin-*); (cd $C; ls; DYLD_LIBRARY_PATH=. ./ffmpeg -version | head -1; DYLD_LIBRARY_PATH=. ./remotion --help 2>&1 | head -3) || true
+          curl -sfL https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-darwin-$([ $(uname -m) = arm64 ] && echo arm64 || echo x64).gz | gunzip > ff; chmod +x ff; codesign -s - -f ff || true
+          mkdir -p public src; ./ff -v error -f lavfi -i testsrc2=s=640x360:d=2 -f lavfi -i sine=d=2 -pix_fmt yuv420p -shortest public/a.mp4
+          cat > src/index.jsx <<'X'
+          import React from "react"; import { registerRoot, Composition, OffthreadVideo, staticFile } from "remotion";
+          const V = () => <OffthreadVideo src={staticFile("a.mp4")} />;
+          registerRoot(() => <Composition id="V" component={V} width={640} height={360} fps={30} durationInFrames={45} />);
+          X
+          npx remotion render src/index.jsx V ra.mp4 2>&1 | tail -15; ls -la ra.mp4 && echo "XUAT DAT $(sw_vers -productVersion)"
