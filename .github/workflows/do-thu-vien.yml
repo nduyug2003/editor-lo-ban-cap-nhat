@@ -25,7 +25,7 @@ jobs:
           P
       - name: bo dung
         run: |
-          for a in arm64 x64; do echo "== $a"; rm -rf e; mkdir e; (cd e; echo '{}' > package.json; npm install --no-audit --no-fund --force --ignore-scripts --os=darwin --cpu=$a remotion@4.0.535 @remotion/cli@4.0.535 @remotion/bundler@4.0.535 @remotion/renderer@4.0.535 >/dev/null 2>&1; ls node_modules/@remotion | grep compositor; [ $a = x64 ] && npx remotion browser ensure | tail -1); python3 soi.py e 13.5; done
+          for a in arm64 x64; do echo "== $a"; rm -rf e; mkdir e; (cd e; echo '{}' > package.json; npm install --no-audit --no-fund --force --ignore-scripts --os=darwin --cpu=$a remotion@4.0.535 @remotion/cli@4.0.535 @remotion/bundler@4.0.535 @remotion/renderer@4.0.535 >/dev/null 2>&1; ls node_modules/@remotion | grep compositor; if [ $a = x64 ]; then npx remotion browser ensure | tail -1; fi); python3 soi.py e 13.5; done
           sed -n '/minimum/p' /dev/null
           grep -rho 'chrome-headless-shell[^"` ]*' e/node_modules/@remotion/renderer/dist/browser/*.js | sort -u | head
           grep -rho "https://[^'\"\`]*" e/node_modules/@remotion/renderer/dist/browser/get-chrome-download-url.js | head
