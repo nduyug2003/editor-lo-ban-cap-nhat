@@ -1,0 +1,14 @@
+# Có máy nào chặn thật tệp mang cờ cách ly không (giống máy khách)? Tệp thử: chương trình tự biên dịch, ký tạm.
+name: Thu may 27
+on: { push: { branches: [cach-ly] } }
+jobs:
+  thu:
+    strategy: { fail-fast: false, matrix: { may: [macos-27, macos-26, macos-15] } }
+    runs-on: ${{ matrix.may }}
+    timeout-minutes: 8
+    steps:
+      - run: |
+          sw_vers -productVersion; csrutil status; spctl --status; set +e
+          printf 'int main(void){return 7;}' > a.c; clang -o a a.c; codesign -s - -f a; xattr -w com.apple.quarantine "0083;$(printf %x "$(date +%s)");Safari;$(uuidgen)" a
+          perl -e 'alarm 40; exec "./a"'; echo "mã thoát (7 = Mac cho chạy, 137 = bị chặn): $?"; spctl -a -vv -t exec ./a; screencapture -x /tmp/m.png
+          log show --last 2m --style compact --predicate 'process == "syspolicyd"' 2>/dev/null | grep -iE "gk|deny|prompt|disabled" | tail -8 | cut -c1-300
