@@ -1,21 +1,37 @@
-# Thử bản mới trên Mac chip Apple của Codemagic, dùng khi GitHub hết máy. Chạy đúng các bước trong .github/workflows/mac-dmg.yml (kiem-mac/codemagic.rb đọc file đó).
-# Chỉ chạy khi bấm Start new build và nhập số bản: gói miễn phí có giới hạn phút mỗi tháng nên không tự chạy khi đẩy code.
-# Không cần mã GitHub: bản chưa phát hành thì đưa gói lên bản thử (prerelease) tên thu-<bản>, vd thu-v2.5.2. App khách chỉ đọc ban-moi.json trên main nên không nhận bản thử.
+# Lượt thử NGẮN trên Mac chip Apple của Codemagic: cài .dmg như khách, làm một video Motion, mở từng thẻ Studio.
+# Chỉ chạy khi bấm Start new build. Không gắn tệp, không phát hành. Bản thử đầy đủ (khoảng 54 phút) nằm ở nhánh main.
 workflows:
-  mac-chip-apple:
-    name: Mac chip Apple
+  mac-thu-nhanh:
+    name: Mac chip Apple - thử nhanh
     instance_type: mac_mini_m2
-    max_build_duration: 75
+    max_build_duration: 35
     inputs:
       tag:
-        description: Bản cần thử, vd v2.5.1 (bản đã phát hành, hoặc có bản thử thu-<bản>)
+        description: Bản đã phát hành cần thử, vd v2.7.1
         type: string
-        default: v2.5.1
+        default: v2.7.1
     environment:
       vars:
         R: nduyug2003/editor-lo-ban-cap-nhat
+        DMG: Dung-Di-Mac-ChipApple.dmg
     scripts:
-      - name: Đóng .dmg, cài như khách, làm trọn 3 dạng video, Studio, cập nhật từ bản cũ
-        script: TAG="${{ inputs.tag }}" /usr/bin/ruby kiem-mac/codemagic.rb
+      - name: Cài .dmg như khách
+        script: |
+          set -e
+          sw_vers; uname -m; T="${{ inputs.tag }}"
+          echo '0.0.0.0 dung-di-quan-ly.dungdi.workers.dev' | sudo tee -a /etc/hosts
+          [ -d "/Applications/Google Chrome.app" ] || brew install --cask google-chrome
+          curl -fsSL --retry 5 -o /tmp/d.dmg "https://github.com/$R/releases/download/$T/$DMG"
+          V=$(hdiutil attach -nobrowse /tmp/d.dmg | grep -o '/Volumes/.*' | head -1); cp -R "$V/Dựng Đi.app" /Applications/; hdiutil detach "$V" >/dev/null || true
+          mkdir -p "$HOME/EditorLo"; tar -xf "/Applications/Dựng Đi.app/Contents/Resources/goi.tar" -C "$HOME/EditorLo"
+          curl -fsSL --retry 5 -o /tmp/g.zip "https://github.com/$R/releases/download/$T/editor-lo-cap-nhat.zip"; unzip -q -o /tmp/g.zip -d "$HOME/EditorLo"
+          nohup "/Applications/Dựng Đi.app/Contents/MacOS/EditorLo" > /tmp/app.txt 2>&1 &
+          for i in $(seq 120); do curl -s -o /dev/null http://localhost:5180/ && break; sleep 2; done; curl -fs http://localhost:5180/api/phien-ban
+      - name: Motion rồi mở từng thẻ Studio
+        script: |
+          export RUNNER_TEMP="${TMPDIR:-/tmp}"
+          export PATH="$HOME/EditorLo/_runtime/node/bin:$HOME/EditorLo/_runtime/python/bin:$HOME/EditorLo/_runtime/ffmpeg:$PATH"
+          bash kiem-mac/tu-lieu.sh && node kiem-mac/ra.mjs video "Motion" tieu-diem && node kiem-mac/ra.mjs studio the; m=$?
+          mkdir -p ket-qua; cp "${TMPDIR:-/tmp}"/studio*.png "$HOME/EditorLo/_may/studio.txt" ket-qua/ || true; exit $m
     artifacts:
       - ket-qua/**
