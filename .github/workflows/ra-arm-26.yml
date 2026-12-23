@@ -6,7 +6,7 @@ name: Mac Apple 26
 on: { push: { branches: [thu-tieng], paths: [.github/workflows/ra-arm-26.yml] } }
 permissions: { contents: write }
 concurrency: { group: mac-arm-26, cancel-in-progress: true }
-env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v2.6.0 }
+env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v2.7.0 }
 jobs:
   dmg:
     # bản nháp đã thử và gắn sẵn .dmg thì lúc công bố không đóng lại
@@ -175,7 +175,7 @@ jobs:
           gh release download "$TAG" --repo "$R" -p editor-lo-cap-nhat.zip -O "$RUNNER_TEMP/moi.zip"; mkdir -p "$RUNNER_TEMP/moi"; unzip -q -o "$RUNNER_TEMP/moi.zip" -d "$RUNNER_TEMP/moi"
           for f in server.mjs index.html editor.mjs; do cmp "$G/edit-bds-map-test/$f" "$RUNNER_TEMP/moi/edit-bds-map-test/$f"; done; ls -d "$G/Thử khách mới"
       - name: Khách bấm Cập nhật trong app, so nội dung file
-        run: bash kiem-mac/cap-nhat.sh /Users/Shared/khach-cu && rm -rf "$RUNNER_TEMP/cn" && bash kiem-mac/cap-nhat.sh /Users/Shared/khach-251 v2.5.1
+        run: bash kiem-mac/cap-nhat.sh /Users/Shared/khach-cu && rm -rf "$RUNNER_TEMP/cn" && bash kiem-mac/cap-nhat.sh /Users/Shared/khach-260 v2.6.0
       - if: always()
         run: cat "$RUNNER_TEMP/app.txt" "/Users/Shared/khach-thu/EditorLo/_may/nhat-ky.txt" "/Users/Shared/khach-thu/EditorLo/_may/loi.txt" 2>/dev/null | tail -60
       - if: always()
@@ -215,6 +215,10 @@ jobs:
         run: node kiem-mac/ra.mjs video "Người nói + bản đồ" edit-toan-dien
       - name: Bản đồ (kịch bản, giọng AI)
         run: node kiem-mac/ra.mjs video "Bản đồ"
+      - name: Motion ban-thao (kịch bản, giọng AI)
+        run: node kiem-mac/ra.mjs video "Motion" ban-thao
+      - name: Motion tieu-diem (kịch bản, giọng AI)
+        run: node kiem-mac/ra.mjs video "Motion" tieu-diem
       - name: Studio
         run: node kiem-mac/ra.mjs studio
       - if: always()
