@@ -1,0 +1,28 @@
+name: Mac mở Studio
+on: { push: { branches: [thu-tieng], paths: [.github/workflows/studio-mac.yml] } }
+permissions: { contents: read }
+env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
+jobs:
+  st:
+    strategy: { fail-fast: false, matrix: { ban: [v2.7.1, v2.7.0] } }
+    runs-on: macos-15-intel
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo '0.0.0.0 dung-di-quan-ly.dungdi.workers.dev' | sudo tee -a /etc/hosts
+      - name: Cài
+        run: |
+          gh release download v2.7.0 --repo "$R" -p Dung-Di-Mac-Intel.dmg -D "$RUNNER_TEMP"
+          V=$(hdiutil attach -nobrowse "$RUNNER_TEMP/Dung-Di-Mac-Intel.dmg" | grep -o '/Volumes/.*' | head -1); cp -R "$V/Dựng Đi.app" /Applications/; hdiutil detach "$V" >/dev/null || true
+          mkdir -p "$HOME/EditorLo"; tar -xf "/Applications/Dựng Đi.app/Contents/Resources/goi.tar" -C "$HOME/EditorLo"
+          [ "${{ matrix.ban }}" = v2.7.0 ] || { gh release download v2.7.1 --repo "$R" -p editor-lo-cap-nhat.zip -D "$RUNNER_TEMP"; unzip -q -o "$RUNNER_TEMP/editor-lo-cap-nhat.zip" -d "$HOME/EditorLo"; echo 2.7.0 > "$HOME/EditorLo/_may/ban-dmg"; }
+          nohup "/Applications/Dựng Đi.app/Contents/MacOS/EditorLo" > "$RUNNER_TEMP/app.txt" 2>&1 &
+          for i in $(seq 120); do curl -s -o /dev/null http://localhost:5180/ && break; sleep 2; done; curl -s http://localhost:5180/ -o /dev/null
+      - name: Motion rồi mở Studio
+        run: |
+          export PATH="$HOME/EditorLo/_runtime/node/bin:$HOME/EditorLo/_runtime/python/bin:$HOME/EditorLo/_runtime/ffmpeg:$PATH"; bash kiem-mac/tu-lieu.sh
+          node kiem-mac/ra.mjs ollama & sleep 2; node kiem-mac/ra.mjs video "Motion" tieu-diem | tail -5; m=0; node kiem-mac/ra.mjs studio the || m=$?
+          uptime; tail -20 "$HOME/EditorLo/_may/studio.txt"; mkdir -p ra; cp "${TMPDIR:-/tmp}"/studio*.png ra/ || true; exit $m
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "studio-${{ matrix.ban }}", path: ra, retention-days: 3, if-no-files-found: ignore }
