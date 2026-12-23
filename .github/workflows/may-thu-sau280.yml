@@ -1,0 +1,50 @@
+# Nhánh riêng: thử gói sau 2.8.0 trên Mac. Chỉ đọc gói thử, không gắn tệp, không phát hành.
+name: Mac thử bản sau 2.8.0
+on: { push: { branches: [may-thu-sau280] } }
+permissions: { contents: write }   # bản nháp ẩn chỉ hiện với quyền này, quy trình không ghi gì vào kho
+concurrency: { group: may-thu-sau280, cancel-in-progress: true }
+env: { R: "${{ github.repository }}", TEP: "931097578", SHA: cd19d99b3dec99388b5377958381ac3b8a3244c64120d271e1c23c4159f34b3e, PW: /tmp/pw/ }
+defaults: { run: { shell: "bash -eo pipefail {0}" } }
+jobs:
+  st:
+    strategy:
+      fail-fast: false
+      matrix:
+        may: [macos-15-intel, macos-15]
+        phan: [loi, studio]
+    runs-on: ${{ matrix.may }}
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: echo '0.0.0.0 dung-di-quan-ly.dungdi.workers.dev' | sudo tee -a /etc/hosts
+      - name: Cài 2.8.0, mở app, rồi chép gói thử đè lên
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          D=Dung-Di-Mac-Intel.dmg; [ "$(uname -m)" = arm64 ] && D=Dung-Di-Mac-ChipApple.dmg; sw_vers; uname -m
+          gh release download v2.8.0 --repo "$R" -p "$D" -p editor-lo-cap-nhat.zip -D "$RUNNER_TEMP/cu"; gh api -H "Accept: application/octet-stream" "repos/$R/releases/assets/$TEP" > "$RUNNER_TEMP/thu.zip"; echo "$SHA  $RUNNER_TEMP/thu.zip" | shasum -a 256 -c
+          V=$(hdiutil attach -nobrowse "$RUNNER_TEMP/cu/$D" | grep -o '/Volumes/.*' | head -1); cp -R "$V/Dựng Đi.app" /Applications/; hdiutil detach "$V" >/dev/null || true
+          mkdir -p "$HOME/EditorLo" "$HOME/.editor-lo"; echo "{\"bao\":\"$(date -u +%F)\"}" > "$HOME/.editor-lo/ban-quyen.json"; tar -xf "/Applications/Dựng Đi.app/Contents/Resources/goi.tar" -C "$HOME/EditorLo"
+          unzip -q -o "$RUNNER_TEMP/cu/editor-lo-cap-nhat.zip" -d "$HOME/EditorLo"; cat "/Applications/Dựng Đi.app/Contents/Resources/ban" > "$HOME/EditorLo/_may/ban-dmg"
+          cho() { for i in $(seq 180); do curl -s -o /dev/null http://localhost:5180/ && return; sleep 2; done; return 1; }
+          open "/Applications/Dựng Đi.app"; cho; echo "== đang cài: $(curl -fs http://localhost:5180/api/phien-ban)"
+          pkill -f "user-data-dir=$HOME/EditorLo/_may/cua-so" || true; sleep 4; pkill -f mac/chay.sh || true; pkill -f edit-bds-map-test/server.mjs || true; sleep 3
+          unzip -q -o "$RUNNER_TEMP/thu.zip" -d "$HOME/EditorLo"; mkdir "$RUNNER_TEMP/so"; unzip -q "$RUNNER_TEMP/thu.zip" -d "$RUNNER_TEMP/so"; open "/Applications/Dựng Đi.app"; cho; bash kiem-mac/so-tep.sh "$RUNNER_TEMP/so"
+      - name: Tư liệu thử
+        run: |
+          echo "$HOME/EditorLo/_runtime/node/bin
+          $HOME/EditorLo/_runtime/python/bin
+          $HOME/EditorLo/_runtime/ffmpeg" >> "$GITHUB_PATH"; echo "ANH=$RUNNER_TEMP/anh" >> "$GITHUB_ENV"; export PATH="$HOME/EditorLo/_runtime/node/bin:$HOME/EditorLo/_runtime/python/bin:$HOME/EditorLo/_runtime/ffmpeg:$PATH"
+          bash kiem-mac/tu-lieu.sh; mkdir -p /tmp/pw "$RUNNER_TEMP/anh"; (cd /tmp/pw && npm init -y >/dev/null && npm i playwright-core | tail -1)
+      - { name: 1 Cắt lời, if: "matrix.phan == 'loi' && !cancelled()", run: node kiem-mac/ra.mjs ky cat a nguoi }
+      - { name: 2 Ghi âm kèm kịch bản - Motion, if: "matrix.phan == 'loi' && !cancelled()", run: node kiem-mac/ra.mjs ky ghi-am mo }
+      - { name: 2 Ghi âm kèm kịch bản - Bản đồ, if: "matrix.phan == 'loi' && !cancelled()", run: node kiem-mac/ra.mjs ky ghi-am bd }
+      - { name: 4 Edit Toàn Diện nhiều đoạn quay, if: "matrix.phan == 'loi' && !cancelled()", run: node kiem-mac/ra.mjs ky nhieu-doan }
+      - { name: 3 Thao tác thật trong Studio, if: "matrix.phan == 'studio' && !cancelled()", run: 'node kiem-mac/ra.mjs video "Người nói + tư liệu" && node kiem-mac/thao-tac.mjs' }
+      - { name: 5 Motion và 10 thẻ Studio, if: "matrix.phan == 'studio' && !cancelled()", run: node kiem-mac/ra.mjs video Motion tieu-diem && node kiem-mac/ra.mjs studio the }
+      - name: 5 Đóng rồi mở lại app
+        if: matrix.phan == 'studio' && !cancelled()
+        run: |
+          pkill -f "user-data-dir=$HOME/EditorLo/_may/cua-so" || true; sleep 4; pkill -f edit-bds-map-test/server.mjs || true; sleep 3
+          bash kiem-mac/mo-lai.sh sau280
+      - { name: So tệp lần cuối, if: "!cancelled()", run: 'bash kiem-mac/so-tep.sh "$RUNNER_TEMP/so"' }
