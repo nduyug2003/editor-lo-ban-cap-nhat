@@ -1,7 +1,7 @@
 name: Rà Windows
 on: { push: { branches: [thu-tieng], paths: [.github/workflows/ra-win.yml] } }
 permissions: { contents: write }
-env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v2.6.0 }
+env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v2.7.0 }
 jobs:
   ra:
     strategy: { fail-fast: false, matrix: { kieu: [cai-moi, ten-co-dau] } }
@@ -49,6 +49,8 @@ jobs:
         run: |
           sed 's#python3 -#python -#; s#^RT=.*#mkdir -p tl; export PYTHONUTF8=1#' kiem-mac/tu-lieu.sh > t.sh; bash t.sh
       - { name: Bản đồ, if: always(), shell: pwsh, run: node kiem-mac/ra.mjs video "Bản đồ" }
+      - { name: Motion ban-thao, if: always(), shell: pwsh, run: node kiem-mac/ra.mjs video "Motion" ban-thao }
+      - { name: Motion tieu-diem, if: always(), shell: pwsh, run: node kiem-mac/ra.mjs video "Motion" tieu-diem }
       - { name: Người nói + bản đồ, if: always(), shell: pwsh, run: node kiem-mac/ra.mjs video "Người nói + bản đồ" $env:PC_BD }
       - { name: Người nói + tư liệu, if: always(), shell: pwsh, run: node kiem-mac/ra.mjs video "Người nói + tư liệu" $env:PC_TL }
       - { name: Studio, if: always(), shell: pwsh, run: node kiem-mac/ra.mjs studio }
@@ -56,7 +58,7 @@ jobs:
         shell: bash
         run: for f in loi studio; do echo "== $f"; tail -n 60 "$GOC/_may/$f.txt"; done
   nut:
-    strategy: { fail-fast: false, matrix: { cu: [v2.5.1, v2.5.0, v2.4.3, v2.4.0, v2.3.1, v2.2.0, v2.0.0] } }
+    strategy: { fail-fast: false, matrix: { cu: [v2.6.0, v2.5.1, v2.5.0, v2.4.3, v2.4.0, v2.3.1, v2.2.0, v2.0.0] } }
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
@@ -74,7 +76,7 @@ jobs:
           New-Item -ItemType Directory -Force "$g\Dự án khách" | Out-Null; "giữ" | Set-Content "$g\Dự án khách\khach.txt"
           gh release download $env:TAG --repo $env:R -p editor-lo-cap-nhat.zip -O "$t\cn\goi.zip"; if ($LASTEXITCODE) { throw "không tải được gói" }
           $sha = (Get-FileHash "$t\cn\goi.zip").Hash.ToLower(); "gói $sha"
-          '{"ban":"2.6.0","zip":"http://127.0.0.1:8099/goi.zip","sha256":"' + $sha + '"}' | Set-Content "$t\cn\ban-moi.json"
+          '{"ban":"2.7.0","zip":"http://127.0.0.1:8099/goi.zip","sha256":"' + $sha + '"}' | Set-Content "$t\cn\ban-moi.json"
           'const f=globalThis.fetch;globalThis.fetch=(u,o)=>f(/ban-moi\.json|drive\.usercontent|drive\.google/.test(String(u))?"http://127.0.0.1:8099/ban-moi.json":u,o);' | Set-Content "$t\cn\chuyen.mjs"
           Start-Process "$g\_runtime\python\python.exe" "-m http.server 8099 --bind 127.0.0.1 --directory $t\cn" -WindowStyle Hidden; Start-Sleep 3
           $env:NODE_OPTIONS = "--import file:///" + ("$t\cn\chuyen.mjs" -replace "\\", "/")
@@ -85,7 +87,7 @@ jobs:
           for ($i = 0; $i -lt 300; $i++) { $x = Invoke-RestMethod "$u/api/cap-nhat/tien"; if ($x.xong -or $x.loi) { break }; Start-Sleep 2 }
           $x | ConvertTo-Json -Compress; if (-not $x.xong) { throw "cập nhật lỗi" }
           try { Invoke-RestMethod "$u/api/cap-nhat/mo-lai" -Method Post -Headers $h | Out-Null } catch {}; Start-Sleep 10
-          $v = (Doi).ban; "mới: $v"; if ($v -ne "2.6.0") { throw "chưa lên 2.6.0" }
+          $v = (Doi).ban; "mới: $v"; if ($v -ne "2.7.0") { throw "chưa lên 2.7.0" }
           Expand-Archive "$t\cn\goi.zip" "$t\so" -Force; $sai = 0; $n = 0
           Get-ChildItem "$t\so\edit-bds-map-test", "$t\so\ban-do-ho-so", "$t\so\edit-bds\edit-bds\engine\src", "$t\so\edit-bds\edit-bds\engine\studio" -Recurse -File | ForEach-Object { $n++; $d = $_.FullName.Replace("$t\so", $g); if (-not (Test-Path -LiteralPath $d) -or (Get-FileHash -LiteralPath $d).Hash -ne (Get-FileHash -LiteralPath $_.FullName).Hash) { $sai++; "KHÁC $d" } }
           "so $n file, khác $sai"; if ($sai) { throw "code chưa lên đủ" }
