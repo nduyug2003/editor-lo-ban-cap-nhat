@@ -3,7 +3,7 @@ name: Mac ghi âm 2.8.2
 on: { push: { branches: [may-thu-282] } }
 permissions: { contents: write }   # bản nháp ẩn chỉ hiện với quyền này, quy trình không ghi gì vào kho
 concurrency: { group: may-thu-282, cancel-in-progress: true }
-env: { R: "${{ github.repository }}", TEP: "", SHA: , PW: /tmp/pw/ }
+env: { R: "${{ github.repository }}", TEP: "932482567", SHA: 36681b9cdf90fe58c246f1a04ce36df1e26d27a790de4001e6bcb5c0e6606110, PW: /tmp/pw/ }
 defaults: { run: { shell: "bash -eo pipefail {0}" } }
 jobs:
   st:
