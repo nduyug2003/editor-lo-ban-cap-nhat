@@ -21,7 +21,7 @@ const CHROME = process.platform === "win32" ? "C:/Program Files/Google/Chrome/Ap
 const THE = { nguon: "Nguồn", am: "Âm thanh", chu: "Chữ", pd: "Phụ đề", chuyen: "Chuyển cảnh", loc: "Bộ lọc", mau: "Motion graphic", kho3d: "3D", dlc: "Dữ liệu căn", lammo: "Làm mờ" };
 const mocThe = async (S) => {
   let mo; for (let i = 0; i < 60 && !mo; i++) { mo = await fetch(S).then((r) => r.ok, () => false); if (!mo) await ngu(1000); } if (!mo) throw new Error("Studio không mở: " + S);
-  const d = fs.mkdtempSync(path.join(TAM, "the-")), c = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + d, "--no-first-run", "--no-default-browser-check", "--mute-audio", "--window-size=1500,950", "about:blank"], { stdio: "ignore" }); c.on("error", (e) => console.log("Chrome:", e.message));
+  const d = fs.mkdtempSync(path.join(TAM, "the-")), c = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + d, "--no-first-run", "--use-mock-keychain", "--no-default-browser-check", "--mute-audio", "--window-size=1500,950", "about:blank"], { stdio: "ignore" }); c.on("error", (e) => console.log("Chrome:", e.message));
   let cong, hong = 0; for (let i = 0; i < 120 && !cong; i++) { await ngu(500); try { cong = fs.readFileSync(path.join(d, "DevToolsActivePort"), "utf8").split("\n")[0]; } catch {} } if (!cong) { c.kill(); throw new Error("Chrome không mở được"); }
   const xem = async (t) => { const g = `http://127.0.0.1:${cong}/json/`, tab = await (await fetch(g + "new?" + encodeURIComponent(S + "/?trai=" + t), { method: "PUT" })).json(), ws = new WebSocket(tab.webSocketDebuggerUrl);
     try { await new Promise((ok, loi) => { ws.onopen = ok; ws.onerror = () => loi(new Error("mất nối với Chrome")); });
