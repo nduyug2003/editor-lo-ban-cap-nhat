@@ -59,3 +59,4 @@ jobs:
         run: for f in loi studio; do echo "== $f"; tail -n 60 "$GOC/_may/$f.txt"; done
 # lượt 2.8.1
 # lượt 2.8.2
+# goi cuoi
