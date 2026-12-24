@@ -1,8 +1,21 @@
 {
- "ban": "2.8.2",
- "ghi_chu": "Đăng nhập Gemini khỏi chép mã: chọn Gmail trên trình duyệt xong là app tự nhận; Mỗi AI một nút, đăng nhập xong app dùng luôn AI đó. Kẹt ở bước nào app nhắc bước tiếp theo; Chưa có AI mà bấm phân tích: app mở bảng Model AI, đăng nhập xong tự làm tiếp việc đang dở; Google đòi xác minh tài khoản: app nói rõ cần làm gì, có nút mở trang xác minh khi Google gửi kèm link; Máy không cài được Gemini hoặc Claude: app tự thử thêm cách cài thứ hai; Máy yếu báo lỗi bản đồ 3D: app tự chuyển sang vẽ bằng CPU; Cài AI trên máy: kiểm tra ổ đĩa còn đủ chỗ trước khi tải; Video ghi âm: cắt được tiếng \"ầm\" trước đây còn sót; Phụ đề không còn lặp chữ ở chỗ nối câu; Studio trên Mac: gợi ý phím tắt hiện đúng kiểu Mac",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.8.2/editor-lo-cap-nhat.zip",
+ "ban": "2.8.3",
+ "ghi_chu": "Mac dùng macOS 13 xuất được video, không còn báo lỗi ở giây 0; Nút Bắt đầu xuất luôn nằm trong màn hình, báo lỗi ngắn gọn dễ hiểu; Xuất video tự xử lý được: file đang bị phần mềm khác giữ, ghi âm iPhone kiểu Lossless, tiếng hỏng một phần, lọc ồn trên video không có tiếng; File hỏng hẳn: app báo ngay tên file và vị trí trong video, khỏi chờ dựng; Tải AI trên máy bị rớt mạng: app tự nối lại và tải tiếp phần còn dở; AI trên máy đọc gói phong cách ổn định hơn; Trên Mac không còn báo nhầm hết RAM khi xuất",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.8.3/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "2.8.3",
+   "ngay": "24/12/2026",
+   "thay_doi": [
+    "Mac dùng macOS 13 xuất được video, không còn báo lỗi ở giây 0",
+    "Nút Bắt đầu xuất luôn nằm trong màn hình, báo lỗi ngắn gọn dễ hiểu",
+    "Xuất video tự xử lý được: file đang bị phần mềm khác giữ, ghi âm iPhone kiểu Lossless, tiếng hỏng một phần, lọc ồn trên video không có tiếng",
+    "File hỏng hẳn: app báo ngay tên file và vị trí trong video, khỏi chờ dựng",
+    "Tải AI trên máy bị rớt mạng: app tự nối lại và tải tiếp phần còn dở",
+    "AI trên máy đọc gói phong cách ổn định hơn",
+    "Trên Mac không còn báo nhầm hết RAM khi xuất"
+   ]
+  },
   {
    "ban": "2.8.2",
    "ngay": "24/12/2026",
@@ -459,18 +472,7 @@
     "Mỗi nét có ô ghi chú riêng. AI của bạn đọc ghi chú để chọn hiệu ứng, chưa có AI thì app đoán theo hình nét vẽ. Ảnh trên thẻ là ảnh bạn tải lên hoặc cắt từ chính video, không lấy ảnh trên mạng.",
     "Nét vẽ tự bám theo cảnh quay flycam đang bay, mất dấu thì mờ dần. Mỗi hiệu ứng là 1 clip trên track Chữ: kéo, cắt, đổi màu, đổi chữ, xoá như clip thường."
    ]
-  },
-  {
-   "ban": "1.4.0",
-   "ngay": "11/12/2026",
-   "thay_doi": [
-    "Studio có nút Góp ý nhỏ ở góc dưới, không còn bị nút to của trang chính che timeline",
-    "Studio có tab Dữ liệu căn: dán giá, diện tích, vị trí… là app tự làm thẻ, đặt đúng lúc người nói nhắc tới, sửa chữ và kéo dời được như mọi thẻ",
-    "Studio có hàng Zoom nhấn: một nút tự phóng nhẹ, mượt ở các câu quan trọng (né chỗ có B-roll); kéo dời, đổi độ phóng, xoá từng cái hoặc bỏ hết",
-    "Bước Hoàn thành có nút Xuất cho TikTok, Reels, Shorts: một lần bấm ra 3 file đúng chuẩn (1080x1920, âm lượng -14 LUFS) kèm caption từng nền tảng, sửa và chép được ngay",
-    "Studio có nút Lịch sử: tự lưu các bản trước khi sửa và trước khi AI dựng lại, bấm Khôi phục là quay về; bản đang làm vẫn được giữ để quay lại"
-   ]
   }
  ],
- "sha256": "518938b8499335fb0240bc8a01d1130e29fb2646a27b667b99b34d9ee531a1d8"
+ "sha256": "ef3846f47d3fd3defbf23f5a925a25c43d510907097315d841e5556761554b67"
 }
