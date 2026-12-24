@@ -1,8 +1,24 @@
 {
- "ban": "2.8.0",
- "ghi_chu": "Dựng đúng theo kịch bản bạn đưa: đoạn quay để lộn xộn vẫn xếp đúng thứ tự, chọn lần nói khớp nhất, báo câu nào chưa có ai nói; Cắt lời nói sát hơn: bỏ chỗ vấp, lặp từ, nói sai rồi nói lại (lần đầu app tải thêm 77 MB, không có mạng thì cắt như cũ); Xuất MP4 không còn dừng giữa chừng vì một hình tải không lên: app tự sửa hình đó rồi xuất tiếp; Dán link bài báo (hoặc nội dung bài) để làm video Motion Graphic, có ghi nguồn bài; Đưa tư liệu vào app nhanh hơn (thử 7 tệp 3 GB: từ 186 giây còn 37 giây), video đổi chuẩn chạy ngầm trong lúc anh chị làm việc khác; Studio: hình motion nhà đất chuyển sang thẻ Motion graphic, mục Hình nhà đất; thẻ ảnh có nút Thay ảnh khác; Giọng đọc: tải voice AI hoặc ghi âm của bạn lên, hoặc dùng ElevenLabs, được đưa lên đầu; Tải lên skill phong cách dựng của riêng bạn, app đọc rồi dựng video người nói theo phong cách đó; có slide hướng dẫn và gói mẫu; Mac: đóng cửa sổ hoặc thoát rồi mở lại không còn báo \"không còn mở nữa\"; AI trên máy trả lời lâu hơn 5 phút không còn báo lỗi giữa chừng; Chữ lớn của phong cách riêng không còn tràn ra mép khung hình; Số lớn trên hình hiện đủ, ví dụ 60–150 tỷ không còn bị cắt thành 60–15; Studio: ảnh PNG xoá nền, logo hiện trọn vẹn, không bị cắt mép; ảnh nào cũng bật tắt được ở mục Khung hình",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.8.0/editor-lo-cap-nhat.zip",
+ "ban": "2.8.1",
+ "ghi_chu": "Người nói đọc nhầm rồi sửa lại (ví dụ \"sáu tỷ, à nhầm, bảy tỷ hai\"): app tự cắt chỗ nhầm, video và phụ đề chỉ còn giá đúng; Video dùng file ghi âm kèm kịch bản: phụ đề ghi đúng con số nghe được trong tiếng nói; Phụ đề không còn trễ dần so với tiếng; Phong cách Edit Toàn Diện: không còn mất hình người nói trong chốc lát khi chuyển đoạn quay; Đã đưa file ghi âm mà quên chọn giọng: app hỏi lại trước khi làm, video không còn bị mất tiếng nói; Studio nhận ảnh HEIC của iPhone; nhắn AI thêm chữ thì chữ hiện ra trên video; Người nói kèm tư liệu dự án: bỏ ô Thêm tài liệu ranh đất vì kiểu này không vẽ ranh đất; Chữ lớn của phong cách riêng và nhãn trong vòng số không còn bị cắt mép; Mac: phím xoá dùng được ở mọi bộ phím tắt trong Studio, chú thích hiện đúng ký hiệu phím của Mac; Thùng rác hiện đúng tên dự án, khôi phục không lấy nhầm hình; tệp kịch bản hỏng báo lỗi bằng tiếng Việt",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.8.1/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "2.8.1",
+   "ngay": "24/12/2026",
+   "thay_doi": [
+    "Người nói đọc nhầm rồi sửa lại (ví dụ \"sáu tỷ, à nhầm, bảy tỷ hai\"): app tự cắt chỗ nhầm, video và phụ đề chỉ còn giá đúng",
+    "Video dùng file ghi âm kèm kịch bản: phụ đề ghi đúng con số nghe được trong tiếng nói",
+    "Phụ đề không còn trễ dần so với tiếng",
+    "Phong cách Edit Toàn Diện: không còn mất hình người nói trong chốc lát khi chuyển đoạn quay",
+    "Đã đưa file ghi âm mà quên chọn giọng: app hỏi lại trước khi làm, video không còn bị mất tiếng nói",
+    "Studio nhận ảnh HEIC của iPhone; nhắn AI thêm chữ thì chữ hiện ra trên video",
+    "Người nói kèm tư liệu dự án: bỏ ô Thêm tài liệu ranh đất vì kiểu này không vẽ ranh đất",
+    "Chữ lớn của phong cách riêng và nhãn trong vòng số không còn bị cắt mép",
+    "Mac: phím xoá dùng được ở mọi bộ phím tắt trong Studio, chú thích hiện đúng ký hiệu phím của Mac",
+    "Thùng rác hiện đúng tên dự án, khôi phục không lấy nhầm hình; tệp kịch bản hỏng báo lỗi bằng tiếng Việt"
+   ]
+  },
   {
    "ban": "2.8.0",
    "ngay": "24/12/2026",
@@ -467,16 +483,7 @@
     "Ảnh PNG nền trong suốt (logo) hiện đúng trong Studio",
     "AI Gemini xem được ảnh nên nhận diện tư liệu chính xác hơn"
    ]
-  },
-  {
-   "ban": "1.2.2",
-   "ngay": "10/12/2026",
-   "thay_doi": [
-    "Sửa lỗi Robo Lỏ bị mất hình",
-    "Hiện số phiên bản cạnh dòng bản quyền ở góc dưới trái",
-    "Mac: máy cài bản cũ tự lên bản mới"
-   ]
   }
  ],
- "sha256": "4be93bbdb0de366784060153fd3f5b13cadb10676a9985a419b08211b3afe315"
+ "sha256": "4609b08cfc09e4bf1c69489d88143293fe34291d1286f4e40536d61a54506fba"
 }
