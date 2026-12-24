@@ -1,9 +1,9 @@
 # Nhánh riêng: thử gói sau 2.8.0 trên Mac. Chỉ đọc gói thử, không gắn tệp, không phát hành.
-name: Mac Studio 2.8.3
+name: Mac Studio 2.8.4
 on: { push: { branches: [may-thu-283-st] } }
 permissions: { contents: write }   # bản nháp ẩn chỉ hiện với quyền này, quy trình không ghi gì vào kho
 concurrency: { group: may-thu-283-st, cancel-in-progress: true }
-env: { R: "${{ github.repository }}", TEP: "933403512", SHA: ef3846f47d3fd3defbf23f5a925a25c43d510907097315d841e5556761554b67, PW: /tmp/pw/ }
+env: { R: "${{ github.repository }}", TEP: "934226444", SHA: b3471c23dc931df110a936a2780960707da5fcda9242fc74f992215bdc91376f, PW: /tmp/pw/ }
 defaults: { run: { shell: "bash -eo pipefail {0}" } }
 jobs:
   st:
@@ -29,7 +29,7 @@ jobs:
           cho() { for i in $(seq 180); do curl -s -o /dev/null http://localhost:5180/ && return; sleep 2; done; return 1; }
           open "/Applications/Dựng Đi.app"; cho; echo "== đang cài: $(curl -fs http://localhost:5180/api/phien-ban)"
           pkill -f "user-data-dir=$HOME/EditorLo/_may/cua-so" || true; sleep 4; pkill -f mac/chay.sh || true; pkill -f edit-bds-map-test/server.mjs || true; sleep 3
-          unzip -q -o "$RUNNER_TEMP/thu.zip" -d "$HOME/EditorLo"; mkdir "$RUNNER_TEMP/so"; unzip -q "$RUNNER_TEMP/thu.zip" -d "$RUNNER_TEMP/so"; open "/Applications/Dựng Đi.app"; cho; V=$(curl -fs http://localhost:5180/api/phien-ban); echo "== app báo: $V"; case "$V" in *'"ban":"2.8.3"'*) ;; *) exit 1;; esac; bash kiem-mac/so-tep.sh "$RUNNER_TEMP/so"
+          unzip -q -o "$RUNNER_TEMP/thu.zip" -d "$HOME/EditorLo"; mkdir "$RUNNER_TEMP/so"; unzip -q "$RUNNER_TEMP/thu.zip" -d "$RUNNER_TEMP/so"; open "/Applications/Dựng Đi.app"; cho; V=$(curl -fs http://localhost:5180/api/phien-ban); echo "== app báo: $V"; case "$V" in *'"ban":"2.8.4"'*) ;; *) exit 1;; esac; bash kiem-mac/so-tep.sh "$RUNNER_TEMP/so"
       - name: Tư liệu thử
         run: |
           echo "$HOME/EditorLo/_runtime/node/bin
