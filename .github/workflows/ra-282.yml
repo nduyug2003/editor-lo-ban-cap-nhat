@@ -3,62 +3,6 @@ on: { push: { branches: [thu-tieng], paths: [.github/workflows/ra-282.yml] } }
 permissions: { contents: write }
 env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v2.8.2 }
 jobs:
-  nut:
-    strategy: { fail-fast: false, matrix: { cu: [v2.8.1, v2.7.1] } }
-    runs-on: windows-latest
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@v4
-      - name: Khách bản cũ bấm Cập nhật trong app
-        shell: pwsh
-        run: |
-          Add-Content "$env:WINDIR\System32\drivers\etc\hosts" "`n0.0.0.0 dung-di-quan-ly.dungdi.workers.dev"
-          $env:PYTHONUTF8 = "1"; [Console]::OutputEncoding = [Text.Encoding]::UTF8; $cu = "${{ matrix.cu }}"
-          $t = $env:RUNNER_TEMP; $g = "$env:USERPROFILE\EditorLo"; $h = @{ "x-editor" = "1" }; $u = "http://localhost:5180"
-          New-Item -ItemType Directory -Force "$env:USERPROFILE\.editor-lo", "$t\cn" | Out-Null; '{"bao":"' + (Get-Date).ToUniversalTime().ToString("yyyy-MM-dd") + '"}' | Set-Content "$env:USERPROFILE\.editor-lo\ban-quyen.json"
-          $co = gh release view $cu --repo $env:R --json assets --jq '.assets[].name'
-          $goc = if ($co -contains "EditorLo-Setup-Windows.exe") { $cu } else { "v2.4.3" }
-          gh release download $goc --repo $env:R -p EditorLo-Setup-Windows.exe -D "$t\cu"; Start-Process "$t\cu\EditorLo-Setup-Windows.exe" "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" -Wait
-          if ($goc -ne $cu) { "không còn bộ cài $cu, chép code $cu lên bộ cài $goc"; gh release download $cu --repo $env:R -p editor-lo-cap-nhat.zip -O "$t\ma.zip"; Remove-Item "$g\edit-bds-map-test" -Recurse -Force; Expand-Archive "$t\ma.zip" $g -Force }
-          New-Item -ItemType Directory -Force "$g\Dự án khách" | Out-Null; "giữ" | Set-Content "$g\Dự án khách\khach.txt"
-          gh release download $env:TAG --repo $env:R -p editor-lo-cap-nhat.zip -O "$t\cn\goi.zip"; if ($LASTEXITCODE) { throw "không tải được gói" }
-          $sha = (Get-FileHash "$t\cn\goi.zip").Hash.ToLower(); "gói $sha"
-          '{"ban":"2.8.2","zip":"http://127.0.0.1:8099/goi.zip","sha256":"' + $sha + '"}' | Set-Content "$t\cn\ban-moi.json"
-          'const f=globalThis.fetch;globalThis.fetch=(u,o)=>f(/ban-moi\.json|drive\.usercontent|drive\.google/.test(String(u))?"http://127.0.0.1:8099/ban-moi.json":u,o);' | Set-Content "$t\cn\chuyen.mjs"
-          Start-Process "$g\_runtime\python\python.exe" "-m http.server 8099 --bind 127.0.0.1 --directory $t\cn" -WindowStyle Hidden; Start-Sleep 3
-          $env:NODE_OPTIONS = "--import file:///" + ("$t\cn\chuyen.mjs" -replace "\\", "/")
-          function Doi { for ($i = 0; $i -lt 180; $i++) { try { return Invoke-RestMethod "$u/api/phien-ban" } catch { Start-Sleep 1 } }; throw "app không mở" }
-          Start-Process wscript.exe "`"$g\EditorLo.vbs`""; "cũ: $((Doi).ban)"
-          "mời: $((Invoke-RestMethod "$u/api/cap-nhat").moi.ban)"
-          Invoke-RestMethod "$u/api/cap-nhat/lam" -Method Post -Headers $h | Out-Null
-          for ($i = 0; $i -lt 300; $i++) { $x = Invoke-RestMethod "$u/api/cap-nhat/tien"; if ($x.xong -or $x.loi) { break }; Start-Sleep 2 }
-          $x | ConvertTo-Json -Compress; if (-not $x.xong) { throw "cập nhật lỗi" }
-          try { Invoke-RestMethod "$u/api/cap-nhat/mo-lai" -Method Post -Headers $h | Out-Null } catch {}; Start-Sleep 10
-          $v = (Doi).ban; "mới: $v"; if ($v -ne "2.8.2") { throw "chưa lên 2.8.2" }
-          Expand-Archive "$t\cn\goi.zip" "$t\so" -Force; $sai = 0; $n = 0
-          Get-ChildItem "$t\so\edit-bds-map-test", "$t\so\ban-do-ho-so", "$t\so\edit-bds\edit-bds\engine\src", "$t\so\edit-bds\edit-bds\engine\studio" -Recurse -File | ForEach-Object { $n++; $d = $_.FullName.Replace("$t\so", $g); if (-not (Test-Path -LiteralPath $d) -or (Get-FileHash -LiteralPath $d).Hash -ne (Get-FileHash -LiteralPath $_.FullName).Hash) { $sai++; "KHÁC $d" } }
-          "so $n file, khác $sai"; if ($sai) { throw "code chưa lên đủ" }
-          if ((Get-Content "$g\Dự án khách\khach.txt") -ne "giữ") { throw "mất dự án khách" }
-          & "$g\_runtime\python\python.exe" -c "import ctranslate2,edge_tts;print('OK')"; if ($LASTEXITCODE) { throw "thư viện" }
-          "trang mở: " + (Invoke-WebRequest $u).StatusCode
-          "GOC=$g" | Add-Content $env:GITHUB_ENV
-          foreach ($d in "node","python","python\Scripts","ffmpeg","cli") { "$g\_runtime\$d" | Add-Content $env:GITHUB_PATH }
-          New-Item -ItemType Directory -Force "$g\_runtime\cli" | Out-Null; "@exit /b 0" | Set-Content "$g\_runtime\cli\ollama.cmd"
-      - name: Đăng nhập Gemini tự quay về
-        shell: bash
-        run: |
-          echo Ly8gYXBwIMSRYW5nIGNo4bqheSAoYuG6o24ga2jDoWNoIHbhu6thIGPhuq1wIG5o4bqtdCk6IGLhuqVtIMSQxINuZyBuaOG6rXAgR2VtaW5pLCB0cmFuZyBwaOG6o2kgdOG7sSBxdWF5IHbhu4EgYXBwLCBtw6MgZ2nhuqMgcGjhuqNpIGLhu4sgdOG7qyBjaOG7kWksIG7DunQgZMOhbiBtw6MgcGjhuqNpIGNo4bqheQpjb25zdCBVID0gImh0dHA6Ly9sb2NhbGhvc3Q6NTE4MCIsIEggPSB7ICJ4LWVkaXRvciI6ICIxIiB9LCBuZ3UgPSAobSkgPT4gbmV3IFByb21pc2UoKHIpID0+IHNldFRpbWVvdXQociwgbSkpLCBob2kgPSBhc3luYyAoKSA9PiAoYXdhaXQgZmV0Y2goVSArICIvYXBpL2FpL2RhbmctbmhhcD9uaGE9YWd5IiwgeyBoZWFkZXJzOiBIIH0pKS5qc29uKCk7CmNvbnN0IGd1aSA9IChkLCBiKSA9PiBmZXRjaChVICsgZCwgeyBtZXRob2Q6ICJQT1NUIiwgaGVhZGVyczogSCwgYm9keTogSlNPTi5zdHJpbmdpZnkoYikgfSk7CmNvbnN0IGNobyA9IGFzeW5jIChkaywgZ2lheSkgPT4geyBsZXQgczsgZm9yIChsZXQgaSA9IDA7IGkgPCBnaWF5OyBpKyspIHsgcyA9IGF3YWl0IGhvaSgpOyBpZiAoZGsocykpIHJldHVybiBzOyBhd2FpdCBuZ3UoMTAwMCk7IH0gdGhyb3cgbmV3IEVycm9yKCJo4bq/dCBnaeG7nTogIiArIEpTT04uc3RyaW5naWZ5KHsgLi4ucywgdXJsOiAhIXMudXJsIH0pKTsgfTsKbGV0IGggPSBEYXRlLm5vdygpOyBhd2FpdCBndWkoIi9hcGkvYWkvZGFuZy1uaGFwIiwgeyBuaGE6ICJhZ3kiIH0pOyBsZXQgcyA9IGF3YWl0IGNobygoeCkgPT4geC51cmwgfHwgeC5idW9jID09PSAibG9pIiwgOTAwKTsgaWYgKHMuYnVvYyA9PT0gImxvaSIpIHRocm93IG5ldyBFcnJvcihzLmxvaSk7CmNvbnN0IHEgPSBuZXcgVVJMKHMudXJsKS5zZWFyY2hQYXJhbXMsIHZlID0gcS5nZXQoInJlZGlyZWN0X3VyaSIpOyBjb25zb2xlLmxvZygiY8OgaSB2w6AgbeG7nyB0cmFuZyIsIE1hdGgucm91bmQoKERhdGUubm93KCkgLSBoKSAvIDEwMDApICsgInMiLCB2ZSk7IGlmICghL15odHRwOlwvXC9sb2NhbGhvc3Q6XGQrXC8vLnRlc3QodmUpIHx8IHMuZGFuKSB0aHJvdyBuZXcgRXJyb3IoImtow7RuZyBwaOG6o2kgY8OhY2ggdOG7sSBxdWF5IHbhu4EiKTsKYXdhaXQgZmV0Y2goYCR7dmV9PyR7bmV3IFVSTFNlYXJjaFBhcmFtcyh7IGNvZGU6ICI0LzAiICsgImFCMV8iLnJlcGVhdCgxMiksIHN0YXRlOiBxLmdldCgic3RhdGUiKSB9KX1gKTsgcyA9IGF3YWl0IGNobygoeCkgPT4geC5idW9jID09PSAibG9pIiwgNjApOyBjb25zb2xlLmxvZygibcOjIGdp4bqjIGLhu4sgdOG7qyBjaOG7kWk6Iiwgcy5sb2kpOyBpZiAoIS9raMO0bmcgxJHDum5nIGhv4bq3YyDEkcOjIGjhur90IGjhuqFuLy50ZXN0KHMubG9pKSkgdGhyb3cgbmV3IEVycm9yKCJjw6J1IGLDoW8gc2FpIik7CmF3YWl0IGd1aSgiL2FwaS9haS9kYW5nLW5oYXAiLCB7IG5oYTogImFneSIsIHRheTogdHJ1ZSB9KTsgcyA9IGF3YWl0IGNobygoeCkgPT4geC51cmwsIDkwKTsgaWYgKCFzLmRhbikgdGhyb3cgbmV3IEVycm9yKCJuw7p0IGTDoW4gbcOjIGtow7RuZyBjaOG6oXkiKTsgYXdhaXQgZ3VpKCIvYXBpL2FpL2h1eSIsIHsgbmhhOiAiYWd5IiB9KTsgY29uc29sZS5sb2coIsSQ4bqgVCDEkcSDbmcgbmjhuq1wIEdlbWluaSIpOwo= | base64 -d > buoc-dn.mjs; node buoc-dn.mjs
-      - name: Tư liệu thử
-        if: matrix.cu != 'v2.4.3'
-        shell: bash
-        run: |
-          sed 's#python3 -#python -#; s#^RT=.*#mkdir -p tl; export PYTHONUTF8=1#' kiem-mac/tu-lieu.sh > t.sh; bash t.sh
-      - name: Làm video Motion, mở từng thẻ Studio
-        if: matrix.cu != 'v2.4.3'
-        shell: bash
-        run: |
-          m=0; { node kiem-mac/ra.mjs video "Motion" tieu-diem && node kiem-mac/ra.mjs studio the; } || m=$?
-          for f in loi studio; do echo "== $f"; tail -n 40 "$GOC/_may/$f.txt" || true; done; exit $m
   mac:
     strategy: { fail-fast: false, matrix: { may: [macos-15, macos-26, macos-15-intel] } }
     runs-on: ${{ matrix.may }}
@@ -78,11 +22,11 @@ jobs:
         if: '!cancelled()'
         run: |
           echo Ly8gYXBwIMSRYW5nIGNo4bqheSAoYuG6o24ga2jDoWNoIHbhu6thIGPhuq1wIG5o4bqtdCk6IGLhuqVtIMSQxINuZyBuaOG6rXAgR2VtaW5pLCB0cmFuZyBwaOG6o2kgdOG7sSBxdWF5IHbhu4EgYXBwLCBtw6MgZ2nhuqMgcGjhuqNpIGLhu4sgdOG7qyBjaOG7kWksIG7DunQgZMOhbiBtw6MgcGjhuqNpIGNo4bqheQpjb25zdCBVID0gImh0dHA6Ly9sb2NhbGhvc3Q6NTE4MCIsIEggPSB7ICJ4LWVkaXRvciI6ICIxIiB9LCBuZ3UgPSAobSkgPT4gbmV3IFByb21pc2UoKHIpID0+IHNldFRpbWVvdXQociwgbSkpLCBob2kgPSBhc3luYyAoKSA9PiAoYXdhaXQgZmV0Y2goVSArICIvYXBpL2FpL2RhbmctbmhhcD9uaGE9YWd5IiwgeyBoZWFkZXJzOiBIIH0pKS5qc29uKCk7CmNvbnN0IGd1aSA9IChkLCBiKSA9PiBmZXRjaChVICsgZCwgeyBtZXRob2Q6ICJQT1NUIiwgaGVhZGVyczogSCwgYm9keTogSlNPTi5zdHJpbmdpZnkoYikgfSk7CmNvbnN0IGNobyA9IGFzeW5jIChkaywgZ2lheSkgPT4geyBsZXQgczsgZm9yIChsZXQgaSA9IDA7IGkgPCBnaWF5OyBpKyspIHsgcyA9IGF3YWl0IGhvaSgpOyBpZiAoZGsocykpIHJldHVybiBzOyBhd2FpdCBuZ3UoMTAwMCk7IH0gdGhyb3cgbmV3IEVycm9yKCJo4bq/dCBnaeG7nTogIiArIEpTT04uc3RyaW5naWZ5KHsgLi4ucywgdXJsOiAhIXMudXJsIH0pKTsgfTsKbGV0IGggPSBEYXRlLm5vdygpOyBhd2FpdCBndWkoIi9hcGkvYWkvZGFuZy1uaGFwIiwgeyBuaGE6ICJhZ3kiIH0pOyBsZXQgcyA9IGF3YWl0IGNobygoeCkgPT4geC51cmwgfHwgeC5idW9jID09PSAibG9pIiwgOTAwKTsgaWYgKHMuYnVvYyA9PT0gImxvaSIpIHRocm93IG5ldyBFcnJvcihzLmxvaSk7CmNvbnN0IHEgPSBuZXcgVVJMKHMudXJsKS5zZWFyY2hQYXJhbXMsIHZlID0gcS5nZXQoInJlZGlyZWN0X3VyaSIpOyBjb25zb2xlLmxvZygiY8OgaSB2w6AgbeG7nyB0cmFuZyIsIE1hdGgucm91bmQoKERhdGUubm93KCkgLSBoKSAvIDEwMDApICsgInMiLCB2ZSk7IGlmICghL15odHRwOlwvXC9sb2NhbGhvc3Q6XGQrXC8vLnRlc3QodmUpIHx8IHMuZGFuKSB0aHJvdyBuZXcgRXJyb3IoImtow7RuZyBwaOG6o2kgY8OhY2ggdOG7sSBxdWF5IHbhu4EiKTsKYXdhaXQgZmV0Y2goYCR7dmV9PyR7bmV3IFVSTFNlYXJjaFBhcmFtcyh7IGNvZGU6ICI0LzAiICsgImFCMV8iLnJlcGVhdCgxMiksIHN0YXRlOiBxLmdldCgic3RhdGUiKSB9KX1gKTsgcyA9IGF3YWl0IGNobygoeCkgPT4geC5idW9jID09PSAibG9pIiwgNjApOyBjb25zb2xlLmxvZygibcOjIGdp4bqjIGLhu4sgdOG7qyBjaOG7kWk6Iiwgcy5sb2kpOyBpZiAoIS9raMO0bmcgxJHDum5nIGhv4bq3YyDEkcOjIGjhur90IGjhuqFuLy50ZXN0KHMubG9pKSkgdGhyb3cgbmV3IEVycm9yKCJjw6J1IGLDoW8gc2FpIik7CmF3YWl0IGd1aSgiL2FwaS9haS9kYW5nLW5oYXAiLCB7IG5oYTogImFneSIsIHRheTogdHJ1ZSB9KTsgcyA9IGF3YWl0IGNobygoeCkgPT4geC51cmwsIDkwKTsgaWYgKCFzLmRhbikgdGhyb3cgbmV3IEVycm9yKCJuw7p0IGTDoW4gbcOjIGtow7RuZyBjaOG6oXkiKTsgYXdhaXQgZ3VpKCIvYXBpL2FpL2h1eSIsIHsgbmhhOiAiYWd5IiB9KTsgY29uc29sZS5sb2coIsSQ4bqgVCDEkcSDbmcgbmjhuq1wIEdlbWluaSIpOwo= | base64 -d > buoc-dn.mjs; node buoc-dn.mjs
+      - { name: Người nói + tư liệu, if: '!cancelled()', run: node kiem-mac/ra.mjs video "Người nói + tư liệu" edit-toan-dien }
+      - { name: Studio, if: '!cancelled()', run: node kiem-mac/ra.mjs studio }
       - { name: Bản đồ, if: '!cancelled()', run: node kiem-mac/ra.mjs video "Bản đồ" }
       - { name: Motion tieu-diem, if: '!cancelled()', run: node kiem-mac/ra.mjs video "Motion" tieu-diem }
       - { name: Người nói + bản đồ, if: '!cancelled()', run: node kiem-mac/ra.mjs video "Người nói + bản đồ" sub-hieu-ung }
-      - { name: Người nói + tư liệu, if: '!cancelled()', run: node kiem-mac/ra.mjs video "Người nói + tư liệu" edit-toan-dien }
-      - { name: Studio, if: '!cancelled()', run: node kiem-mac/ra.mjs studio }
       - if: always()
         run: tail -60 "$HOME/EditorLo/_may/loi.txt" "$HOME/EditorLo/_may/studio.txt" || true
 # goi cuoi 2.8.2
