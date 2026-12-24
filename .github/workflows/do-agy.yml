@@ -1,0 +1,28 @@
+name: Dò đăng nhập Google
+on: { push: { branches: [thu-tieng], paths: [.github/workflows/do-agy.yml] } }
+jobs:
+  do:
+    strategy: { fail-fast: false, matrix: { may: [windows-latest, macos-15-intel] } }
+    runs-on: ${{ matrix.may }}
+    timeout-minutes: 15
+    steps:
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: irm https://antigravity.google/cli/install.ps1 | iex
+      - if: runner.os != 'Windows'
+        run: curl -fsSL https://antigravity.google/cli/install.sh | bash
+      - shell: bash
+        run: |
+          cat > t.mjs <<'J'
+          import { spawn } from "node:child_process"; import fs from "node:fs"; import os from "node:os"; import path from "node:path";
+          const W = process.platform === "win32", ds = W ? [process.env.LOCALAPPDATA + "/agy/bin/agy.exe"] : [os.homedir() + "/.local/bin/agy"], exe = ds.find((x) => fs.existsSync(x)); console.log(exe);
+          const ngu = (m) => new Promise((r) => setTimeout(r, m)), sach = (t) => t.replace(/\x1b\[[0-9;?]*[a-zA-Z]/g, "");
+          async function chay(ten, args, lam, cho) { const d = fs.mkdtempSync(path.join(os.tmpdir(), "a-")); const p = spawn(exe, args, { windowsHide: true, env: { ...process.env, AGY_CLI_FORCE_FILE_TOKEN_STORAGE: "true", HOME: d, USERPROFILE: d } }); let o = "", ma = null; const t = Date.now(); p.stdout.on("data", (x) => (o += x)); p.stderr.on("data", (x) => (o += x)); p.on("close", (c) => { ma = c; }); p.stdin.on("error", () => {});
+            console.log("=====", ten); await ngu(6000); const u = (o.match(/https:\/\/accounts\.google\.com[^\s"'<>]+/) || [])[0]; const r = u && new URL(u).searchParams.get("redirect_uri"); console.log("ra:", sach(o).replace(/https:\/\/accounts\S+/g, "<LINK>").slice(0, 700)); console.log("redirect:", r, "thoát:", ma);
+            if (lam) await lam(p, r, u && new URL(u).searchParams.get("state")); const h = Date.now() + cho; while (ma === null && Date.now() < h) await ngu(500); console.log("sau:", sach(o).replace(/https:\/\/accounts\S+/g, "<LINK>").slice(-500), "| thoát", ma, Math.round((Date.now() - t) / 1000) + "s"); p.kill(); await ngu(1500); }
+          await chay("login: gọi về bằng mã giả", ["login"], async (p, r, s) => { if (r?.startsWith("http://localhost")) { const x = await fetch(r + "?code=4/0gia&state=" + s, { redirect: "manual" }).catch((e) => e); console.log("gọi về:", x.status, x.headers?.get?.("location") || x.message || ""); } }, 20000);
+          await chay("login: dán mã giả", ["login"], async (p) => p.stdin.write("4/0" + "aB1_".repeat(16) + "\n"), 20000);
+          await chay("login: để yên 6 phút", ["login"], null, 360000);
+          await chay("acp --login", ["acp", "--login"], null, 3000);
+          J
+          node t.mjs
