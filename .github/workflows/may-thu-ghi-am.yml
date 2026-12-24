@@ -1,8 +1,8 @@
 # Nhánh riêng: thử gói sau 2.8.0 trên Mac. Chỉ đọc gói thử, không gắn tệp, không phát hành.
 name: Mac thử bản sau 2.8.0
-on: { push: { branches: [may-thu-sau280] } }
+on: { push: { branches: [may-thu-ghi-am] } }
 permissions: { contents: write }   # bản nháp ẩn chỉ hiện với quyền này, quy trình không ghi gì vào kho
-concurrency: { group: may-thu-sau280, cancel-in-progress: true }
+concurrency: { group: may-thu-ghi-am, cancel-in-progress: true }
 env: { R: "${{ github.repository }}", TEP: "931097578", SHA: cd19d99b3dec99388b5377958381ac3b8a3244c64120d271e1c23c4159f34b3e, PW: /tmp/pw/ }
 defaults: { run: { shell: "bash -eo pipefail {0}" } }
 jobs:
@@ -10,8 +10,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        may: [macos-15-intel, macos-15]
-        phan: [loi, studio]
+        may: [macos-15-intel]
+        phan: [loi]
     runs-on: ${{ matrix.may }}
     timeout-minutes: 150
     steps:
@@ -36,15 +36,13 @@ jobs:
           $HOME/EditorLo/_runtime/python/bin
           $HOME/EditorLo/_runtime/ffmpeg" >> "$GITHUB_PATH"; echo "ANH=$RUNNER_TEMP/anh" >> "$GITHUB_ENV"; export PATH="$HOME/EditorLo/_runtime/node/bin:$HOME/EditorLo/_runtime/python/bin:$HOME/EditorLo/_runtime/ffmpeg:$PATH"
           bash kiem-mac/tu-lieu.sh; mkdir -p /tmp/pw "$RUNNER_TEMP/anh"; (cd /tmp/pw && npm init -y >/dev/null && npm i playwright-core | tail -1)
-      - { name: 1 Cắt lời, if: "matrix.phan == 'loi' && !cancelled()", run: node kiem-mac/ra.mjs ky cat a nguoi }
       - { name: 2 Ghi âm kèm kịch bản - Motion, if: "matrix.phan == 'loi' && !cancelled()", run: node kiem-mac/ra.mjs ky ghi-am mo }
       - { name: 2 Ghi âm kèm kịch bản - Bản đồ, if: "matrix.phan == 'loi' && !cancelled()", run: node kiem-mac/ra.mjs ky ghi-am bd }
-      - { name: 4 Edit Toàn Diện nhiều đoạn quay, if: "matrix.phan == 'loi' && !cancelled()", run: node kiem-mac/ra.mjs ky nhieu-doan }
-      - { name: 3 Thao tác thật trong Studio, if: "matrix.phan == 'studio' && !cancelled()", run: 'node kiem-mac/ra.mjs video "Người nói + tư liệu" && node kiem-mac/thao-tac.mjs' }
-      - { name: 5 Motion và 10 thẻ Studio, if: "matrix.phan == 'studio' && !cancelled()", run: node kiem-mac/ra.mjs video Motion tieu-diem && node kiem-mac/ra.mjs studio the }
       - name: 5 Đóng rồi mở lại app
         if: matrix.phan == 'studio' && !cancelled()
         run: |
           pkill -f "user-data-dir=$HOME/EditorLo/_may/cua-so" || true; sleep 4; pkill -f edit-bds-map-test/server.mjs || true; sleep 3
           bash kiem-mac/mo-lai.sh sau280
+      - if: always()
+        run: tail -60 "$HOME/EditorLo/_may/"*.txt; for f in "$HOME/EditorLo/Ghi âm "*/_edit/loi/*/{loi,vap}.json; do echo "## $f"; tr -d '\n ' < "$f" | head -c 1500; echo; done
       - { name: So tệp lần cuối, if: "!cancelled()", run: 'bash kiem-mac/so-tep.sh "$RUNNER_TEMP/so"' }
