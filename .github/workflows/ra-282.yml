@@ -87,3 +87,4 @@ jobs:
         run: tail -60 "$HOME/EditorLo/_may/loi.txt" "$HOME/EditorLo/_may/studio.txt" || true
 # goi cuoi 2.8.2
 # lượt 2
+# lượt 3: gói 518938b8
