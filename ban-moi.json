@@ -1,8 +1,24 @@
 {
- "ban": "2.8.1",
- "ghi_chu": "Người nói đọc nhầm rồi sửa lại (ví dụ \"sáu tỷ, à nhầm, bảy tỷ hai\"): app tự cắt chỗ nhầm, video và phụ đề chỉ còn giá đúng; Video dùng file ghi âm kèm kịch bản: phụ đề ghi đúng con số nghe được trong tiếng nói; Phụ đề không còn trễ dần so với tiếng; Phong cách Edit Toàn Diện: không còn mất hình người nói trong chốc lát khi chuyển đoạn quay; Đã đưa file ghi âm mà quên chọn giọng: app hỏi lại trước khi làm, video không còn bị mất tiếng nói; Studio nhận ảnh HEIC của iPhone; nhắn AI thêm chữ thì chữ hiện ra trên video; Người nói kèm tư liệu dự án: bỏ ô Thêm tài liệu ranh đất vì kiểu này không vẽ ranh đất; Chữ lớn của phong cách riêng và nhãn trong vòng số không còn bị cắt mép; Mac: phím xoá dùng được ở mọi bộ phím tắt trong Studio, chú thích hiện đúng ký hiệu phím của Mac; Thùng rác hiện đúng tên dự án, khôi phục không lấy nhầm hình; tệp kịch bản hỏng báo lỗi bằng tiếng Việt",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.8.1/editor-lo-cap-nhat.zip",
+ "ban": "2.8.2",
+ "ghi_chu": "Đăng nhập Gemini khỏi chép mã: chọn Gmail trên trình duyệt xong là app tự nhận; Mỗi AI một nút, đăng nhập xong app dùng luôn AI đó. Kẹt ở bước nào app nhắc bước tiếp theo; Chưa có AI mà bấm phân tích: app mở bảng Model AI, đăng nhập xong tự làm tiếp việc đang dở; Google đòi xác minh tài khoản: app nói rõ cần làm gì, có nút mở trang xác minh khi Google gửi kèm link; Máy không cài được Gemini hoặc Claude: app tự thử thêm cách cài thứ hai; Máy yếu báo lỗi bản đồ 3D: app tự chuyển sang vẽ bằng CPU; Cài AI trên máy: kiểm tra ổ đĩa còn đủ chỗ trước khi tải; Video ghi âm: cắt được tiếng \"ầm\" trước đây còn sót; Phụ đề không còn lặp chữ ở chỗ nối câu; Studio trên Mac: gợi ý phím tắt hiện đúng kiểu Mac",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.8.2/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "2.8.2",
+   "ngay": "24/12/2026",
+   "thay_doi": [
+    "Đăng nhập Gemini khỏi chép mã: chọn Gmail trên trình duyệt xong là app tự nhận",
+    "Mỗi AI một nút, đăng nhập xong app dùng luôn AI đó. Kẹt ở bước nào app nhắc bước tiếp theo",
+    "Chưa có AI mà bấm phân tích: app mở bảng Model AI, đăng nhập xong tự làm tiếp việc đang dở",
+    "Google đòi xác minh tài khoản: app nói rõ cần làm gì, có nút mở trang xác minh khi Google gửi kèm link",
+    "Máy không cài được Gemini hoặc Claude: app tự thử thêm cách cài thứ hai",
+    "Máy yếu báo lỗi bản đồ 3D: app tự chuyển sang vẽ bằng CPU",
+    "Cài AI trên máy: kiểm tra ổ đĩa còn đủ chỗ trước khi tải",
+    "Video ghi âm: cắt được tiếng \"ầm\" trước đây còn sót",
+    "Phụ đề không còn lặp chữ ở chỗ nối câu",
+    "Studio trên Mac: gợi ý phím tắt hiện đúng kiểu Mac"
+   ]
+  },
   {
    "ban": "2.8.1",
    "ngay": "24/12/2026",
@@ -454,36 +470,7 @@
     "Bước Hoàn thành có nút Xuất cho TikTok, Reels, Shorts: một lần bấm ra 3 file đúng chuẩn (1080x1920, âm lượng -14 LUFS) kèm caption từng nền tảng, sửa và chép được ngay",
     "Studio có nút Lịch sử: tự lưu các bản trước khi sửa và trước khi AI dựng lại, bấm Khôi phục là quay về; bản đang làm vẫn được giữ để quay lại"
    ]
-  },
-  {
-   "ban": "1.3.0",
-   "ngay": "11/12/2026",
-   "thay_doi": [
-    "Thêm nút \"Kiểm tra cập nhật\" để tự xem và cài bản mới bất cứ lúc nào",
-    "Studio có thêm mục Mẫu: tiêu đề, số lớn, thẻ giá và điểm nhấn, gõ chữ là thành cảnh động trên timeline",
-    "Bảng Đăng nhập AI: xem hạn mức còn lại (5 giờ, tuần) và đăng xuất từng AI để đổi tài khoản",
-    "Hết hạn mức thì app báo ngay, kèm giờ mở lại và cách đổi tài khoản",
-    "Sửa đăng nhập Google: mở trang chọn tài khoản, dán mã là xong",
-    "Thời gian chờ đếm lùi về 0, báo còn bao nhiêu giây",
-    "Thêm 13 giọng đọc Việt miễn phí, nam nữ, miền Bắc và miền Nam, có nút nghe mẫu",
-    "Giọng AI đọc liền mạch như người thật: tự tăng tốc giọng chậm, bỏ chỗ khựng, phụ đề khớp theo. Có 3 nhịp để chọn",
-    "Studio thêm 106 hiệu ứng âm thanh: kiểu công nghệ (hiện số liệu, quét khu vực, ping vị trí, đếm số...), lướt, dâng lên, máy ảnh, đời sống, và 14 bài nhạc nền miễn phí bản quyền",
-    "Kho riêng của bạn: nạp SFX, nhạc của mình một lần, dự án nào cũng dùng được",
-    "Nạp kiểu chữ từ video mẫu, ảnh mẫu, từ CapCut trên máy hoặc file preset, lưu vào kho chữ của bạn",
-    "Sửa các nút và ô trong Studio bị cắt chữ",
-    "Phong cách của tôi: đưa một video mẫu hoặc dán link, AI học cách dựng rồi lưu lại, video nào cũng chọn dùng được",
-    "Thêm dạng \"Người nói, mọi chủ đề\": chia sẻ kiến thức, bán hàng, review, không chỉ bất động sản",
-    "Tự cắt đoạn nói vấp, khựng, lặp từ, nói lại. Xem được đã cắt chỗ nào và lấy lại nếu cắt nhầm",
-    "Duyệt nhanh: app chỉ ra những cảnh cần xem lại và lý do",
-    "Hồ sơ kênh: lưu logo, màu, số điện thoại, câu kêu gọi, nhạc và giọng đọc, chọn một lần là điền hết",
-    "Kho B-roll: video cùng dự án tự dùng lại cảnh quay cũ đúng nội dung",
-    "Làm thumbnail: AI chọn khung hình đẹp và gợi ý 3 tiêu đề, sửa chữ rồi lưu ảnh",
-    "Một video ra 3 bản mở đầu khác nhau",
-    "Lưu video đã dựng thành phong cách để dùng lại",
-    "Ảnh PNG nền trong suốt (logo) hiện đúng trong Studio",
-    "AI Gemini xem được ảnh nên nhận diện tư liệu chính xác hơn"
-   ]
   }
  ],
- "sha256": "4609b08cfc09e4bf1c69489d88143293fe34291d1286f4e40536d61a54506fba"
+ "sha256": "518938b8499335fb0240bc8a01d1130e29fb2646a27b667b99b34d9ee531a1d8"
 }
