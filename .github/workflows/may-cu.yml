@@ -1,0 +1,19 @@
+name: Mac đời cũ đọc video
+on: { push: { branches: [may-cu] } }
+permissions: { contents: read }
+jobs:
+  sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo IyBUaMawIHZp4buHbiDEkeG7jWMgdmlkZW8gY+G7p2EgUmVtb3Rpb24gY+G6p24gaMOgbSBo4buHIHRo4buRbmcgbsOgbyBtw6AgbWFjT1MgMTMga2jDtG5nIGPDsz8gKMSR4buRaSBjaGnhur91IHbhu5tpIFNESyAxMy4zKQppbXBvcnQgc3RydWN0LG9zLHN5cyxyZSxnbG9iCmQsc2RrPXN5cy5hcmd2WzE6M107IGtobz17fQpkZWYgdGJkKGxpYik6CiAgICBpZiBsaWIgaW4ga2hvOiByZXR1cm4ga2hvW2xpYl0KICAgIHA9c2RrK3JlLnN1YihyIlwuZHlsaWIkIiwiIixsaWIpKyIudGJkIjsga2hvW2xpYl09Tm9uZQogICAgaWYgbm90IG9zLnBhdGguZXhpc3RzKHApOiByZXR1cm4gTm9uZQogICAgdD1vcGVuKHAsZW5jb2Rpbmc9InV0ZjgiLGVycm9ycz0icmVwbGFjZSIpLnJlYWQoKTsgcz1zZXQocmUuZmluZGFsbChyIltfJEEtWmEtel1bXHckLl0qIix0KSkKICAgIGtob1tsaWJdPXM7IHJldHVybiBzCm1vaT1zZXQoKQpmb3IgcCBpbiBnbG9iLmdsb2Ioc2RrKyIvKiovKi50YmQiLHJlY3Vyc2l2ZT1UcnVlKTogbW9pfD1zZXQocmUuZmluZGFsbChyIl9bXHckLl0rIixvcGVuKHAsZW5jb2Rpbmc9InV0ZjgiLGVycm9ycz0icmVwbGFjZSIpLnJlYWQoKSkpCmZvciBmIGluIHNvcnRlZChvcy5saXN0ZGlyKGQpKToKICAgIGI9b3Blbihvcy5wYXRoLmpvaW4oZCxmKSwicmIiKS5yZWFkKCkKICAgIGlmIGJbOjRdIT1iIlx4Y2ZceGZhXHhlZFx4ZmUiOiBjb250aW51ZQogICAgbj1zdHJ1Y3QudW5wYWNrKCI8SSIsYlsxNjoyMF0pWzBdOyBvPTMyOyBsaWJzPVtdOyBzeT1Ob25lCiAgICBmb3IgXyBpbiByYW5nZShuKToKICAgICAgICBjLHM9c3RydWN0LnVucGFjaygiPElJIixiW286bys4XSk7IGs9YyYweDdmZmZmZmZmCiAgICAgICAgaWYgayBpbigweGMsMHgxOCwweDFmLDB4MjMpOiBxPXN0cnVjdC51bnBhY2soIjxJIixiW28rODpvKzEyXSlbMF07IGxpYnMuYXBwZW5kKChiW28rcTpvK3NdLnNwbGl0KGIiXDAiKVswXS5kZWNvZGUoKSxrPT0weDE4KSkKICAgICAgICBpZiBjPT0yOiBzeT1zdHJ1Y3QudW5wYWNrKCI8SUlJSSIsYltvKzg6bysyNF0pCiAgICAgICAgbys9cwogICAgc3lzX2xpYj1bbCBmb3IgbCxfIGluIGxpYnMgaWYgbC5zdGFydHN3aXRoKCgiL3Vzci9saWIiLCIvU3lzdGVtIikpXTsgdGhpZXU9W2wrKCIgKHnhur91KSIgaWYgdyBlbHNlICIiKSBmb3IgbCx3IGluIGxpYnMgaWYgbC5zdGFydHN3aXRoKCgiL3Vzci9saWIiLCIvU3lzdGVtIikpIGFuZCB0YmQocmUuc3ViKHIiL1ZlcnNpb25zL1x3KyIsIiIsbCkpIGlzIE5vbmUgYW5kIHRiZChsKSBpcyBOb25lXQogICAgaG9uZz1bXQogICAgZm9yIGkgaW4gcmFuZ2Uoc3lbMV0pOgogICAgICAgIHgsdCxzZSxkZSx2PXN0cnVjdC51bnBhY2soIjxJQkJIUSIsYltzeVswXSsxNippOnN5WzBdKzE2KmkrMTZdKQogICAgICAgIGlmIHQmMHhlMCBvciB0JjB4MGUgb3Igbm90IHQmMTogY29udGludWUKICAgICAgICB0ZW49YltzeVsyXSt4OmIuaW5kZXgoYiJcMCIsc3lbMl0reCldLmRlY29kZSgpOyBvZD1kZT4+OAogICAgICAgIGlmIDA8b2Q8PWxlbihsaWJzKSBhbmQgbGlic1tvZC0xXVswXS5zdGFydHN3aXRoKCgiL3Vzci9saWIiLCIvU3lzdGVtIikpOgogICAgICAgICAgICBnb2M9dGVuLnJlcGxhY2UoIl9PQkpDX0NMQVNTXyQiLCIiKQogICAgICAgICAgICBpZiB0ZW4gbm90IGluIG1vaSBhbmQgZ29jIG5vdCBpbiBtb2kgYW5kIGdvYy5sc3RyaXAoIl8iKSBub3QgaW4gIiIuam9pbihbXSkgYW5kIG5vdCBhbnkoZ29jPT15IG9yIGdvYy5sc3RyaXAoIl8iKT09eS5sc3RyaXAoIl8iKSBmb3IgeSBpbiAobW9pIGlmIGxlbihnb2MpPDMgZWxzZSBbXSkpOiBob25nLmFwcGVuZCgodGVuLCJZ4bq+VSIgaWYgZGUmMHg0MCBlbHNlICJC4bquVCBCVeG7mEMiLG9zLnBhdGguYmFzZW5hbWUobGlic1tvZC0xXVswXSkpKQogICAgcHJpbnQoIkBAIixmLCJ8IHRoxrAgdmnhu4duIGjhu4cgdGjhu5FuZyBraMO0bmcgY8OzIHRyb25nIFNESyAxMzoiLHRoaWV1LCJ8IGjDoG0gdGhp4bq/dToiLGhvbmdbOjEyXSxsZW4oaG9uZykpCg== | base64 -d > k.py
+          curl -fsSL https://github.com/joseluisq/macosx-sdks/releases/download/13.3/MacOSX13.3.sdk.tar.xz | tar xJ
+          for a in x64 arm64; do npm pack @remotion/compositor-darwin-$a@4.0.535 --silent; mkdir $a; tar xzf remotion-compositor-darwin-$a-4.0.535.tgz -C $a; echo "@@ == $a"; python3 k.py $a/package "$PWD/MacOSX13.3.sdk"; done
+  chay:
+    strategy: { fail-fast: false, matrix: { may: [macos-14, macos-15, macos-15-intel] } }
+    runs-on: ${{ matrix.may }}
+    timeout-minutes: 15
+    steps:
+      - run: |
+          sw_vers -productVersion; [ "$(uname -m)" = arm64 ] && a=arm64 || a=x64; npm pack @remotion/compositor-darwin-$a@4.0.535 --silent; tar xzf remotion-*.tgz; cd package; chmod +x ffmpeg ffprobe remotion; export DYLD_LIBRARY_PATH="$PWD"
+          echo "@@ $(sw_vers -productVersion) $a"; for x in ffmpeg ffprobe; do ./$x -version 2>&1 | head -4 | sed "s/^/@@ $x: /"; done; (./remotion 2>&1 || true) | head -6 | sed 's/^/@@ remotion: /'
