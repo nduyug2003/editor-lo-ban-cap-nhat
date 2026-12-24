@@ -1,8 +1,8 @@
 # Nhánh riêng: thử gói sau 2.8.0 trên Mac. Chỉ đọc gói thử, không gắn tệp, không phát hành.
 name: Mac thử 2.8.1
-on: { push: { branches: [may-thu-281] } }
+on: { push: { branches: [may-thu-281-apple] } }
 permissions: { contents: write }   # bản nháp ẩn chỉ hiện với quyền này, quy trình không ghi gì vào kho
-concurrency: { group: may-thu-281, cancel-in-progress: true }
+concurrency: { group: may-thu-281-apple, cancel-in-progress: true }
 env: { R: "${{ github.repository }}", TEP: "931590703", SHA: 4609b08cfc09e4bf1c69489d88143293fe34291d1286f4e40536d61a54506fba, PW: /tmp/pw/ }
 defaults: { run: { shell: "bash -eo pipefail {0}" } }
 jobs:
@@ -10,8 +10,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        may: [macos-15-intel, macos-15]
-        phan: [loi, studio]
+        may: [macos-15]
+        phan: [loi]
     runs-on: ${{ matrix.may }}
     timeout-minutes: 150
     steps:
