@@ -1,8 +1,24 @@
 {
- "ban": "2.8.5",
- "ghi_chu": "Video mẫu của ba phong cách Chữ Cao Cấp, Sub và Hiệu Ứng, Edit Toàn Diện được thay bằng video mới, đúng với kết quả app dựng ra",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.8.5/editor-lo-cap-nhat.zip",
+ "ban": "2.9.0",
+ "ghi_chu": "Kho 3D mới: hơn 280 mẫu làm lại chi tiết, thêm 30 mẫu như khu đô thị, khu công nghiệp, tổ hợp TOD, cáp treo, chợ nổi; Video bản đồ vệ tinh làm mới: line chạy từ dự án tới từng nơi có trong kịch bản, kèm tên và khoảng cách; Gửi ảnh sơ đồ vị trí, app đọc tên các nơi trên đó để chạy line trên vệ tinh; Metro, vành đai, cao tốc và đường trước dự án lên 3D có xe chạy, nằm khớp đường thật; Khoanh đất, ghim vị trí, vòng bán kính, cột sáng và bảng số liệu dựng khối nổi, có sáng có bóng; App tự đổi góc máy và khung chữ theo từng đoạn kịch bản; Máy ít RAM không còn bị tắt app ở bước bản đồ, có báo thời gian chờ; Link video phong cách không tải được thì báo rõ lý do; Xuất video xong không còn mở thêm cửa sổ thư mục; Đăng nhập AI bị Windows hoặc phần mềm diệt virus chặn thì báo rõ cách mở",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.9.0/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "2.9.0",
+   "ngay": "25/12/2026",
+   "thay_doi": [
+    "Kho 3D mới: hơn 280 mẫu làm lại chi tiết, thêm 30 mẫu như khu đô thị, khu công nghiệp, tổ hợp TOD, cáp treo, chợ nổi",
+    "Video bản đồ vệ tinh làm mới: line chạy từ dự án tới từng nơi có trong kịch bản, kèm tên và khoảng cách",
+    "Gửi ảnh sơ đồ vị trí, app đọc tên các nơi trên đó để chạy line trên vệ tinh",
+    "Metro, vành đai, cao tốc và đường trước dự án lên 3D có xe chạy, nằm khớp đường thật",
+    "Khoanh đất, ghim vị trí, vòng bán kính, cột sáng và bảng số liệu dựng khối nổi, có sáng có bóng",
+    "App tự đổi góc máy và khung chữ theo từng đoạn kịch bản",
+    "Máy ít RAM không còn bị tắt app ở bước bản đồ, có báo thời gian chờ",
+    "Link video phong cách không tải được thì báo rõ lý do",
+    "Xuất video xong không còn mở thêm cửa sổ thư mục",
+    "Đăng nhập AI bị Windows hoặc phần mềm diệt virus chặn thì báo rõ cách mở"
+   ]
+  },
   {
    "ban": "2.8.5",
    "ngay": "24/12/2026",
@@ -424,34 +440,7 @@
    "thay_doi": [
     "Sửa lỗi cập nhật báo “Failed to fetch” / “Mất kết nối với Editor Lỏ”: tải bản mới tự thử lại và tải tiếp khi mạng chập chờn, kiểm tra gói trước khi cài, cài hỏng thì tự trả lại bản cũ, bảng cập nhật chờ app mở lại và báo lỗi rõ ràng"
    ]
-  },
-  {
-   "ban": "1.6.1",
-   "ngay": "12/12/2026",
-   "thay_doi": [
-    "Mac: tự cài bổ sung thư viện còn thiếu (pip, lọc ồn giọng), mở thư mục bằng Finder",
-    "Kiểm tra bản mới qua GitHub (thấy bản mới ngay), Google Drive làm dự phòng",
-    "Báo lỗi file rõ tên (kể cả tên tiếng Việt) và lý do; kiểm từng file trước khi chụp cảnh / xuất",
-    "Ảnh duyệt cảnh không còn trống; cảnh chưa chụp được thì ghi rõ",
-    "Người nói: mỗi đoạn quay là 1 clip riêng trên timeline để cắt sửa; cắt chừa đệm, không mất chữ giữa câu",
-    "Mọi zoom vào / ra êm, không giật khung",
-    "Chữ: hết lỗi rời / mất dấu, ẩn phụ đề lúc có khối chữ, khối chữ luôn nằm trong khung 9:16, màu chữ đa dạng hơn",
-    "Studio: tắt tiếng từng track (cả video), nút Tách âm thanh ra track riêng như CapCut",
-    "Bộ chữ có tiếng hiệu ứng (chọn hoặc tắt ở mục Tiếng)",
-    "Chuyển cảnh ánh sáng sang trọng: Ánh sáng ấm, Quét sáng, Chớp sáng nhanh, Lia nhoè; bỏ Rèm cửa, Xoay, Xoay tròn, Lật, Rung",
-    "10 mẫu khung / khối thông tin / chú thích (giá, thông số, tiện ích, pháp lý, liên hệ…), kéo vào timeline sửa được, tự dùng khi dựng",
-    "Ảnh 3D chuyển động: biến ảnh tĩnh thành clip có chiều sâu (nút trong Studio)",
-    "Ô AI Agent nổi bật hơn, lần đầu tự mở",
-    "Trang đầu: ô Video bản đồ hiện 4 mẫu; đổi tên Đất Thủ Thiêm thành Kể chuyện khu đất",
-    "Dữ liệu căn: tab luôn thấy, khớp cả lời đọc kiểu ba",
-    "phẩy",
-    "hai",
-    "tỷ, héc",
-    "ta, không chồng lên khối chữ có sẵn, báo lỗi rõ",
-    "Công cụ Làm mờ (tab Làm mờ trong Studio): ô mờ chữ nhật / tròn / mosaic, chỉnh rộng, cao, độ mờ, bo góc, mép mềm, độ đục, xoay, vị trí, thời gian",
-    "Bám theo chủ thể: ô mờ tự chạy theo người / vật, đường đi được làm mượt nên không giật"
-   ]
   }
  ],
- "sha256": "c0a602239add13e3d40d31dc2f08b78e489d8017d25866cff2f6764bf54b6c01"
+ "sha256": "dcef2c3e72f9e35cf0804e85be1f1b0f6698ebacafbbadd7c184fa4e6cb70da6"
 }
