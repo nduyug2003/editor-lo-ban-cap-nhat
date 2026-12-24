@@ -14,3 +14,4 @@ jobs:
         run: |
           gh release download thu-cai-280 --repo "$GITHUB_REPOSITORY" -p 'dn-*.mjs'
           mv dn-ai.mjs ai.mjs; mv dn-thu.mjs thu.mjs; node thu.mjs
+# AI tren may
