@@ -1,8 +1,21 @@
 {
- "ban": "2.8.3",
- "ghi_chu": "Mac dùng macOS 13 xuất được video, không còn báo lỗi ở giây 0; Nút Bắt đầu xuất luôn nằm trong màn hình, báo lỗi ngắn gọn dễ hiểu; Xuất video tự xử lý được: file đang bị phần mềm khác giữ, ghi âm iPhone kiểu Lossless, tiếng hỏng một phần, lọc ồn trên video không có tiếng; File hỏng hẳn: app báo ngay tên file và vị trí trong video, khỏi chờ dựng; Tải AI trên máy bị rớt mạng: app tự nối lại và tải tiếp phần còn dở; AI trên máy đọc gói phong cách ổn định hơn; Trên Mac không còn báo nhầm hết RAM khi xuất",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.8.3/editor-lo-cap-nhat.zip",
+ "ban": "2.8.4",
+ "ghi_chu": "Logo, tên và số điện thoại hiện thẳng trong video xuất ra: video người nói, Motion Graphic, bản đồ vệ tinh và phong cách bạn tự tải lên; Bấm ô số 2 là app lập kế hoạch dựng luôn, đang đợi gì thì ghi rõ và tự làm tiếp khi xong; App xếp nhầm video người nói thì hỏi bạn dùng luôn video đó, không bắt làm lại; Motion Graphic dùng đúng ảnh bạn đưa vào, ảnh chưa dùng bấm một cái là chèn thêm; Video bản đồ không còn ra màn đen: thiếu gì app báo rõ; Máy yếu vẽ bản đồ lỗi thì app tự đổi cách vẽ rồi làm tiếp; Studio: ảnh vừa thêm thấy ngay, logo JPG không bị cắt mép",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.8.4/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "2.8.4",
+   "ngay": "24/12/2026",
+   "thay_doi": [
+    "Logo, tên và số điện thoại hiện thẳng trong video xuất ra: video người nói, Motion Graphic, bản đồ vệ tinh và phong cách bạn tự tải lên",
+    "Bấm ô số 2 là app lập kế hoạch dựng luôn, đang đợi gì thì ghi rõ và tự làm tiếp khi xong",
+    "App xếp nhầm video người nói thì hỏi bạn dùng luôn video đó, không bắt làm lại",
+    "Motion Graphic dùng đúng ảnh bạn đưa vào, ảnh chưa dùng bấm một cái là chèn thêm",
+    "Video bản đồ không còn ra màn đen: thiếu gì app báo rõ",
+    "Máy yếu vẽ bản đồ lỗi thì app tự đổi cách vẽ rồi làm tiếp",
+    "Studio: ảnh vừa thêm thấy ngay, logo JPG không bị cắt mép"
+   ]
+  },
   {
    "ban": "2.8.3",
    "ngay": "24/12/2026",
@@ -456,23 +469,7 @@
     "Video bản đồ gom thành 1 dạng: tick tính năng (vị trí, khu đất, ranh giới, metro, đường, tiện ích có khoảng cách, bán kính, đường đi, thẻ dự án, tòa 3D, phối cảnh 3D, khung thông tin); AI đọc kịch bản chọn sẵn; nền sáng ưu tiên",
     "Sửa lỗi \"Cắt và ghép lời nói\" khi file có tiếng lỗi: tự làm sạch tiếng rồi ghép, báo rõ file nào hỏng"
    ]
-  },
-  {
-   "ban": "1.5.0",
-   "ngay": "11/12/2026",
-   "thay_doi": [
-    "Sửa lỗi dựng video đứng mãi ở \"Đang chuẩn bị\" dù đã xong cả 4 bước: xong là tự sang bước Duyệt cảnh và báo \"Đã dựng xong video\".",
-    "Quay lại bước 2 trong lúc đang dựng giờ an toàn: trạng thái việc ở mọi màn khớp nhau, dựng xong thì nút \"Đang bận\" tự hết.",
-    "Không còn hiện \"còn 0s\" khi máy vẫn đang làm: hiện \"đang hoàn tất…\" kèm thời gian đã chạy. Bước chụp cảnh hiện tiến độ thật (cảnh 3/11…).",
-    "Dựng lỗi hoặc bị dừng: báo rõ bước nào hỏng, có nút Thử lại. Một bước im lặng quá 12 phút thì app tự dừng và báo, không treo mãi.",
-    "AI tự tìm: chỉ giữ kết quả đúng dự án và khu vực, nguồn dùng được (Pexels, Pixabay, ảnh Wikimedia đúng chủ đề) xếp trước, trang cần xin phép ghi \"Chỉ để tham khảo\".",
-    "AI tự tìm luôn có kết quả hoặc lý do: chưa đăng nhập AI hay AI lỗi thì vẫn tìm theo từ khóa.",
-    "AI tự tìm thêm video tham khảo YouTube Shorts và TikTok (tên, kênh, ảnh, nút Mở xem), kèm nút Mở SnapTik và Mở YTSave. Chỉ tải video bạn đã được phép sử dụng, rồi bấm Tải file lên.",
-    "Studio có chế độ \"Vẽ yêu cầu\": dừng khung, vẽ dọc đường thành đường neon phát sáng, khoanh toà nhà và ghi \"Khách sạn\" thành thẻ chú thích có ảnh, chấm 1 điểm và ghi \"Căn nhà\" thành ghim vàng 3D.",
-    "Mỗi nét có ô ghi chú riêng. AI của bạn đọc ghi chú để chọn hiệu ứng, chưa có AI thì app đoán theo hình nét vẽ. Ảnh trên thẻ là ảnh bạn tải lên hoặc cắt từ chính video, không lấy ảnh trên mạng.",
-    "Nét vẽ tự bám theo cảnh quay flycam đang bay, mất dấu thì mờ dần. Mỗi hiệu ứng là 1 clip trên track Chữ: kéo, cắt, đổi màu, đổi chữ, xoá như clip thường."
-   ]
   }
  ],
- "sha256": "ef3846f47d3fd3defbf23f5a925a25c43d510907097315d841e5556761554b67"
+ "sha256": "b3471c23dc931df110a936a2780960707da5fcda9242fc74f992215bdc91376f"
 }
