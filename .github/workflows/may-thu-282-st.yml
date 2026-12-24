@@ -29,7 +29,7 @@ jobs:
           cho() { for i in $(seq 180); do curl -s -o /dev/null http://localhost:5180/ && return; sleep 2; done; return 1; }
           open "/Applications/Dựng Đi.app"; cho; echo "== đang cài: $(curl -fs http://localhost:5180/api/phien-ban)"
           pkill -f "user-data-dir=$HOME/EditorLo/_may/cua-so" || true; sleep 4; pkill -f mac/chay.sh || true; pkill -f edit-bds-map-test/server.mjs || true; sleep 3
-          unzip -q -o "$RUNNER_TEMP/thu.zip" -d "$HOME/EditorLo"; mkdir "$RUNNER_TEMP/so"; unzip -q "$RUNNER_TEMP/thu.zip" -d "$RUNNER_TEMP/so"; open "/Applications/Dựng Đi.app"; cho; V=$(curl -fs http://localhost:5180/api/phien-ban); echo "== app báo: $V"; case "$V" in *'"ban":"2.8.1"'*) ;; *) exit 1;; esac; bash kiem-mac/so-tep.sh "$RUNNER_TEMP/so"
+          unzip -q -o "$RUNNER_TEMP/thu.zip" -d "$HOME/EditorLo"; mkdir "$RUNNER_TEMP/so"; unzip -q "$RUNNER_TEMP/thu.zip" -d "$RUNNER_TEMP/so"; open "/Applications/Dựng Đi.app"; cho; V=$(curl -fs http://localhost:5180/api/phien-ban); echo "== app báo: $V"; case "$V" in *'"ban":"2.8.2"'*) ;; *) exit 1;; esac; bash kiem-mac/so-tep.sh "$RUNNER_TEMP/so"
       - name: Tư liệu thử
         run: |
           echo "$HOME/EditorLo/_runtime/node/bin
