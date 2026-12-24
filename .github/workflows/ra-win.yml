@@ -1,7 +1,7 @@
 name: Rà Windows
 on: { push: { branches: [thu-tieng], paths: [.github/workflows/ra-win.yml] } }
 permissions: { contents: write }
-env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: thu-cai-280 }
+env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v2.8.3 }
 jobs:
   ra:
     strategy: { fail-fast: false, matrix: { kieu: [cai-moi, ten-co-dau] } }
