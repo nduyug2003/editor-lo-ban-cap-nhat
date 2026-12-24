@@ -1,0 +1,16 @@
+name: Thử đăng nhập AI
+on: { push: { branches: [thu-tieng], paths: [.github/workflows/thu-dn.yml] } }
+permissions: { contents: write }
+jobs:
+  dn:
+    strategy: { fail-fast: false, matrix: { may: [windows-latest, macos-latest, macos-15-intel] } }
+    runs-on: ${{ matrix.may }}
+    timeout-minutes: 45
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - shell: bash
+        run: |
+          gh release download thu-cai-280 --repo "$GITHUB_REPOSITORY" -p 'dn-*.mjs'
+          mv dn-ai.mjs ai.mjs; mv dn-thu.mjs thu.mjs; node thu.mjs
