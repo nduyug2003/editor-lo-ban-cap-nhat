@@ -1,8 +1,33 @@
 {
- "ban": "2.9.0",
- "ghi_chu": "Kho 3D mới: hơn 280 mẫu làm lại chi tiết, thêm 30 mẫu như khu đô thị, khu công nghiệp, tổ hợp TOD, cáp treo, chợ nổi; Video bản đồ vệ tinh làm mới: line chạy từ dự án tới từng nơi có trong kịch bản, kèm tên và khoảng cách; Gửi ảnh sơ đồ vị trí, app đọc tên các nơi trên đó để chạy line trên vệ tinh; Metro, vành đai, cao tốc và đường trước dự án lên 3D có xe chạy, nằm khớp đường thật; Khoanh đất, ghim vị trí, vòng bán kính, cột sáng và bảng số liệu dựng khối nổi, có sáng có bóng; App tự đổi góc máy và khung chữ theo từng đoạn kịch bản; Máy ít RAM không còn bị tắt app ở bước bản đồ, có báo thời gian chờ; Link video phong cách không tải được thì báo rõ lý do; Xuất video xong không còn mở thêm cửa sổ thư mục; Đăng nhập AI bị Windows hoặc phần mềm diệt virus chặn thì báo rõ cách mở",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v2.9.0/editor-lo-cap-nhat.zip",
+ "ban": "3.0.0",
+ "ghi_chu": "Máy không có Edge: app mở cửa sổ riêng bằng Chrome, không còn hộp Bấm OK để tắt; App bị tắt ngang giữa lúc dựng thì tự mở lại và làm tiếp, phần đã xong được dùng lại; Máy 4 GB RAM: báo trước khi dựng và tự dùng bản đồ nhẹ khi thiếu RAM; Tự nhận file ghi âm dù đặt tên theo ngày giờ. Có cả ghi âm đủ bài và video người nói thì mỗi câu chỉ dùng một lần, ưu tiên hình người nói; Video người nói có kịch bản: app đối chiếu từng đoạn với tư liệu, tự lấy lời đọc có sẵn trong video thực tế, báo đoạn thiếu giọng hoặc thiếu hình; Đoạn kịch bản chưa ai đọc: bấm một nút để giọng AI đọc và chèn hình thực tế vào; Studio chọn được trình phát dọc hoặc ngang, kéo to nhỏ từng vùng, phóng khung xem; Đoạn hình nào trong Studio cũng có nút hiệu ứng; Mở lại được dự án cũ bị thiếu dữ liệu; Dò địa điểm chính xác hơn: dự án, tiện ích, đường, cầu, hầm. Nơi nào không chắc thì app không ghim bừa; Bạn đưa ảnh sơ đồ có tên đường thì app dựa vào đó để đặt ranh đất, không vẽ ranh đoán; Metro, đường, cầu, hầm chạy đúng tuyến thật trên ảnh vệ tinh; Nhắc tên cây cầu thì app dựng cầu 3D đúng chỗ: cầu dây văng, dây võng, vòm, giàn thép, bê tông; Làm lại 39 mẫu 3D cũ, 8 công trình Thủ Thiêm và 10 cây cầu; Vật 3D phải đúng ý câu đọc, không có mẫu hợp thì không đặt; Bớt khung chữ che màn hình, bỏ mẫu mạng lưới cũ, bớt hiệu ứng thừa; Thêm 60 mẫu chữ và 52 kiểu chuyển cảnh trong Studio; Sửa cảnh cả nước bị trống và mảng xám ngoài biển; Thêm 300 hình minh hoạ cho Motion Graphic, tổng cộng 800 hình",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.0.0/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "3.0.0",
+   "ngay": "25/12/2026",
+   "thay_doi": [
+    "Máy không có Edge: app mở cửa sổ riêng bằng Chrome, không còn hộp Bấm OK để tắt",
+    "App bị tắt ngang giữa lúc dựng thì tự mở lại và làm tiếp, phần đã xong được dùng lại",
+    "Máy 4 GB RAM: báo trước khi dựng và tự dùng bản đồ nhẹ khi thiếu RAM",
+    "Tự nhận file ghi âm dù đặt tên theo ngày giờ. Có cả ghi âm đủ bài và video người nói thì mỗi câu chỉ dùng một lần, ưu tiên hình người nói",
+    "Video người nói có kịch bản: app đối chiếu từng đoạn với tư liệu, tự lấy lời đọc có sẵn trong video thực tế, báo đoạn thiếu giọng hoặc thiếu hình",
+    "Đoạn kịch bản chưa ai đọc: bấm một nút để giọng AI đọc và chèn hình thực tế vào",
+    "Studio chọn được trình phát dọc hoặc ngang, kéo to nhỏ từng vùng, phóng khung xem",
+    "Đoạn hình nào trong Studio cũng có nút hiệu ứng",
+    "Mở lại được dự án cũ bị thiếu dữ liệu",
+    "Dò địa điểm chính xác hơn: dự án, tiện ích, đường, cầu, hầm. Nơi nào không chắc thì app không ghim bừa",
+    "Bạn đưa ảnh sơ đồ có tên đường thì app dựa vào đó để đặt ranh đất, không vẽ ranh đoán",
+    "Metro, đường, cầu, hầm chạy đúng tuyến thật trên ảnh vệ tinh",
+    "Nhắc tên cây cầu thì app dựng cầu 3D đúng chỗ: cầu dây văng, dây võng, vòm, giàn thép, bê tông",
+    "Làm lại 39 mẫu 3D cũ, 8 công trình Thủ Thiêm và 10 cây cầu",
+    "Vật 3D phải đúng ý câu đọc, không có mẫu hợp thì không đặt",
+    "Bớt khung chữ che màn hình, bỏ mẫu mạng lưới cũ, bớt hiệu ứng thừa",
+    "Thêm 60 mẫu chữ và 52 kiểu chuyển cảnh trong Studio",
+    "Sửa cảnh cả nước bị trống và mảng xám ngoài biển",
+    "Thêm 300 hình minh hoạ cho Motion Graphic, tổng cộng 800 hình"
+   ]
+  },
   {
    "ban": "2.9.0",
    "ngay": "25/12/2026",
@@ -433,14 +458,7 @@
     "Nút AI Agent to hơn, tách khỏi ô Góp ý",
     "Sửa lỗi video xem trước ở bước Duyệt cảnh không hiện, sửa lỗi mất hiệu ứng âm thanh khi dựng"
    ]
-  },
-  {
-   "ban": "1.6.2",
-   "ngay": "12/12/2026",
-   "thay_doi": [
-    "Sửa lỗi cập nhật báo “Failed to fetch” / “Mất kết nối với Editor Lỏ”: tải bản mới tự thử lại và tải tiếp khi mạng chập chờn, kiểm tra gói trước khi cài, cài hỏng thì tự trả lại bản cũ, bảng cập nhật chờ app mở lại và báo lỗi rõ ràng"
-   ]
   }
  ],
- "sha256": "dcef2c3e72f9e35cf0804e85be1f1b0f6698ebacafbbadd7c184fa4e6cb70da6"
+ "sha256": "82f04059bcbf81b5fc71c3abb3c77dac436d193e81d96682e39a98e7fd171bf6"
 }
