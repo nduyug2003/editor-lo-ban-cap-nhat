@@ -1,8 +1,20 @@
 {
- "ban": "3.0.1",
- "ghi_chu": "Sửa lỗi xuất video đứng im ở một chỗ (17%): thẻ dự án có ảnh hoặc video bên trong nay mang đủ tệp sang Studio, dự án cũ cũng xuất được; Một khung hình khó dựng không còn làm cả lượt xuất đứng chờ: app tự mở lại từ đúng chỗ đó, vẫn khó thì vẽ riêng từng lớp rồi ghép lại đủ cảnh, đủ chữ; Không dựng được thì app báo rõ giây nào, lớp nào, và giữ phần đã dựng để làm tiếp; Motion Graphic: bước duyệt ghi rõ hình sẽ được vẽ khi bấm Dựng video, và báo file nào của bạn không tự vào video kèm nút chèn",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.0.1/editor-lo-cap-nhat.zip",
+ "ban": "3.0.2",
+ "ghi_chu": "Sửa lỗi xuất video đứng ở 15% trên máy ít RAM: app mang sẵn bộ dựng, không phải tự chuẩn bị nữa; Ổ đĩa gần đầy thì app báo trước khi dựng và khi xuất, kèm cách xử lý; Đóng cửa sổ lúc app đang làm thì có hỏi lại. Máy khỏe không bị chuyển sang bản đồ đơn giản chỉ vì một lần đóng app; Không có video người nói thì app gợi ý đổi sang Motion Graphic; Tên ga và nhãn bản đồ không đè lên phụ đề; Studio: tách hoặc cắt đầu lớp bản đồ thì chạy tiếp đúng chỗ cắt, mẫu Chữ đánh máy và Điểm nhấn hết lệch chữ",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.0.2/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "3.0.2",
+   "ngay": "25/12/2026",
+   "thay_doi": [
+    "Sửa lỗi xuất video đứng ở 15% trên máy ít RAM: app mang sẵn bộ dựng, không phải tự chuẩn bị nữa",
+    "Ổ đĩa gần đầy thì app báo trước khi dựng và khi xuất, kèm cách xử lý",
+    "Đóng cửa sổ lúc app đang làm thì có hỏi lại. Máy khỏe không bị chuyển sang bản đồ đơn giản chỉ vì một lần đóng app",
+    "Không có video người nói thì app gợi ý đổi sang Motion Graphic",
+    "Tên ga và nhãn bản đồ không đè lên phụ đề",
+    "Studio: tách hoặc cắt đầu lớp bản đồ thì chạy tiếp đúng chỗ cắt, mẫu Chữ đánh máy và Điểm nhấn hết lệch chữ"
+   ]
+  },
   {
    "ban": "3.0.1",
    "ngay": "25/12/2026",
@@ -432,24 +444,7 @@
     "Lọc ồn: bảng ghi rõ đang dùng HarmoChrono hay bộ cũ, có lỗi thì báo lý do",
     "Sửa khung xem trước Studio bị đen khi nhiều tiếng chồng nhau"
    ]
-  },
-  {
-   "ban": "1.6.4",
-   "ngay": "12/12/2026",
-   "thay_doi": [
-    "Sửa lỗi gốc làm video xem trước ở Duyệt cảnh không dựng được và khung xem Studio bị đen, đứng hình: zoom nhấn quá ngắn làm bộ dựng dừng",
-    "Bước Tư liệu: mục Phong cách dựng luôn hiện, bấm thẻ là chọn ngay; thẻ đang chọn có viền vàng dày và dấu tích, thẻ khác mờ đi",
-    "Duyệt cảnh: nút Chọn đoạn cho từng cảnh, kéo thanh trượt để lấy đoạn đẹp nhất của file, xem thử ngay",
-    "Studio: bấm đúp một clip video trên timeline để mở bảng chọn đoạn, kéo khung vàng chọn đoạn đẹp nhất",
-    "Studio: nút Sửa lỗi trên khung xem và nút Thử lại khi khung xem gặp lỗi, tải lại khung xem mà vẫn giữ mọi chỉnh sửa",
-    "Studio: nút Làm mờ logo ngay trên khung xem, thêm sẵn ô mờ ở góc trên phải để kéo trùm logo",
-    "Studio: Vẽ yêu cầu có con trỏ hình cây bút, chấm vàng theo chuột và nét vẽ dày dễ thấy",
-    "Studio: đổi font chữ áp dụng được cho chữ nhiều dòng, từng dòng riêng và hiệu ứng chữ; rê chuột lên font là khung xem đổi thử",
-    "Studio: sửa câu phụ đề gõ tới đâu khung xem đổi tới đó",
-    "Studio: nút lấy giờ đầu đọc cho Hiện lúc giờ để chữ đã hiện rõ ngay tại chỗ dừng đầu đọc",
-    "Khối số liệu phong cách Talking Head Viral hạ xuống vùng an toàn, không sát mép trên; video xem thử của phong cách này đã dựng lại"
-   ]
   }
  ],
- "sha256": "b3471a7a3f5ba4867487c7464ab2523d7539870fcc6aaf3594a90e2b769bb5f7"
+ "sha256": "69e4a1570f7940cafe961e9570f6cd0965937298807bb98fdbdb1fd0d01738e5"
 }
