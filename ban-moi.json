@@ -1,8 +1,21 @@
 {
- "ban": "3.0.2",
- "ghi_chu": "Sửa lỗi xuất video đứng ở 15% trên máy ít RAM: app mang sẵn bộ dựng, không phải tự chuẩn bị nữa; Ổ đĩa gần đầy thì app báo trước khi dựng và khi xuất, kèm cách xử lý; Đóng cửa sổ lúc app đang làm thì có hỏi lại. Máy khỏe không bị chuyển sang bản đồ đơn giản chỉ vì một lần đóng app; Không có video người nói thì app gợi ý đổi sang Motion Graphic; Tên ga và nhãn bản đồ không đè lên phụ đề; Studio: tách hoặc cắt đầu lớp bản đồ thì chạy tiếp đúng chỗ cắt, mẫu Chữ đánh máy và Điểm nhấn hết lệch chữ",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.0.2/editor-lo-cap-nhat.zip",
+ "ban": "3.0.3",
+ "ghi_chu": "Video bản đồ không còn chớp đen hoặc trắng trên máy ít RAM: vẽ xong app tự soi từng khung và vẽ lại đoạn hỏng; Dự án cũ có đoạn bản đồ bị đen: bấm mở Studio hoặc Xuất là app tự vá; Studio: xem trước trên máy chậm không còn đen lúc sang clip mới; Mạng chậm: ảnh vệ tinh tải thiếu thì app tải lại, không để ô đen trong video; Motion Graphic: phụ đề không đè lên thẻ liên hệ cuối video; Khu 2C Thủ Thiêm vẽ theo ranh minh họa mới. Tìm đúng thêm nhiều địa điểm; Mẫu motion hiện đủ chữ dài ở khung ngang và khung vuông",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.0.3/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "3.0.3",
+   "ngay": "25/12/2026",
+   "thay_doi": [
+    "Video bản đồ không còn chớp đen hoặc trắng trên máy ít RAM: vẽ xong app tự soi từng khung và vẽ lại đoạn hỏng",
+    "Dự án cũ có đoạn bản đồ bị đen: bấm mở Studio hoặc Xuất là app tự vá",
+    "Studio: xem trước trên máy chậm không còn đen lúc sang clip mới",
+    "Mạng chậm: ảnh vệ tinh tải thiếu thì app tải lại, không để ô đen trong video",
+    "Motion Graphic: phụ đề không đè lên thẻ liên hệ cuối video",
+    "Khu 2C Thủ Thiêm vẽ theo ranh minh họa mới. Tìm đúng thêm nhiều địa điểm",
+    "Mẫu motion hiện đủ chữ dài ở khung ngang và khung vuông"
+   ]
+  },
   {
    "ban": "3.0.2",
    "ngay": "25/12/2026",
@@ -428,23 +441,7 @@
     "Video bản đồ: mục Nền bản đồ đổi thành Phong cách dựng video bản đồ, thêm kiểu thứ 5 Hạ tầng + tư liệu (vệ tinh tối, tuyến cam phát sáng, nhãn hộp xanh rêu, tiêu đề trắng + dòng cam, ảnh và bài báo nổi ngay trên bản đồ). Trang video bản đồ không còn hiện 2 phong cách người nói.",
     "Phong cách Sang trọng giống video mẫu hơn: ảnh dọc, giấy tờ thành thẻ viền trắng nổi trên nền mờ; ảnh phối cảnh ngang nằm dải giữa trên nền nhoè."
    ]
-  },
-  {
-   "ban": "1.6.5",
-   "ngay": "13/12/2026",
-   "thay_doi": [
-    "Sửa lỗi 'v is not defined' ở bước Chèn hình, chữ, phụ đề, nhạc (Sang trọng, Viral đều dựng và xuất được)",
-    "Tải file hoặc cả thư mục không còn tự chạy phân tích",
-    "Mỗi cảnh nhận nhiều ảnh/video, có dấu ✓ file đã tải, kéo thả file thẳng vào cảnh",
-    "Hiệu ứng chữ: đổi font riêng từng dòng (có xem trước), chỉnh giờ hiện riêng từng dòng",
-    "Dữ liệu căn: gom các dòng thành cụm 3 ô cạnh nhau, chỉnh chiều cao, bề ngang, vị trí ô; chữ trong ô tự xuống dòng",
-    "Vẽ yêu cầu: sửa lỗi vẽ không thấy nét; thêm Sáng toà nhà / lô đất có chữ nổi, vệt sáng chạy trên đường neon, icon khách sạn / trường / bệnh viện…; tách 'Chữ hiện trên video' với 'Ghi chú dặn AI'; chữ xuống dòng được",
-    "Tiếng hiệu ứng lúc dựng: nhiều tiếng whoosh khi chuyển cảnh, tiếng pop khi hiện chữ, tiếng nhấn ở chỗ con số",
-    "Ảnh phối cảnh / dự án: hiệu ứng 3D phát sáng (logo, giấy tờ vẫn là thẻ 3D)",
-    "Lọc ồn: bảng ghi rõ đang dùng HarmoChrono hay bộ cũ, có lỗi thì báo lý do",
-    "Sửa khung xem trước Studio bị đen khi nhiều tiếng chồng nhau"
-   ]
   }
  ],
- "sha256": "69e4a1570f7940cafe961e9570f6cd0965937298807bb98fdbdb1fd0d01738e5"
+ "sha256": "6ce79ded58f81d43464f8e0e5ee074a9d10878937ba20f3a8af84423c775084f"
 }
