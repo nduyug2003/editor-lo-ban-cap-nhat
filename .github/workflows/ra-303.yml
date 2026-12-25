@@ -1,0 +1,33 @@
+name: Rà cập nhật 3.0.3
+on: { push: { branches: [thu-tieng], paths: [.github/workflows/ra-303.yml] } }
+permissions: { contents: write }
+env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v3.0.3 }
+jobs:
+  mac:
+    strategy: { fail-fast: false, matrix: { may: [macos-15, macos-15-intel] } }
+    runs-on: ${{ matrix.may }}
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo '0.0.0.0 dung-di-quan-ly.dungdi.workers.dev' | sudo tee -a /etc/hosts
+      - name: Khách 3.0.2 bấm Cập nhật trong app
+        run: |
+          sudo rm -rf /Library/Frameworks/Python.framework /usr/local/bin/node /opt/homebrew/bin/node
+          bash kiem-mac/cap-nhat.sh /Users/Shared/khach-cu v3.0.2
+      - name: Tư liệu thử
+        run: |
+          H=/Users/Shared/khach-cu; echo "HOME=$H" >> $GITHUB_ENV; for d in ffmpeg python/bin node/bin; do echo "$H/EditorLo/_runtime/$d" >> $GITHUB_PATH; done
+          export HOME=$H PATH="$H/EditorLo/_runtime/node/bin:$H/EditorLo/_runtime/python/bin:$H/EditorLo/_runtime/ffmpeg:$PATH"; bash kiem-mac/tu-lieu.sh
+      - { name: Bản đồ, if: '!cancelled()', run: node kiem-mac/ra.mjs video "Bản đồ" }
+      - name: Quét từng khung
+        if: '!cancelled()'
+        run: |
+          cat > /tmp/quet.mjs <<'X'
+          import { spawnSync } from "node:child_process";
+          const { soi } = await import(process.env.HOME + "/EditorLo/edit-bds-map-test/soi-khung.mjs"); let hong = 0;
+          for (const f of spawnSync("find", [process.env.HOME, "-name", "*.mp4", "-size", "+300k", "(", "-name", "*-edit*.mp4", "-o", "-name", "ho-so*.mp4", ")"], { encoding: "utf8" }).stdout.trim().split("\n").filter(Boolean)) { const s = await soi(f); hong += s.hong.length; console.log("QUET", s.tong, "khung, hong", s.hong.length, f.split("/").slice(-3).join("/")); }
+          process.exit(hong ? 1 : 0);
+          X
+          node "$HOME/EditorLo/edit-bds-map-test/soi-khung.mjs"; node /tmp/quet.mjs
+      - if: always()
+        run: tail -60 "$HOME/EditorLo/_may/loi.txt" "$HOME/EditorLo/_may/studio.txt" || true
