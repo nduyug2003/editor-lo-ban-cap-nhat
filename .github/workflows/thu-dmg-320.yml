@@ -1,0 +1,122 @@
+name: Thử bộ cài Mac 3.2.0
+on: { push: { branches: [thu-tieng], paths: [.github/workflows/thu-dmg-320.yml] } }
+permissions: { contents: read, actions: read }
+env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v3.2.0 }
+jobs:
+  thu:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { may: macos-15, ten: Dung-Di-Mac-ChipApple.dmg }
+          - { may: macos-15-intel, ten: Dung-Di-Mac-Intel.dmg }
+    runs-on: ${{ matrix.may }}
+    timeout-minutes: 90
+    env: { BAN_CU: v2.4.3 }   # bản mà các máy Mac đang kẹt
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo '0.0.0.0 dung-di-quan-ly.dungdi.workers.dev' | sudo tee -a /etc/hosts   # máy thử không báo lỗi về màn hình quản lý thật
+      - uses: actions/download-artifact@v4
+        with: { name: "${{ matrix.ten }}", path: "${{ runner.temp }}/dmg", run-id: 51925658539, github-token: "${{ github.token }}" }
+      - name: Giả làm máy khách (không Python, Node riêng; thư mục nhà khác máy đóng gói)
+        run: |
+          sudo rm -rf /Library/Frameworks/Python.framework /usr/local/bin/python3* /opt/homebrew/bin/python3* /usr/local/bin/node /opt/homebrew/bin/node
+          H="/Users/Shared/khach-thu"; mkdir -p "$H/.editor-lo"
+          echo "{\"bao\":\"$(date -u +%F)\"}" > "$H/.editor-lo/ban-quyen.json"   # không tính máy thử vào thống kê người dùng
+          # Ollama giả: chỉ để app chọn "AI trên máy" và nghe bằng bộ lớn; phần AI viết kế hoạch không thử ở đây
+          sudo mkdir -p /usr/local/bin; printf '#!/bin/bash\nexit 0\n' | sudo tee /usr/local/bin/ollama >/dev/null; sudo chmod +x /usr/local/bin/ollama
+          cat > "$RUNNER_TEMP/ollama.mjs" <<'EOF'
+          import http from "node:http";
+          http.createServer((q, s) => s.end(JSON.stringify(q.url === "/api/tags" ? { models: ["2b", "4b"].map((x) => ({ name: `qwen3-vl:${x}-instruct` })) } : q.url === "/api/version" ? { version: "0" } : { error: "Ollama giả" }))).listen(11434, "127.0.0.1");
+          EOF
+          cat > "$RUNNER_TEMP/chep.mjs" <<'EOF'
+          // tạo dự án, gửi video người nói, bấm Phân tích, đợi có phụ đề (hoặc hết giờ)
+          import fs from "node:fs"; import path from "node:path";
+          const G = "http://localhost:5180", goi = async (u, b) => { const r = await fetch(G + u, b === undefined ? {} : { method: "POST", headers: { "x-editor": "1" }, body: b }); const j = await r.json(); if (!r.ok) throw new Error(u + ": " + JSON.stringify(j)); return j; };
+          const { job } = await goi("/api/ed/moi", JSON.stringify({ ten: "Thử " + process.argv[3] }));
+          const { ten } = await goi(`/api/ed/tep?job=${encodeURIComponent(job)}&ten=noi.mp4`, fs.readFileSync(process.argv[2]));
+          await goi("/api/ai/chon", JSON.stringify({ nha: "local" }));
+          await goi("/api/ed/luu", JSON.stringify({ job, file: ten, loai: "nguoi-noi" }));
+          await goi("/api/ed/phan-tich", JSON.stringify({ job }));
+          const t0 = Date.now(); let cau, x;
+          for (;;) {
+            await new Promise((r) => setTimeout(r, 3000)); x = await goi("/api/tien-trinh");
+            cau = JSON.parse(fs.readFileSync(path.join(path.dirname(job), "editor.json"), "utf8")).cau;
+            if (cau?.length || (!x.dang && Date.now() - t0 > 6000) || Date.now() - t0 > 20 * 60e3) break;
+          }
+          console.log(x.log.join("\n")); console.log(`${process.argv[3]}: ${Math.round((Date.now() - t0) / 1000)} giây`, "PHỤ ĐỀ:", (cau || []).map((c) => c.text).join(" "));
+          if (!/thành phố|căn nhà|dự án/i.test((cau || []).map((c) => c.text).join(" "))) { console.error("KHÔNG CHÉP ĐƯỢC LỜI", x.loi); process.exit(1); }
+          EOF
+          cat > "$RUNNER_TEMP/mo.sh" <<'EOF'
+          # mở app như khách bấm đúp, đợi trang lên
+          "/Applications/Dựng Đi.app/Contents/MacOS/EditorLo" > "$RUNNER_TEMP/app.txt" 2>&1 &
+          for i in $(seq 240); do curl -fs http://localhost:5180/ >/dev/null && exit 0; sleep 1; done
+          echo "APP KHÔNG MỞ ĐƯỢC"; cat "$RUNNER_TEMP/app.txt" "$HOME/EditorLo/_may/loi.txt"; ps aux | grep -i "EditorLo\|osascript" ; exit 1
+          EOF
+          for f in ollama.mjs chep.mjs mo.sh; do sed -i '' 's/^          //' "$RUNNER_TEMP/$f"; done
+          echo "HOME=$H" >> "$GITHUB_ENV"
+      - name: Khách mới, cài từ .dmg, mở app
+        run: |
+          V=$(hdiutil attach -nobrowse "$RUNNER_TEMP/dmg/${{ matrix.ten }}" | grep -o '/Volumes/.*' | head -1)
+          cp -R "$V/Dựng Đi.app" /Applications/; hdiutil detach "$V" >/dev/null || true
+          codesign --verify --deep "/Applications/Dựng Đi.app"
+          xattr -w com.apple.quarantine "0083;$(printf %x "$(date +%s)");Safari;$(uuidgen)" "/Applications/Dựng Đi.app/Contents/Resources/goi.tar"   # như khách tải bằng Safari
+          A=$(lipo -archs "/Applications/Dựng Đi.app/Contents/MacOS/EditorLo"); echo "app: $A, máy: $(uname -m)"; [ "$A" = "$(uname -m)" ]
+          /bin/bash "$RUNNER_TEMP/mo.sh"
+          curl -fs http://localhost:5180/api/phien-ban; echo
+          [ "$(find "$HOME/EditorLo" -type f -xattrname com.apple.quarantine | wc -l | tr -d " ")" = 0 ] || { echo "CÒN TỆP MANG CỜ CÁCH LY"; find "$HOME/EditorLo" -type f -xattrname com.apple.quarantine | head; exit 1; }
+          # không tệp chạy chính nào được khác chip máy (máy khách không có Rosetta là hỏng); thư viện kèm bản cho chip khác thì chỉ in ra
+          M=$(uname -m); RT="$HOME/EditorLo/_runtime"; for f in "$RT/node/bin/node" "$RT/ffmpeg/ffmpeg" "$RT/ffmpeg/ffprobe" "$RT/python/bin/python3" $(find "$HOME/EditorLo" -type f -name "*headless-shell" -o -type f -name "chrome-headless-shell*" -perm +111 | grep -v "\.\(js\|json\|md\)$"); do lipo -archs "$f" | grep -qw "$M" || { echo "SAI CHIP: $f $(lipo -archs "$f" 2>&1)"; exit 1; }; done
+          find -L "$RT/python" "$RT/node" -type f \( -name "*.so" -o -name "*.dylib" -o -name "*.node" \) 2>/dev/null | while read -r f; do lipo -archs "$f" 2>/dev/null | grep -qwE "$M|arm64e" || echo "khác chip: ${f#"$HOME"/}"; done | tee "$RUNNER_TEMP/khac-chip.txt" | head -40; echo "thư viện khác chip: $(wc -l < "$RUNNER_TEMP/khac-chip.txt")"
+          P="$HOME/EditorLo/_runtime/python/bin/python3"; "$P" -c "import os,sys,numpy;p=os.path.realpath(sys.executable);print(p);assert p.startswith(os.path.realpath(os.environ['HOME']))"
+          ps aux | grep -c "[-]-app=http://localhost:5180" || echo "không thấy cửa sổ app"
+          screencapture -x "$RUNNER_TEMP/man-hinh.png" || true
+      - name: Khách mới, chép lời người nói
+        run: |
+          RT="$HOME/EditorLo/_runtime"; export PATH="$RT/node/bin:$RT/ffmpeg:$PATH"
+          nohup node "$RUNNER_TEMP/ollama.mjs" >/dev/null 2>&1 &
+          L="Xin chào các bạn, hôm nay mình giới thiệu một căn nhà ở thành phố Thủ Đức. Dự án này nằm gần ga metro, đi vào trung tâm chỉ mất hai mươi phút."
+          "$RT/python/bin/python3" -m edge_tts --voice vi-VN-HoaiMyNeural --text "$L" --write-media "$RUNNER_TEMP/noi.mp3" || { say -v Linh -o "$RUNNER_TEMP/noi.aiff" "$L"; ffmpeg -y -v error -i "$RUNNER_TEMP/noi.aiff" "$RUNNER_TEMP/noi.mp3"; }
+          ffmpeg -y -v error -f lavfi -i color=c=gray:s=720x1280:r=30 -i "$RUNNER_TEMP/noi.mp3" -shortest -pix_fmt yuv420p "$RUNNER_TEMP/noi.mp4"
+          node "$RUNNER_TEMP/chep.mjs" "$RUNNER_TEMP/noi.mp4" "khách mới"
+      - name: Khách đang lỗi numpy, bấm Phân tích thì app tự sửa
+        run: |
+          RT="$HOME/EditorLo/_runtime"; export PATH="$RT/node/bin:$RT/ffmpeg:$PATH"
+          pkill -f mac/chay.sh || true; pkill -f edit-bds-map-test/server.mjs || true; sleep 3; /bin/bash "$RUNNER_TEMP/mo.sh"   # app chỉ kiểm thư viện một lần mỗi lần mở
+          ln -sfn /Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12 "$RT/python/bin/python"   # đúng kiểu hỏng của .dmg 2.4.3
+          ln -sfn python "$RT/python/bin/python3"; ! "$RT/python/bin/python3" -c "" 2>/dev/null
+          node "$RUNNER_TEMP/chep.mjs" "$RUNNER_TEMP/noi.mp4" "khách đang lỗi"
+          "$RT/python/bin/python3" -c "import numpy, faster_whisper"
+      - name: Khách đang lỗi, cài đè .dmg mới
+        run: |
+          RT="$HOME/EditorLo/_runtime"; pkill -f mac/chay.sh || true; pkill -f edit-bds-map-test/server.mjs || true; sleep 3
+          ln -sfn /Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12 "$RT/python/bin/python"; ln -sfn python "$RT/python/bin/python3"
+          /bin/bash "$RUNNER_TEMP/mo.sh"
+          "$RT/python/bin/python3" -c "import numpy, faster_whisper"
+          ls -d "$HOME/EditorLo/Thử khách mới" "$HOME/EditorLo/Thử khách đang lỗi"   # video của khách còn nguyên
+      - name: Khách cài bản .zip, thư mục ~/.npm và ~/.cache thuộc quyền root
+        run: |
+          pkill -f mac/chay.sh || true; pkill -f edit-bds-map-test/server.mjs || true; sleep 3
+          export HOME=/Users/Shared/khach-zip; mkdir -p "$HOME/.editor-lo" "$HOME/.npm/_cacache/tmp" "$HOME/.cache/uv" "$HOME/EditorLo"
+          cp /Users/Shared/khach-thu/.editor-lo/ban-quyen.json "$HOME/.editor-lo/"
+          sudo chown -R root "$HOME/.npm" "$HOME/.cache"; sudo chmod -R 755 "$HOME/.npm" "$HOME/.cache"
+          gh release download "$TAG" --repo "$R" -p editor-lo-cap-nhat.zip -D "$RUNNER_TEMP/zip"; unzip -q -o "$RUNNER_TEMP/zip/editor-lo-cap-nhat.zip" -d "$HOME/EditorLo"
+          /bin/bash "$HOME/EditorLo/mac/chay.sh" --cai
+          for i in $(seq 60); do curl -fs http://localhost:5180/ >/dev/null && break; sleep 1; done; curl -fs http://localhost:5180/api/phien-ban
+          export PATH="$HOME/EditorLo/_runtime/node/bin:$HOME/EditorLo/_runtime/ffmpeg:$PATH"
+          node "$RUNNER_TEMP/chep.mjs" "$RUNNER_TEMP/noi.mp4" "khách zip"
+      - name: Khách kẹt code 2.4.3 mà số bản đã là bản mới, cài đè .dmg
+        run: |
+          G="$HOME/EditorLo"; pkill -f mac/chay.sh || true; pkill -f edit-bds-map-test/server.mjs || true; sleep 3; rm -f "$G/_may/ban-dmg"
+          gh release download "$BAN_CU" --repo "$R" -p editor-lo-cap-nhat.zip -O "$RUNNER_TEMP/cu.zip"; unzip -q -o "$RUNNER_TEMP/cu.zip" -d "$G"; echo "{\"ban\":\"${TAG#v}\"}" > "$G/cap-nhat.json"
+          /bin/bash "$RUNNER_TEMP/mo.sh"
+          gh release download "$TAG" --repo "$R" -p editor-lo-cap-nhat.zip -O "$RUNNER_TEMP/moi.zip"; mkdir -p "$RUNNER_TEMP/moi"; unzip -q -o "$RUNNER_TEMP/moi.zip" -d "$RUNNER_TEMP/moi"
+          for f in server.mjs index.html editor.mjs; do cmp "$G/edit-bds-map-test/$f" "$RUNNER_TEMP/moi/edit-bds-map-test/$f"; done; ls -d "$G/Thử khách mới"
+      - name: Khách bấm Cập nhật trong app, so nội dung file
+        run: pkill -f mac/chay.sh || true; bash kiem-mac/cap-nhat.sh /Users/Shared/khach-cu
+      - if: always()
+        run: cat "$RUNNER_TEMP/app.txt" "/Users/Shared/khach-thu/EditorLo/_may/nhat-ky.txt" "/Users/Shared/khach-thu/EditorLo/_may/loi.txt" 2>/dev/null | tail -60
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "man-hinh-${{ matrix.may }}", path: "${{ runner.temp }}/man-hinh.png", retention-days: 1, if-no-files-found: ignore }
+
