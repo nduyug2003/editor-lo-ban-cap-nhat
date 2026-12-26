@@ -1,6 +1,6 @@
 name: Thử bộ cài Mac 3.2.0
 on: { push: { branches: [thu-tieng], paths: [.github/workflows/thu-dmg-320.yml] } }
-permissions: { contents: read, actions: read }
+permissions: { contents: write, actions: read }   # bản nháp chỉ hiện với quyền ghi
 env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v3.2.0 }
 jobs:
   thu:
