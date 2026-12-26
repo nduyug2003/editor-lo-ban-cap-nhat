@@ -28,5 +28,6 @@ jobs:
           $i = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"; if (-not (Test-Path $i)) { choco install innosetup -y --no-progress | Out-Null }
           Copy-Item C:\stage\EditorLo.ico cai\
           & $i /Q "/DBan=$($env:TAG.TrimStart('v'))" "/DNguon=C:\stage" "/DRa=$env:RUNNER_TEMP\ra" cai\EditorLo.iss; if ($LASTEXITCODE) { throw "ISCC" }
-          $f = "$env:RUNNER_TEMP\EditorLo-Setup-Windows.exe"; Move-Item (Get-Item "$env:RUNNER_TEMP\ra\*.exe") $f; "{0:N0} byte {1}" -f (Get-Item $f).Length, (Get-FileHash $f).Hash.ToLower()
+          $f = "$env:RUNNER_TEMP\EditorLo-Setup-Windows.exe"; Move-Item (Get-Item "$env:RUNNER_TEMP\ra\*.exe") $f -Force; "{0:N0} byte {1}" -f (Get-Item $f).Length, (Get-FileHash $f).Hash.ToLower()
           gh release upload $env:TAG $f --repo $env:R --clobber; if ($LASTEXITCODE) { throw "gắn bộ cài" }
+# goi cuoi 19ac2904

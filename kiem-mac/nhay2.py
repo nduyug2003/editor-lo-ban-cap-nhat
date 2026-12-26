@@ -6,7 +6,7 @@ def doc(f):
         ok,x=c.read()
         if not ok: return r
         r.append(cv2.resize(cv2.cvtColor(x,cv2.COLOR_BGR2GRAY),(540,960),interpolation=cv2.INTER_AREA))
-orb=cv2.ORB_create(2500); mk=np.full((960,540),255,np.uint8); mk[45:200,30:360]=0   # bỏ bảng chữ
+orb=cv2.ORB_create(2500); mk=np.full((960,540),255,np.uint8); mk[:215]=0; mk[690:]=0   # bỏ dải tiêu đề, phụ đề, thẻ liên hệ, dòng nguồn: chữ đứng yên trên nền chạy làm báo nhầm
 def nan(a,b,ka,kb):
     m=cv2.BFMatcher(cv2.NORM_HAMMING,crossCheck=True).match(ka[1],kb[1]); H,ok=cv2.findHomography(np.float32([ka[0][i.queryIdx].pt for i in m]),np.float32([kb[0][i.trainIdx].pt for i in m]),cv2.RANSAC,2)
     if H is None or ok.sum()<60: return None
