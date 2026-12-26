@@ -1,0 +1,44 @@
+name: Thử trọn app Mac Apple 3.2.0
+on: { push: { branches: [thu-tieng], paths: [.github/workflows/tron-app-320.yml] } }
+permissions: { contents: read, actions: read }
+env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v3.2.0 }
+jobs:
+  tron-app:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { may: macos-15, ten: Dung-Di-Mac-ChipApple.dmg }
+    runs-on: ${{ matrix.may }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo '0.0.0.0 dung-di-quan-ly.dungdi.workers.dev' | sudo tee -a /etc/hosts   # máy thử không báo lỗi về màn hình quản lý thật
+      - uses: actions/download-artifact@v4
+        with: { name: "${{ matrix.ten }}", path: "${{ runner.temp }}/dmg", run-id: 51925658539, github-token: "${{ github.token }}" }
+      - name: Cài từ .dmg, mở app
+        run: |
+          sudo rm -rf /Library/Frameworks/Python.framework /usr/local/bin/python3* /opt/homebrew/bin/python3* /usr/local/bin/node /opt/homebrew/bin/node
+          export HOME=/Users/Shared/khach-thu; mkdir -p "$HOME/.editor-lo"; echo "HOME=$HOME" >> "$GITHUB_ENV"; echo "{\"bao\":\"$(date -u +%F)\"}" > "$HOME/.editor-lo/ban-quyen.json"
+          V=$(hdiutil attach -nobrowse "$RUNNER_TEMP/dmg/${{ matrix.ten }}" | grep -o '/Volumes/.*' | head -1); cp -R "$V/Dựng Đi.app" /Applications/; hdiutil detach "$V" >/dev/null || true
+          nohup "/Applications/Dựng Đi.app/Contents/MacOS/EditorLo" > "$RUNNER_TEMP/app.txt" 2>&1 &
+          for i in $(seq 240); do curl -fs http://localhost:5180/ >/dev/null && break; sleep 1; done; curl -fs http://localhost:5180/api/phien-ban
+          for d in node/bin python/bin ffmpeg; do echo "$HOME/EditorLo/_runtime/$d" >> "$GITHUB_PATH"; done
+      - name: Tư liệu thử
+        run: bash kiem-mac/tu-lieu.sh
+      - name: App nhận mọi loại file
+        run: cp "$HOME/EditorLo/edit-bds-map-test/chuan-tep.mjs" kiem-mac/; node kiem-mac/thu-chuan-tep.mjs python3 tl
+      - name: Người nói + tư liệu
+        run: node kiem-mac/ra.mjs video "Người nói + tư liệu"
+      - name: Người nói + bản đồ
+        run: node kiem-mac/ra.mjs video "Người nói + bản đồ"
+      - name: Bản đồ (kịch bản, giọng AI)
+        run: node kiem-mac/ra.mjs video "Bản đồ"
+      - name: Studio
+        run: node kiem-mac/ra.mjs studio
+      - if: always()
+        run: tail -60 "$RUNNER_TEMP/app.txt" "$HOME/EditorLo/_may/loi.txt" "$HOME/EditorLo/_may/studio.txt"; mkdir -p ra; cp "${TMPDIR:-/tmp}"/studio*.png "$HOME"/EditorLo/*/*-edit.mp4 ra/ || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "tron-app-${{ matrix.may }}", path: ra, retention-days: 3, if-no-files-found: ignore }
+
