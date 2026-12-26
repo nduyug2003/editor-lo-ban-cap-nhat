@@ -1,7 +1,7 @@
 name: Rà Windows
 on: { push: { branches: [thu-tieng], paths: [.github/workflows/ra-win.yml] } }
 permissions: { contents: write }
-env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v2.8.3 }
+env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v3.2.0 }
 jobs:
   ra:
     strategy: { fail-fast: false, matrix: { kieu: [cai-moi, ten-co-dau] } }
@@ -54,9 +54,18 @@ jobs:
       - { name: Người nói + bản đồ, if: always(), shell: pwsh, run: node kiem-mac/ra.mjs video "Người nói + bản đồ" $env:PC_BD }
       - { name: Người nói + tư liệu, if: always(), shell: pwsh, run: node kiem-mac/ra.mjs video "Người nói + tư liệu" $env:PC_TL }
       - { name: Studio, if: always(), shell: pwsh, run: node kiem-mac/ra.mjs studio }
+      - { name: Thứ tự lớp, if: always(), shell: pwsh, run: node kiem-mac/thu-320.mjs }
+      - name: "Bản đồ: mảng tối nháy"
+        if: always()
+        shell: bash
+        run: f=$(find "$(cygpath "$GOC")" "$(cygpath "$USERPROFILE")/EditorLo" -path "*Bản đồ*" -name "*-edit*.mp4" -size +300k 2>/dev/null | head -1); cp "$f" "$RUNNER_TEMP/ban-do.mp4"; cd "$RUNNER_TEMP"; PYTHONUTF8=1 python "$GITHUB_WORKSPACE/kiem-mac/nhay2.py" ban-do.mp4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "ban-do-${{ matrix.kieu }}", path: "${{ runner.temp }}/ban-do.mp4", retention-days: 2, if-no-files-found: ignore }
       - if: always()
         shell: bash
         run: for f in loi studio; do echo "== $f"; tail -n 60 "$GOC/_may/$f.txt"; done
 # lượt 2.8.1
 # lượt 2.8.2
 # goi cuoi
+# 3.2.0 goi cuoi 19ac2904
