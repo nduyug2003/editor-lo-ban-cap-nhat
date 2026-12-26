@@ -1,0 +1,32 @@
+# Làm bộ cài Windows: lấy bộ cài bản trước đã phát hành, chép code mới của bản nháp đè lên, đóng lại bằng Inno Setup. Máy của người làm app khỏi phải nén 1 GB.
+name: Ghép bộ cài Windows 3.2.0
+on: { push: { branches: [thu-tieng], paths: [.github/workflows/ghep-win-320.yml] } }
+permissions: { contents: write }
+env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", CU: v3.1.0, TAG: v3.2.0 }
+jobs:
+  ghep:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bung bản trước, chép code mới
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"; $t = $env:RUNNER_TEMP; $st = "C:\stage"
+          gh release download $env:CU --repo $env:R -p EditorLo-Setup-Windows.exe -D $t; if ($LASTEXITCODE) { throw "tải bộ cài cũ" }
+          gh release download $env:TAG --repo $env:R -p editor-lo-cap-nhat.zip -D $t; if ($LASTEXITCODE) { throw "tải gói mới" }
+          Start-Process "$t\EditorLo-Setup-Windows.exe" -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/DIR=$st","/LOG=$t\cai.txt" -Wait
+          if (-not (Test-Path "$st\_runtime\node\node.exe")) { Get-Content "$t\cai.txt" -Tail 30; throw "không bung được" }
+          Remove-Item "$st\unins*", "$st\*.lnk" -Force -ErrorAction SilentlyContinue
+          foreach ($d in "edit-bds-map-test","ban-do-ho-so","edit-bds\edit-bds\engine\src","edit-bds\edit-bds\engine\studio","edit-bds\edit-bds\engine\goi-san") { Remove-Item "$st\$d" -Recurse -Force }   # thư mục chỉ có code: bỏ tệp cũ đã xoá khỏi bản mới
+          tar -xf "$t\editor-lo-cap-nhat.zip" -C $st; if ($LASTEXITCODE) { throw "bung gói mới" }
+          Get-Content "$st\cap-nhat.json"; Get-ChildItem $st | Format-Table Name
+          $n = 0; Add-Type -A System.IO.Compression.FileSystem; $z = [IO.Compression.ZipFile]::OpenRead("$t\editor-lo-cap-nhat.zip"); foreach ($e in $z.Entries) { if ($e.Name) { $n++; $f = Get-Item -LiteralPath "$st\$($e.FullName)" -Force; if ($f.Length -ne $e.Length) { throw "lệch $($e.FullName)" } } }; "khớp $n tệp"
+      - name: Đóng bộ cài
+        shell: pwsh
+        run: |
+          $i = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"; if (-not (Test-Path $i)) { choco install innosetup -y --no-progress | Out-Null }
+          Copy-Item C:\stage\EditorLo.ico cai\
+          & $i /Q "/DBan=$($env:TAG.TrimStart('v'))" "/DNguon=C:\stage" "/DRa=$env:RUNNER_TEMP\ra" cai\EditorLo.iss; if ($LASTEXITCODE) { throw "ISCC" }
+          $f = "$env:RUNNER_TEMP\EditorLo-Setup-Windows.exe"; Move-Item (Get-Item "$env:RUNNER_TEMP\ra\*.exe") $f; "{0:N0} byte {1}" -f (Get-Item $f).Length, (Get-FileHash $f).Hash.ToLower()
+          gh release upload $env:TAG $f --repo $env:R --clobber; if ($LASTEXITCODE) { throw "gắn bộ cài" }
