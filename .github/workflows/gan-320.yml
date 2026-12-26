@@ -1,0 +1,11 @@
+name: Gắn bộ cài Mac vào bản nháp 3.2.0
+on: { push: { branches: [thu-tieng], paths: [.github/workflows/gan-320.yml] } }
+permissions: { contents: write, actions: read }
+env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v3.2.0 }
+jobs:
+  gan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "Dung-Di-Mac-*.dmg", path: dmg, merge-multiple: true, run-id: 51925658539, github-token: "${{ github.token }}" }
+      - run: ls -la dmg; sha256sum dmg/*; gh release upload "$TAG" dmg/Dung-Di-Mac-ChipApple.dmg dmg/Dung-Di-Mac-Intel.dmg --repo "$R" --clobber
