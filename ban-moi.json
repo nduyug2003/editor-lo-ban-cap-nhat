@@ -1,8 +1,25 @@
 {
- "ban": "3.1.0",
- "ghi_chu": "Tài khoản Dựng Đi: đăng ký một lần bằng tên, số điện thoại, email, lần sau mở app là vào thẳng. Dự án, video và AI đã đăng nhập giữ nguyên trên máy; Quên mật khẩu: bấm Gửi mã rồi nhắn Zalo cho admin để lấy mã 6 số; Nút Tài khoản ở góc trên: sửa thông tin, đổi mật khẩu, xem máy đang dùng, đăng xuất; Không có mạng vẫn mở app và làm tiếp dự án được; Trang chủ gọn hơn, khung Cộng đồng Zalo mới",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.1.0/editor-lo-cap-nhat.zip",
+ "ban": "3.2.0",
+ "ghi_chu": "Phân tích và dựng video nhanh hơn nhiều: xong ảnh là vào Duyệt cảnh ngay, video xem trước làm tiếp phía sau; Video bản đồ hết các mảng đen nháy trên nền vệ tinh. Video bản đồ đã xuất từ trước cần bấm dựng lại trên bản này mới hết; Video bản đồ có góc máy 3D đa dạng và sáu kiểu viền lô đất sáng, thay phiên nhau; Motion Graphic dùng được ảnh trong bài báo: dán link, chọn ảnh, video tự ghi nguồn; Studio: đổi thứ tự lớp bằng nút lên, xuống; nét vẽ mới tự nằm dưới phụ đề; Studio: mục Chữ xếp lại theo nhóm, có ô tìm kiếm, thêm Combo chữ BĐS 3D có hiệu ứng và âm thanh mới, thẻ Hình nhà đất đứng đầu; Studio: chữ hết bị chồng nét và mất dấu. Chữ trong dự án cũ giữ nguyên kiểu; Studio không còn đứng hình khi xem thử vì tệp video chuyển đổi bị thiếu đoạn cuối; Máy yếu vẽ bản đồ bị kẹt thì app tự vẽ lại, không để bạn chờ mãi; Thanh bước hiện đúng bước đang làm; Studio nhẹ máy hơn lúc mới mở dự án: chuẩn bị video xem thử chỉ dùng khoảng một nửa bộ nhớ so với trước",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.2.0/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "3.2.0",
+   "ngay": "26/12/2026",
+   "thay_doi": [
+    "Phân tích và dựng video nhanh hơn nhiều: xong ảnh là vào Duyệt cảnh ngay, video xem trước làm tiếp phía sau",
+    "Video bản đồ hết các mảng đen nháy trên nền vệ tinh. Video bản đồ đã xuất từ trước cần bấm dựng lại trên bản này mới hết",
+    "Video bản đồ có góc máy 3D đa dạng và sáu kiểu viền lô đất sáng, thay phiên nhau",
+    "Motion Graphic dùng được ảnh trong bài báo: dán link, chọn ảnh, video tự ghi nguồn",
+    "Studio: đổi thứ tự lớp bằng nút lên, xuống; nét vẽ mới tự nằm dưới phụ đề",
+    "Studio: mục Chữ xếp lại theo nhóm, có ô tìm kiếm, thêm Combo chữ BĐS 3D có hiệu ứng và âm thanh mới, thẻ Hình nhà đất đứng đầu",
+    "Studio: chữ hết bị chồng nét và mất dấu. Chữ trong dự án cũ giữ nguyên kiểu",
+    "Studio không còn đứng hình khi xem thử vì tệp video chuyển đổi bị thiếu đoạn cuối",
+    "Máy yếu vẽ bản đồ bị kẹt thì app tự vẽ lại, không để bạn chờ mãi",
+    "Thanh bước hiện đúng bước đang làm",
+    "Studio nhẹ máy hơn lúc mới mở dự án: chuẩn bị video xem thử chỉ dùng khoảng một nửa bộ nhớ so với trước"
+   ]
+  },
   {
    "ban": "3.1.0",
    "ngay": "26/12/2026",
@@ -408,20 +425,7 @@
     "Studio mở nhanh và chạy mượt hơn (dùng bản dựng sẵn)",
     "macOS: giải mã video bằng chip Mac, đo RAM đúng nên dựng nhanh hơn; dừng dựng tắt sạch tiến trình chạy ngầm"
    ]
-  },
-  {
-   "ban": "1.7.0",
-   "ngay": "14/12/2026",
-   "thay_doi": [
-    "Mẫu bản đồ mới \"Kể chuyện khu đất\": chỉ cần đưa lời đọc, AI tự chia cảnh, chọn hiệu ứng, độ zoom, ảnh vệ tinh theo năm",
-    "Hiệu ứng y video mẫu: khoanh ranh, vòng bán kính, tuyến neon, ga, quầng sáng, tem, bảng số, năm khổng lồ, checklist",
-    "Camera nghiêng 3D, tòa nhà mọc lên, chồng đồng xu, bản đồ Việt Nam zoom vào khu không mờ",
-    "Tự tìm vị trí, ranh phường/quận cũ, tên đường, lộ trình chỉ từ tên địa danh",
-    "Người nói kèm bản đồ: đoạn bản đồ chèn dùng bộ dựng mới",
-    "Bản đồ mọi mẫu dùng vệ tinh sáng màu thật; chữ không còn đè nhau",
-    "Bỏ giọng nam Microsoft; sắp xếp lại khung chọn mẫu bản đồ"
-   ]
   }
  ],
- "sha256": "7df41f1571157016f951fe1679282ea8421c26bdc23c9d57e52e0186138c7bcf"
+ "sha256": "19ac2904bdc7e8ec663fb6308f0a43b5000319b922f59b5e879b8e7b197dae17"
 }
