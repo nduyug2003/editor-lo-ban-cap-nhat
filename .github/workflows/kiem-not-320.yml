@@ -1,0 +1,87 @@
+name: Kiểm nốt 3.2.0
+on: { push: { branches: [thu-tieng], paths: [.github/workflows/kiem-not-320.yml] } }
+permissions: { contents: read, actions: read }
+env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v3.2.0 }
+jobs:
+  tron-app:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { may: macos-15-intel, ten: Dung-Di-Mac-Intel.dmg }
+    runs-on: ${{ matrix.may }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo '0.0.0.0 dung-di-quan-ly.dungdi.workers.dev' | sudo tee -a /etc/hosts   # máy thử không báo lỗi về màn hình quản lý thật
+      - name: Tải bộ cài khách đang tải
+        run: gh release download $TAG -R $R -p "${{ matrix.ten }}" -D "$RUNNER_TEMP/dmg"
+      - name: Cài từ .dmg, mở app
+        run: |
+          sudo rm -rf /Library/Frameworks/Python.framework /usr/local/bin/python3* /opt/homebrew/bin/python3* /usr/local/bin/node /opt/homebrew/bin/node
+          export HOME=/Users/Shared/khach-thu; mkdir -p "$HOME/.editor-lo"; echo "HOME=$HOME" >> "$GITHUB_ENV"; echo "{\"bao\":\"$(date -u +%F)\"}" > "$HOME/.editor-lo/ban-quyen.json"
+          V=$(hdiutil attach -nobrowse "$RUNNER_TEMP/dmg/${{ matrix.ten }}" | grep -o '/Volumes/.*' | head -1); cp -R "$V/Dựng Đi.app" /Applications/; hdiutil detach "$V" >/dev/null || true
+          nohup "/Applications/Dựng Đi.app/Contents/MacOS/EditorLo" > "$RUNNER_TEMP/app.txt" 2>&1 &
+          for i in $(seq 240); do curl -fs http://localhost:5180/ >/dev/null && break; sleep 1; done; curl -fs http://localhost:5180/api/phien-ban
+          for d in node/bin python/bin ffmpeg; do echo "$HOME/EditorLo/_runtime/$d" >> "$GITHUB_PATH"; done
+      - name: Tư liệu thử
+        run: bash kiem-mac/tu-lieu.sh
+      - name: Bản đồ (kịch bản, giọng AI)
+        run: node kiem-mac/ra.mjs video "Bản đồ"
+      - name: Studio
+        run: node kiem-mac/ra.mjs studio
+      - if: always()
+        run: tail -60 "$RUNNER_TEMP/app.txt" "$HOME/EditorLo/_may/loi.txt" "$HOME/EditorLo/_may/studio.txt"; mkdir -p ra; cp "${TMPDIR:-/tmp}"/studio*.png "$HOME"/EditorLo/*/*-edit.mp4 ra/ || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "tron-app-${{ matrix.may }}", path: ra, retention-days: 3, if-no-files-found: ignore }
+  bai-bao:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cài và mở app như khách
+        shell: pwsh
+        run: |
+          Add-Content "$env:WINDIR\System32\drivers\etc\hosts" "`n0.0.0.0 dung-di-quan-ly.dungdi.workers.dev"
+          $t = $env:RUNNER_TEMP; $g = "C:\Khách Hàng\EditorLo"
+          if ("cai-moi" -eq "ten-co-dau") {
+            # tên người dùng Windows có dấu và dấu cách: đổi mọi thư mục riêng của người dùng
+            $h = "C:\Người Dùng\Nguyễn Văn Á"; $env:USERPROFILE = $h; $env:LOCALAPPDATA = "$h\AppData\Local"; $env:TEMP = "$h\AppData\Local\Temp"; $env:TMP = $env:TEMP; $g = "$h\EditorLo"
+            New-Item -ItemType Directory -Force $env:TEMP | Out-Null
+            foreach ($k in "USERPROFILE","LOCALAPPDATA","TEMP","TMP") { "$k=$([Environment]::GetEnvironmentVariable($k))" | Add-Content $env:GITHUB_ENV }
+          }
+          New-Item -ItemType Directory -Force "$env:USERPROFILE\.editor-lo", "$t\o" | Out-Null; '{"bao":"' + (Get-Date).ToUniversalTime().ToString("yyyy-MM-dd") + '"}' | Set-Content "$env:USERPROFILE\.editor-lo\ban-quyen.json"
+          "@exit /b 0" | Set-Content "$t\o\ollama.cmd"; $env:PATH = "$t\o;$env:PATH"
+          # máy mới tinh không có Visual C++: giấu DLL của máy GitHub
+          foreach ($d in "msvcp140.dll","msvcp140_1.dll","msvcp140_2.dll","vcomp140.dll","concrt140.dll") { $f = "$env:WINDIR\System32\$d"; if (Test-Path $f) { takeown /f $f /a | Out-Null; icacls $f /grant "Administrators:F" | Out-Null; Rename-Item $f "$d.giau" }; "giấu $d : " + -not (Test-Path $f) }
+          gh release download $env:TAG --repo $env:R -p EditorLo-Setup-Windows.exe -D $t; if ($LASTEXITCODE) { throw "không tải được bộ cài" }
+          "bộ cài: " + (Get-FileHash "$t\EditorLo-Setup-Windows.exe").Hash.ToLower()
+          $d = if ($g -like "$env:USERPROFILE*") { @("/LOG=$t\cai.txt") } else { @("/DIR=`"$g`"", "/LOG=$t\cai.txt") }
+          Start-Process "$t\EditorLo-Setup-Windows.exe" -ArgumentList $d
+          $w = New-Object -ComObject WScript.Shell; $ok = $false
+          for ($i = 0; $i -lt 300 -and -not $ok; $i++) {
+            Start-Sleep 3; try { Invoke-RestMethod http://localhost:5180/api/phien-ban; $ok = $true; break } catch {}
+            if (Test-Path "$g\_may\loi.txt") { continue }
+            $p = Get-Process | Where-Object { $_.MainWindowTitle -match "Setup|Cài đặt|Dựng Đi" -and $_.ProcessName -like "EditorLo-Setup*" } | Select-Object -First 1
+            if ($p) { if ($i % 5 -eq 0) { $p.MainWindowTitle }; [void]$w.AppActivate($p.Id); Start-Sleep -Milliseconds 300; $w.SendKeys("{ENTER}") }
+          }
+          if (-not $ok) { Get-Process | Where-Object MainWindowTitle | Format-Table ProcessName, MainWindowTitle; Get-Content "$t\cai.txt" -Tail 40; Get-ChildItem $g; throw "App không mở được từ bộ cài" }
+          "Thư mục cài: $g " + (Test-Path "$g\EditorLo.vbs")
+          $env:PYTHONUTF8 = "1"; [Console]::OutputEncoding = [Text.Encoding]::UTF8
+          & "$g\_runtime\python\python.exe" -c "import ctypes,ctranslate2,onnxruntime,cv2,shapely;b=ctypes.create_unicode_buffer(500);k=ctypes.WinDLL('kernel32',use_last_error=True);k.GetModuleHandleW.restype=ctypes.c_void_p;k.GetModuleFileNameW.argtypes=[ctypes.c_void_p,ctypes.c_wchar_p,ctypes.c_uint];k.GetModuleFileNameW(k.GetModuleHandleW('msvcp140.dll'),b,500);print('msvcp140 nạp từ',b.value)"
+          if ($LASTEXITCODE) { throw "thư viện không nạp được" }
+          "RAM: " + [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB) + " GB, card: " + ((Get-CimInstance Win32_VideoController).Name -join ", ")
+          "GOC=$g" | Add-Content $env:GITHUB_ENV
+          foreach ($d in "node","python","python\Scripts","ffmpeg","cli") { "$g\_runtime\$d" | Add-Content $env:GITHUB_PATH }
+      - name: Tư liệu thử
+        shell: bash
+        run: |
+          sed 's#python3 -#python -#; s#^RT=.*#mkdir -p tl; export PYTHONUTF8=1#' kiem-mac/tu-lieu.sh > t.sh; bash t.sh
+      - { name: Motion có ảnh bài báo, shell: pwsh, run: node kiem-mac/ra.mjs bao }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: bai-bao, path: ra, retention-days: 1, if-no-files-found: ignore }
+      - if: always()
+        shell: bash
+        run: for f in loi studio; do echo "== $f"; tail -n 60 "$GOC/_may/$f.txt" || true; done
