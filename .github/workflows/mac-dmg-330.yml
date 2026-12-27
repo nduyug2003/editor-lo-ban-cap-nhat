@@ -2,10 +2,10 @@
 # Chạy trên máy Mac của GitHub mỗi khi có bản phát hành mới, hoặc bấm Run workflow với số bản (nhận cả bản nháp chưa công bố).
 # Đóng xong thì cài thử trên máy Mac sạch: mở app, chép lời, cứu máy đang hỏng; rồi cài lại từ .dmg và làm trọn 3 dạng video tới MP4, mở Studio, cập nhật từ bản cũ (kiem-mac/). Đạt hết mới gắn .dmg vào bản phát hành.
 # Bản gốc nằm ở Drive: App Editor Lỏ/3. Đóng gói và phát hành/mac/mac-dmg.yml
-name: Mac dmg 3.2.1
-on: { push: { branches: [thu-321], paths: [.github/workflows/mac-dmg-321.yml] } }
+name: Mac dmg 3.3.0
+on: { push: { branches: [thu-330], paths: [.github/workflows/mac-dmg-330.yml] } }
 permissions: { contents: write }
-env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v3.2.1 }
+env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v3.3.0 }
 jobs:
   dmg:
     # bản nháp đã thử và gắn sẵn .dmg thì lúc công bố không đóng lại
@@ -252,6 +252,12 @@ jobs:
       - name: Bản đồ (kịch bản, giọng AI)
         run: node kiem-mac/ra.mjs video "Bản đồ"
       - name: Studio
+        run: node kiem-mac/ra.mjs studio
+      - name: AI Agent (Claude Code, Codex thật; Antigravity bằng đúng lệnh app ghi)
+        run: |
+          mkdir -p "$RUNNER_TEMP/cli"; npm i --prefix "$RUNNER_TEMP/cli" --no-audit --no-fund @anthropic-ai/claude-code @openai/codex; export PATH="$RUNNER_TEMP/cli/node_modules/.bin:$PATH"; claude --version; codex --version
+          node kiem-mac/agent.mjs 5180
+      - name: Studio mở lại video agent vừa sửa
         run: node kiem-mac/ra.mjs studio
       - if: always()
         run: tail -60 "$RUNNER_TEMP/app.txt" "$HOME/EditorLo/_may/loi.txt" "$HOME/EditorLo/_may/studio.txt"; mkdir -p ra; cp "${TMPDIR:-/tmp}"/studio*.png "$HOME"/EditorLo/*/*-edit.mp4 ra/ || true
