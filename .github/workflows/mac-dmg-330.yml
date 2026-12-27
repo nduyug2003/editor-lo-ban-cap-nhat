@@ -1,4 +1,4 @@
-# gói cuối 4a366eeb
+# gói cuối 4a366eeb, lượt 2
 # Đóng file cài Mac .dmg có sẵn mọi thứ (Node, Python, ffmpeg, thư viện, trình duyệt dựng) cho chip Apple và Intel.
 # Chạy trên máy Mac của GitHub mỗi khi có bản phát hành mới, hoặc bấm Run workflow với số bản (nhận cả bản nháp chưa công bố).
 # Đóng xong thì cài thử trên máy Mac sạch: mở app, chép lời, cứu máy đang hỏng; rồi cài lại từ .dmg và làm trọn 3 dạng video tới MP4, mở Studio, cập nhật từ bản cũ (kiem-mac/). Đạt hết mới gắn .dmg vào bản phát hành.
