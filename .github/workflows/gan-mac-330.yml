@@ -1,0 +1,26 @@
+name: Gắn dmg Mac 3.3.0
+on: { push: { branches: [thu-330], paths: [.github/workflows/gan-mac-330.yml] } }
+permissions: { contents: write, actions: read }
+env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v3.3.0, ZIP: a6d2b463124acabbc67114970e3c6318c6b3375c81140646d9495dd1d07a6a83 }
+jobs:
+  thay-ruot:
+    # .dmg trên bản nháp mang mã của lần gộp đầu: giữ nguyên môi trường chạy đã thử, chép mã của gói cuối đè lên như nút Cập nhật
+    strategy: { fail-fast: false, matrix: { ten: [Dung-Di-Mac-ChipApple.dmg, Dung-Di-Mac-Intel.dmg] } }
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - run: |
+          set -e
+          mkdir t; cd t; gh release download "$TAG" --repo "$R" -p editor-lo-cap-nhat.zip -p "${{ matrix.ten }}"
+          [ "$(shasum -a 256 editor-lo-cap-nhat.zip | cut -c1-64)" = "$ZIP" ]
+          hdiutil attach "${{ matrix.ten }}" -nobrowse -mountpoint "$PWD/cu" >/dev/null; mkdir D; cp -R cu/. D/; hdiutil detach cu >/dev/null
+          APP=$(find D -maxdepth 1 -name "*.app"); RS="$APP/Contents/Resources"; mkdir G; tar -xf "$RS/goi.tar" -C G
+          L=$(find G -type l | wc -l); unzip -q -o editor-lo-cap-nhat.zip -d G; [ "$(find G -type l | wc -l)" = "$L" ]
+          rm "$RS/goi.tar"; tar -cf "$RS/goi.tar" -C G .; [ "$(cat "$RS/ban")" = "${TAG#v}" ]
+          codesign -s - -f --deep "$APP" || true
+          rm "${{ matrix.ten }}"; for i in 1 2 3 4; do hdiutil create -volname "Dựng Đi" -srcfolder D -format ULMO -ov "${{ matrix.ten }}" && break; [ $i = 4 ] && exit 1; sleep 20; done
+          # kiểm lại từ .dmg vừa làm: từng tệp của gói cuối phải nằm đúng trong đó
+          mkdir -p G2 Z; hdiutil attach "${{ matrix.ten }}" -nobrowse -mountpoint "$PWD/moi" >/dev/null; tar -xf "moi/$(basename "$APP")/Contents/Resources/goi.tar" -C G2; codesign -v "moi/$(basename "$APP")"; lipo -archs "moi/$(basename "$APP")/Contents/MacOS/EditorLo"; hdiutil detach moi >/dev/null
+          unzip -q editor-lo-cap-nhat.zip -d Z; (cd Z; find . -type f -print0) | while IFS= read -r -d '' f; do cmp "Z/$f" "G2/$f" || exit 1; done; echo "khớp $(find Z -type f | wc -l) tệp"
+          file -L G2/_runtime/node/bin/node
+          gh release upload "$TAG" "${{ matrix.ten }}" --repo "$R" --clobber
