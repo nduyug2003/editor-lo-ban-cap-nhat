@@ -3,14 +3,23 @@ on: { push: { branches: [thu-330], paths: [.github/workflows/gan-mac-330.yml] } 
 permissions: { contents: write, actions: read }
 env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v3.3.0, ZIP: a6d2b463124acabbc67114970e3c6318c6b3375c81140646d9495dd1d07a6a83 }
 jobs:
+  chip-apple:   # đã đóng bằng đúng gói cuối ở lượt 52141779195
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set -e
+          gh run download 52141779195 --repo "$R" -n Dung-Di-Mac-ChipApple.dmg -D dmg; ls -la dmg
+          gh release upload "$TAG" dmg/Dung-Di-Mac-ChipApple.dmg --repo "$R" --clobber
   thay-ruot:
     # .dmg trên bản nháp mang mã của lần gộp đầu: giữ nguyên môi trường chạy đã thử, chép mã của gói cuối đè lên như nút Cập nhật
-    strategy: { fail-fast: false, matrix: { ten: [Dung-Di-Mac-ChipApple.dmg, Dung-Di-Mac-Intel.dmg] } }
-    runs-on: macos-latest
+    strategy: { fail-fast: false, matrix: { ten: [Dung-Di-Mac-Intel.dmg], may: [macos-14, macos-15, macos-26] } }
+    runs-on: ${{ matrix.may }}
     timeout-minutes: 60
     steps:
       - run: |
           set -e
+          cu() { gh release view "$TAG" --repo "$R" --json assets --jq '.assets[]|select(.name=="Dung-Di-Mac-Intel.dmg")|.digest' | grep -q b23552cd616a55a4; }
+          cu || { echo "máy khác đã thay xong"; exit 0; }
           mkdir t; cd t; gh release download "$TAG" --repo "$R" -p editor-lo-cap-nhat.zip -p "${{ matrix.ten }}"
           [ "$(shasum -a 256 editor-lo-cap-nhat.zip | cut -c1-64)" = "$ZIP" ]
           hdiutil attach "${{ matrix.ten }}" -nobrowse -mountpoint "$PWD/cu" >/dev/null; mkdir D; cp -R cu/. D/; hdiutil detach cu >/dev/null
@@ -23,4 +32,5 @@ jobs:
           mkdir -p G2 Z; hdiutil attach "${{ matrix.ten }}" -nobrowse -mountpoint "$PWD/moi" >/dev/null; tar -xf "moi/$(basename "$APP")/Contents/Resources/goi.tar" -C G2; codesign -v "moi/$(basename "$APP")"; lipo -archs "moi/$(basename "$APP")/Contents/MacOS/EditorLo"; hdiutil detach moi >/dev/null
           unzip -q editor-lo-cap-nhat.zip -d Z; (cd Z; find . -type f -print0) | while IFS= read -r -d '' f; do cmp "Z/$f" "G2/$f" || exit 1; done; echo "khớp $(find Z -type f | wc -l) tệp"
           file -L G2/_runtime/node/bin/node
+          cu || exit 0
           gh release upload "$TAG" "${{ matrix.ten }}" --repo "$R" --clobber
