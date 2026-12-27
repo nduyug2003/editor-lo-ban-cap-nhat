@@ -49,6 +49,7 @@ jobs:
         run: |
           sed 's#python3 -#python -#; s#^RT=.*#mkdir -p tl; export PYTHONUTF8=1#' kiem-mac/tu-lieu.sh > t.sh; bash t.sh
       - { name: Bản đồ, if: always(), shell: pwsh, run: node kiem-mac/ra.mjs video "Bản đồ" }
+      - { name: Phóng Sự, if: always(), shell: pwsh, run: node kiem-mac/ra.mjs video "Không người nói" phong-su }
       - { name: Motion ban-thao, if: always(), shell: pwsh, run: node kiem-mac/ra.mjs video "Motion" ban-thao }
       - { name: Motion tieu-diem, if: always(), shell: pwsh, run: node kiem-mac/ra.mjs video "Motion" tieu-diem }
       - { name: Người nói + bản đồ, if: always(), shell: pwsh, run: node kiem-mac/ra.mjs video "Người nói + bản đồ" $env:PC_BD }
@@ -65,7 +66,7 @@ jobs:
       - name: "Bản đồ: mảng tối nháy"
         if: always()
         shell: bash
-        run: f=$(find "$(cygpath "$GOC")" "$(cygpath "$USERPROFILE")/EditorLo" -path "*Bản đồ*" -name "*-edit*.mp4" -size +300k 2>/dev/null | head -1); cp "$f" "$RUNNER_TEMP/ban-do.mp4"; cd "$RUNNER_TEMP"; PYTHONUTF8=1 python "$GITHUB_WORKSPACE/kiem-mac/nhay2.py" ban-do.mp4
+        run: f=$(find "$(cygpath "$GOC")" "$(cygpath "$USERPROFILE")/EditorLo" -path "*Bản đồ*" -name "*-edit*.mp4" -size +300k 2>/dev/null | head -1 || true); cp "$f" "$RUNNER_TEMP/ban-do.mp4"; cd "$RUNNER_TEMP"; PYTHONUTF8=1 python "$GITHUB_WORKSPACE/kiem-mac/nhay2.py" ban-do.mp4
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "ban-do-${{ matrix.kieu }}", path: "${{ runner.temp }}/ban-do.mp4", retention-days: 2, if-no-files-found: ignore }

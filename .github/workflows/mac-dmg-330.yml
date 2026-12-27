@@ -252,6 +252,8 @@ jobs:
         run: node kiem-mac/ra.mjs video "Người nói + bản đồ"
       - name: Bản đồ (kịch bản, giọng AI)
         run: node kiem-mac/ra.mjs video "Bản đồ"
+      - name: Phóng Sự
+        run: node kiem-mac/ra.mjs video "Không người nói" phong-su
       - name: Studio
         run: node kiem-mac/ra.mjs studio
       - name: AI Agent (Claude Code, Codex thật; Antigravity bằng đúng lệnh app ghi)
