@@ -1,8 +1,19 @@
 {
- "ban": "3.2.0",
- "ghi_chu": "Phân tích và dựng video nhanh hơn nhiều: xong ảnh là vào Duyệt cảnh ngay, video xem trước làm tiếp phía sau; Video bản đồ hết các mảng đen nháy trên nền vệ tinh. Video bản đồ đã xuất từ trước cần bấm dựng lại trên bản này mới hết; Video bản đồ có góc máy 3D đa dạng và sáu kiểu viền lô đất sáng, thay phiên nhau; Motion Graphic dùng được ảnh trong bài báo: dán link, chọn ảnh, video tự ghi nguồn; Studio: đổi thứ tự lớp bằng nút lên, xuống; nét vẽ mới tự nằm dưới phụ đề; Studio: mục Chữ xếp lại theo nhóm, có ô tìm kiếm, thêm Combo chữ BĐS 3D có hiệu ứng và âm thanh mới, thẻ Hình nhà đất đứng đầu; Studio: chữ hết bị chồng nét và mất dấu. Chữ trong dự án cũ giữ nguyên kiểu; Studio không còn đứng hình khi xem thử vì tệp video chuyển đổi bị thiếu đoạn cuối; Máy yếu vẽ bản đồ bị kẹt thì app tự vẽ lại, không để bạn chờ mãi; Thanh bước hiện đúng bước đang làm; Studio nhẹ máy hơn lúc mới mở dự án: chuẩn bị video xem thử chỉ dùng khoảng một nửa bộ nhớ so với trước",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.2.0/editor-lo-cap-nhat.zip",
+ "ban": "3.2.1",
+ "ghi_chu": "Sửa bản đồ bị trắng ở khu vực có mây hoặc nơi chưa có ảnh vệ tinh chụp gần; Đảo và vùng nước nông không còn bị tô màu biển đè lên; Hết báo nhầm thiếu bộ nhớ khi cảnh bản đồ có nhiều biển; Kho ảnh vệ tinh cũ không trả lời thì app bỏ qua ngay, không bắt bạn chờ lâu; Video bản đồ đã dựng từ trước cần bấm dựng lại trên bản này mới hết lỗi",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.2.1/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "3.2.1",
+   "ngay": "27/12/2026",
+   "thay_doi": [
+    "Sửa bản đồ bị trắng ở khu vực có mây hoặc nơi chưa có ảnh vệ tinh chụp gần",
+    "Đảo và vùng nước nông không còn bị tô màu biển đè lên",
+    "Hết báo nhầm thiếu bộ nhớ khi cảnh bản đồ có nhiều biển",
+    "Kho ảnh vệ tinh cũ không trả lời thì app bỏ qua ngay, không bắt bạn chờ lâu",
+    "Video bản đồ đã dựng từ trước cần bấm dựng lại trên bản này mới hết lỗi"
+   ]
+  },
   {
    "ban": "3.2.0",
    "ngay": "26/12/2026",
@@ -405,27 +416,7 @@
     "Studio, Khoanh vùng: thêm cọ Bôi thêm và Tẩy bớt (chỉnh cỡ cọ, hoàn tác) để sửa vùng khoanh thiếu hoặc dư",
     "Phong cách dựng tự tạo từ video mẫu chính thức dùng được, bỏ nhãn Beta"
    ]
-  },
-  {
-   "ban": "1.8.0",
-   "ngay": "15/12/2026",
-   "thay_doi": [
-    "Tuyến xuyên tỉnh (vd Bắc - Nam) bám theo dải đất liền, không cắt ngang biển",
-    "Bản đồ zoom xa không còn mảng màu tối lệch tông",
-    "Kéo video vào timeline giữ đủ thời lượng và tiếng gốc; hết màn hình đen khi xem",
-    "Chuột phải: Trích xuất / Khôi phục âm thanh (Alt+Shift+L), Đồng bộ video và âm thanh",
-    "Nam châm hút đoạn và Liên kết chữ theo clip giống CapCut; kéo clip chồng nhau tự đẩy lên track trên",
-    "Chọn phong cách nào dựng đúng phong cách đó",
-    "Bấm đúp video chọn cảnh đẹp nhất chạy được với file iPhone (.MOV)",
-    "Vẽ yêu cầu: vẽ nhiều nét rồi bấm Xong, app nhận ra vật thể và bám đúng viền; bám theo vật thể chuyển động nhanh tốt hơn",
-    "Tải kịch bản lên (Word, Excel, PDF, ảnh chụp); có phân cảnh thì dựng đúng từng cảnh và lời",
-    "Tải lên phong cách dựng tự tạo (xuất từ AI), có nút chép sẵn lời nhắn cho AI",
-    "Studio có nút Phím tắt: 5 bộ phím kiểu CapCut, tự gán phím (Mac dùng ⌘ / ⌥)",
-    "Xuất video nhanh hơn: chuẩn bị bộ dựng một lần, dựng tiếng song song với hình",
-    "Studio mở nhanh và chạy mượt hơn (dùng bản dựng sẵn)",
-    "macOS: giải mã video bằng chip Mac, đo RAM đúng nên dựng nhanh hơn; dừng dựng tắt sạch tiến trình chạy ngầm"
-   ]
   }
  ],
- "sha256": "19ac2904bdc7e8ec663fb6308f0a43b5000319b922f59b5e879b8e7b197dae17"
+ "sha256": "01f20c045d69409d510a53f5538b9e671a4688f703b2abc3782b6dfb25e85dcb"
 }
