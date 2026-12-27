@@ -1,7 +1,7 @@
 // Phần AI Agent trên app ĐÃ CÀI (gói đã làm rối), đang mở: node agent.mjs <cổng> . Không đăng nhập, không gọi mô hình.
 // HOME phải là thư mục nhà giả: phép thử này ghi cấu hình của ba agent.
 import assert from "node:assert/strict"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import readline from "node:readline"; import { spawn, spawnSync } from "node:child_process";
-const G = `http://127.0.0.1:${process.argv[2] || 5180}`, nha = os.homedir(), win = process.platform === "win32"; if (!/thu|khach|nha/i.test(path.basename(nha))) throw new Error("HOME không phải nhà giả: " + nha);
+const G = `http://127.0.0.1:${process.argv[2] || 5180}`, nha = os.homedir(), win = process.platform === "win32"; if (!process.env.GITHUB_ACTIONS && !/thu|khach|nha/i.test(path.basename(nha))) throw new Error("HOME không phải nhà giả: " + nha);
 const app = async (u, b) => { const r = await fetch(G + u, b ? { method: "POST", headers: { "x-editor": "1" }, body: JSON.stringify(b) } : undefined), j = await r.json(); if (!r.ok) throw new Error(u + ": " + j.loi); return j; };
 const env = { ...process.env, CODEX_HOME: path.join(nha, ".codex") }; for (const k of Object.keys(env)) if (/^(CLAUDE|ANTHROPIC|MCP_)/.test(k)) delete env[k];
 const tat = (p) => (win ? spawnSync("taskkill", ["/pid", String(p.pid), "/t", "/f"]) : p.kill());
