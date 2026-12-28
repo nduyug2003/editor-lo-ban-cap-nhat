@@ -1,8 +1,17 @@
 {
- "ban": "3.3.3",
- "ghi_chu": "Thả thư mục tư liệu vào là nhận nhanh hơn nhiều: app đọc thẳng ở chỗ cũ, khỏi chép từng tệp; Bỏ qua ngay tệp phụ của máy quay (.LRF, .SRT, .THM). Thư mục quá lớn thì app hỏi bạn dùng phần nào; Dựng bằng skill: app xem, đo và tách tiếng tư liệu trước cho agent, thư viện chỉ tải một lần cho mỗi skill; Máy còn ít bộ nhớ trống thì app nhắc trước khi dựng; Tài khoản Google bị tắt Gemini: app tự chuyển sang AI khác bạn đã đăng nhập, không có thì báo rõ và giữ lại lời nhắn",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.3.3/editor-lo-cap-nhat.zip",
+ "ban": "3.3.4",
+ "ghi_chu": "Thêm phong cách ĐƠN GIẢN cho video Người nói và Phóng sự, với 8 kiểu khung thông tin.; Tách chữ, phụ đề và khung thành các lớp để chỉnh riêng trong Studio.; Chọn màu chữ trực quan hoặc nhập mã HEX, RGB.",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.3.4/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "3.3.4",
+   "ngay": "28/12/2026",
+   "thay_doi": [
+    "Thêm phong cách ĐƠN GIẢN cho video Người nói và Phóng sự, với 8 kiểu khung thông tin.",
+    "Tách chữ, phụ đề và khung thành các lớp để chỉnh riêng trong Studio.",
+    "Chọn màu chữ trực quan hoặc nhập mã HEX, RGB."
+   ]
+  },
   {
    "ban": "3.3.3",
    "ngay": "28/12/2026",
@@ -397,19 +406,7 @@
     "Studio có thẻ 3D: xem ảnh 334 mẫu (công trình, tiền, vàng, pháp lý, con người...), tìm theo tên hoặc nhóm, bấm là thêm mô hình 3D vào video.",
     "Bước Kế hoạch của video bản đồ có mục Hiệu ứng bản đồ: xem hình 116 hiệu ứng, bấm chọn cái muốn có, AI đưa vào câu hợp nhất khi dựng."
    ]
-  },
-  {
-   "ban": "2.2.0",
-   "ngay": "18/12/2026",
-   "thay_doi": [
-    "Video bản đồ mặc định không cần giọng cho dự án mới. Tự căn chữ theo kịch bản và khôi phục mốc bị thiếu.",
-    "Bản đồ ưu tiên ranh từ hồ sơ và ảnh đã gửi. App so với ảnh vệ tinh, tìm thêm nguồn khi thiếu, lọc ghim trùng và hỗ trợ nhập ranh KML, GeoJSON, CSV theo WGS84.",
-    "Thêm ranh minh họa khu 2C Thủ Thiêm và phân biệt với khu lõi tài chính. Kiểm tra lại ranh trên bản đồ trước khi dựng.",
-    "Thêm hiệu ứng Thủ Thiêm với màu phân khu, mã khu bám bản đồ, đường sáng, nhấn cầu và chuyển cảnh êm.",
-    "Phối cảnh 3D cho phép tải tư liệu theo từng công trình và chọn câu để chèn.",
-    "Tự tìm giùm kiểm tra cả tệp và liên kết có sẵn, thử thêm từ khóa, báo nguồn và lỗi từng mục."
-   ]
   }
  ],
- "sha256": "017ab66df2f7117e62576ad7fa6ded5968c3a5a013d8e47b9e02f5f8d60dd269"
+ "sha256": "9b00a7cc9ba01e3782d326724fc1ac17f33592519f9762df213407fa647cfa08"
 }
