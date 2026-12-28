@@ -1,8 +1,23 @@
 {
- "ban": "3.3.0",
- "ghi_chu": "Phóng Sự: dạng video mới chỉ cần giọng đọc, không cần người lên hình. Đưa kịch bản và hình, app tự chọn cảnh theo từng câu, chạy số liệu, tô tuyến đường ngay trên ảnh flycam.; Tạo phong cách riêng bằng AI Agent: nối Claude Code, Codex hoặc Antigravity bằng một nút. Nhắn trong app hoặc bên agent đều được, hai bên làm chung một dự án.; Nạp phong cách từ skill của bạn, lưu vào đúng loại video để lần sau dùng lại. Loại nào app chưa có thì tự đặt tên.; Màn hình đầu mới: mỗi dạng video có clip xem trước.; Studio thêm 8 mẫu chữ mới. Tuyến đường, số liệu và thẻ ảnh của Phóng Sự đều là lớp riêng, kéo từng điểm trên đường để chỉnh.; Bản đồ lọc mốc ảnh không khớp và cảnh báo khi diện tích AI ước tính lệch trên 10% so với hồ sơ. Studio căn nhãn trong ranh và nhận diện mã phân khu khi nhiều khu cùng xuất hiện.",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.3.0/editor-lo-cap-nhat.zip",
+ "ban": "3.3.1",
+ "ghi_chu": "Skill nạp vào dựng ra đúng video của skill: skill có bộ dựng riêng được giữ nguyên bản, agent của bạn dựng bằng chính skill đó rồi đưa video về app. App hỏi bạn trước khi chạy. Skill đã nạp từ bản 3.3.0 cần nạp lại; Màn trò chuyện với agent mới: thả cả thư mục vào, agent đọc xong tự nhắn cách dựng trước. Đang dựng vẫn nhắn thêm được; Dựng video ngay trong Phong cách của tôi. Khung nhắn chỉ hiện khi đã kết nối agent và có tư liệu; Ô nhắn AI trong Studio gõ và xóa bình thường; App đọc hết kịch bản bạn dán hay tải lên, tách riêng lời đọc, phân cảnh và ghi chú, làm theo phân cảnh ở mọi loại video; AI chưa nhận ra gói skill thì gói vẫn được giữ để bạn tự quyết; AI trên máy yếu chạy lâu không còn bị dừng sau 12 phút; Motion chưa chọn phong cách thì báo ngay từ đầu. ElevenLabs báo đúng lý do khi key bị thiếu ký tự; Gemini bản cũ trên máy được cập nhật trước khi đăng nhập",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.3.1/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "3.3.1",
+   "ngay": "28/12/2026",
+   "thay_doi": [
+    "Skill nạp vào dựng ra đúng video của skill: skill có bộ dựng riêng được giữ nguyên bản, agent của bạn dựng bằng chính skill đó rồi đưa video về app. App hỏi bạn trước khi chạy. Skill đã nạp từ bản 3.3.0 cần nạp lại",
+    "Màn trò chuyện với agent mới: thả cả thư mục vào, agent đọc xong tự nhắn cách dựng trước. Đang dựng vẫn nhắn thêm được",
+    "Dựng video ngay trong Phong cách của tôi. Khung nhắn chỉ hiện khi đã kết nối agent và có tư liệu",
+    "Ô nhắn AI trong Studio gõ và xóa bình thường",
+    "App đọc hết kịch bản bạn dán hay tải lên, tách riêng lời đọc, phân cảnh và ghi chú, làm theo phân cảnh ở mọi loại video",
+    "AI chưa nhận ra gói skill thì gói vẫn được giữ để bạn tự quyết",
+    "AI trên máy yếu chạy lâu không còn bị dừng sau 12 phút",
+    "Motion chưa chọn phong cách thì báo ngay từ đầu. ElevenLabs báo đúng lý do khi key bị thiếu ký tự",
+    "Gemini bản cũ trên máy được cập nhật trước khi đăng nhập"
+   ]
+  },
   {
    "ban": "3.3.0",
    "ngay": "28/12/2026",
@@ -405,20 +420,7 @@
     "Video bản đồ: thêm dấu hỏi 3D lớn, hàng bóng người cổ đông, đóng dấu từng năm",
     "Phụ đề lấy đúng chữ trong kịch bản, khớp giờ giọng đọc; máy ít RAM vẫn khớp được lời"
    ]
-  },
-  {
-   "ban": "1.9.0",
-   "ngay": "15/12/2026",
-   "thay_doi": [
-    "Đường neon sáng và Sáng toà nhà bám sát vật hơn, viền ôm theo cả người đang cử động và đi theo Zoom nhấn",
-    "Thẻ chú thích có ảnh và Ghim vàng 3D dùng được lại với mọi kiểu vẽ",
-    "Motion graphic (trước là mục Mẫu): 73 mẫu cảnh động làm sẵn gồm chữ, bảng số liệu, biểu đồ, hình minh hoạ, tài chính; 5 kiểu nền, chuyển động mượt hơn",
-    "Chưa có ảnh, video minh hoạ cho video người nói: app chỉ cách chèn Motion graphic thay thế",
-    "Mới: ảnh 3D chuyển động kiểu sổ hồng, tự thêm chữ, đổi font, cỡ, màu, khung, góc xoay và nền",
-    "Sửa lỗi dự án có nhiều hiệu ứng bám theo không tự lưu được",
-    "Sửa lỗi xuất video hỏng ở bước dựng tiếng khi máy ít RAM"
-   ]
   }
  ],
- "sha256": "a6d2b463124acabbc67114970e3c6318c6b3375c81140646d9495dd1d07a6a83"
+ "sha256": "251fe46e9f3de13df2e71e292d354774c1a1e2e732d40278df9a2f1e5a42c2be"
 }
