@@ -1,8 +1,21 @@
 {
- "ban": "3.3.1",
- "ghi_chu": "Skill nạp vào dựng ra đúng video của skill: skill có bộ dựng riêng được giữ nguyên bản, agent của bạn dựng bằng chính skill đó rồi đưa video về app. App hỏi bạn trước khi chạy. Skill đã nạp từ bản 3.3.0 cần nạp lại; Màn trò chuyện với agent mới: thả cả thư mục vào, agent đọc xong tự nhắn cách dựng trước. Đang dựng vẫn nhắn thêm được; Dựng video ngay trong Phong cách của tôi. Khung nhắn chỉ hiện khi đã kết nối agent và có tư liệu; Ô nhắn AI trong Studio gõ và xóa bình thường; App đọc hết kịch bản bạn dán hay tải lên, tách riêng lời đọc, phân cảnh và ghi chú, làm theo phân cảnh ở mọi loại video; AI chưa nhận ra gói skill thì gói vẫn được giữ để bạn tự quyết; AI trên máy yếu chạy lâu không còn bị dừng sau 12 phút; Motion chưa chọn phong cách thì báo ngay từ đầu. ElevenLabs báo đúng lý do khi key bị thiếu ký tự; Gemini bản cũ trên máy được cập nhật trước khi đăng nhập",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.3.1/editor-lo-cap-nhat.zip",
+ "ban": "3.3.2",
+ "ghi_chu": "Dựng bằng skill với Antigravity không còn đứng im giữa chừng: app tự gọi agent làm tiếp phần dở; Agent dựng xong là video vào app ngay. Bấm Dừng dựng khi video đã xong thì app vẫn nhận video; Mở lại dự án cũ, app tự đưa vào video agent đã dựng xong mà bản trước chưa nhận; Thẻ tiến độ khi agent dựng hiện phần trăm, đang làm phần nào, đã xong mấy cảnh và cập nhật lúc nào; Mục Chữ trong Studio: chọn nhóm bằng danh sách thả xuống, mẫu chữ hiện rõ hơn trên màn hình laptop nhỏ, thanh cuộn luôn hiện và dễ kéo; Nạp skill xong có Trợ Lý Lẹ 3D trò chuyện với bạn thay cho video mẫu của app. Skill dựng xong video thì hiện video thật của skill đó; Trợ Lý Lẹ không còn hỏi \"ngồi lâu\" khi app đang dựng video, lời nói không che nút Gửi",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.3.2/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "3.3.2",
+   "ngay": "28/12/2026",
+   "thay_doi": [
+    "Dựng bằng skill với Antigravity không còn đứng im giữa chừng: app tự gọi agent làm tiếp phần dở",
+    "Agent dựng xong là video vào app ngay. Bấm Dừng dựng khi video đã xong thì app vẫn nhận video",
+    "Mở lại dự án cũ, app tự đưa vào video agent đã dựng xong mà bản trước chưa nhận",
+    "Thẻ tiến độ khi agent dựng hiện phần trăm, đang làm phần nào, đã xong mấy cảnh và cập nhật lúc nào",
+    "Mục Chữ trong Studio: chọn nhóm bằng danh sách thả xuống, mẫu chữ hiện rõ hơn trên màn hình laptop nhỏ, thanh cuộn luôn hiện và dễ kéo",
+    "Nạp skill xong có Trợ Lý Lẹ 3D trò chuyện với bạn thay cho video mẫu của app. Skill dựng xong video thì hiện video thật của skill đó",
+    "Trợ Lý Lẹ không còn hỏi \"ngồi lâu\" khi app đang dựng video, lời nói không che nút Gửi"
+   ]
+  },
   {
    "ban": "3.3.1",
    "ngay": "28/12/2026",
@@ -399,28 +412,7 @@
     "Khung chữ trên bản đồ nhỏ gọn hơn",
     "Xuất video nhanh hơn, sửa nút Mở thư mục"
    ]
-  },
-  {
-   "ban": "2.0.0",
-   "ngay": "15/12/2026",
-   "thay_doi": [
-    "BẢN LỚN 2.0: video bản đồ bất động sản làm lại từ đầu, thêm Motion graphic từ kịch bản",
-    "Khung chữ trên bản đồ: màu dịu, sang hơn, vẫn nổi 3D. Trong Studio chỉnh được kiểu khung, màu nền, viền, chữ, từ khoá, độ nổi 3D, bo góc, có nút xem thử",
-    "Motion graphic: dán kịch bản của đoạn, AI tự chia cảnh, chọn mẫu và điền chữ",
-    "Motion graphic: chỉnh được cỡ chữ, font, màu từng dòng, màu chủ đạo, nền, vị trí, tốc độ; chọn lại clip đã chèn để sửa",
-    "Video bản đồ: bỏ chia phong cách, chỉ chọn 1 trong 6 loại bản đồ vệ tinh có video xem trước; mọi hiệu ứng dùng được trên mọi loại",
-    "Video bản đồ: app tự lên mạng tìm hiểu dự án (vị trí, quy mô, chủ đầu tư, bài báo) trước khi dựng, có ghi nguồn",
-    "Video bản đồ: app hỏi thông tin, tài liệu, hình ảnh còn thiếu, có từ khoá và nút Tự tìm giùm",
-    "Bản đồ vệ tinh ngay trong app để khoanh, kéo lại ranh khu đất trước khi dựng",
-    "Video bản đồ: hơn 60 hiệu ứng, 6 kiểu khung chữ mới, sửa lỗi chữ đè nhau",
-    "Dựng video bản đồ nhanh hơn nhiều nhờ dùng card đồ hoạ (máy thử nhanh khoảng 4 lần)",
-    "Vẽ yêu cầu trong Studio: kéo và chỉnh cỡ chữ riêng, không kéo cả cụm",
-    "Video bản đồ: thêm lựa chọn Không cần giọng, chỉ hình, chữ và nhạc",
-    "Video bản đồ: làm đúng bảng cảnh có sẵn trong tài liệu của bạn (từng cảnh, đúng chữ trên màn hình)",
-    "Video bản đồ: thêm dấu hỏi 3D lớn, hàng bóng người cổ đông, đóng dấu từng năm",
-    "Phụ đề lấy đúng chữ trong kịch bản, khớp giờ giọng đọc; máy ít RAM vẫn khớp được lời"
-   ]
   }
  ],
- "sha256": "251fe46e9f3de13df2e71e292d354774c1a1e2e732d40278df9a2f1e5a42c2be"
+ "sha256": "f424bf1584efc3d7bb9116d2d1a24606121f12acbdd1b8dc7cfb73637ccc20a0"
 }
