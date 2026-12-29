@@ -1,8 +1,26 @@
 {
- "ban": "3.3.4",
- "ghi_chu": "Thêm phong cách ĐƠN GIẢN cho video Người nói và Phóng sự, với 8 kiểu khung thông tin.; Tách chữ, phụ đề và khung thành các lớp để chỉnh riêng trong Studio.; Chọn màu chữ trực quan hoặc nhập mã HEX, RGB.",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.3.4/editor-lo-cap-nhat.zip",
+ "ban": "3.4.0",
+ "ghi_chu": "Phong cách mới 3D CAO CẤP, đứng đầu danh sách: chữ 3D và phát sáng xếp thẳng cột gọn gàng, trình bày xoay vòng (chữ lớn, khung ngắm, biểu đồ so sánh, tuyến đường, danh sách, tờ lịch, icon động), thẻ ảnh 3D và chuyển cảnh ánh sáng. Dùng cho Người nói và Phóng sự, có video Xem mẫu cho từng dạng; Kho nhạc nền có thêm bài mới: Bứt Phá; Phong cách ĐƠN GIẢN có ảnh bìa và video Xem mẫu, đổi theo dạng video Người nói hoặc Phóng sự; ĐƠN GIẢN nhiều hiệu ứng hơn: chuyển cảnh và chuyển động máy tự chọn theo câu nói, 4 cách vào của khung chữ, số chạy, biểu tượng vẽ nét, tiếng khớp từng khung; đổi được trong Studio; ĐƠN GIẢN thêm 18 khung mới: trước và nay, mốc thời gian, danh sách, lưới biểu tượng, thẻ giá, trích dẫn, vị trí, các bước, tiến độ, 4 khung chữ và 5 loại biểu đồ, hơn 40 biểu tượng và hình. App tự chọn theo ý câu nói, chỉ dùng số có trong kịch bản; đổi được trong Studio, mục Chữ, nhóm Khung, thẻ; ĐƠN GIẢN: phụ đề không cắt đôi tên riêng và từ ghép, thẻ số giữ đúng \"hơn, khoảng, từ...đến\", Phóng sự có phụ đề; Đóng bảng Xem mẫu là tiếng dừng ngay, nút Đóng luôn thấy; Studio: khung chọn ôm đúng bảng số liệu; xuất MP4 trên máy chậm không còn hỏng lần đầu; Studio, mục Chữ: thêm 100 mẫu Text Preset Vip có hình minh hoạ chuyển động (tàu metro, chồng xu, chìa khoá, pháo hoa...), sửa được chữ, màu và từng dòng; Combo 3D và Phát sáng có thêm 62 mẫu kèm hình minh hoạ; Từ khoá, Phát sáng, Kính gom chung vào Combo 3D; Tiếng hiệu ứng mới cho mẫu chữ, đa dạng hơn; Bấm thêm mẫu chữ là thấy ngay trên khung xem, khung chọn ôm đúng chữ",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.4.0/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "3.4.0",
+   "ngay": "29/12/2026",
+   "thay_doi": [
+    "Phong cách mới 3D CAO CẤP, đứng đầu danh sách: chữ 3D và phát sáng xếp thẳng cột gọn gàng, trình bày xoay vòng (chữ lớn, khung ngắm, biểu đồ so sánh, tuyến đường, danh sách, tờ lịch, icon động), thẻ ảnh 3D và chuyển cảnh ánh sáng. Dùng cho Người nói và Phóng sự, có video Xem mẫu cho từng dạng",
+    "Kho nhạc nền có thêm bài mới: Bứt Phá",
+    "Phong cách ĐƠN GIẢN có ảnh bìa và video Xem mẫu, đổi theo dạng video Người nói hoặc Phóng sự",
+    "ĐƠN GIẢN nhiều hiệu ứng hơn: chuyển cảnh và chuyển động máy tự chọn theo câu nói, 4 cách vào của khung chữ, số chạy, biểu tượng vẽ nét, tiếng khớp từng khung; đổi được trong Studio",
+    "ĐƠN GIẢN thêm 18 khung mới: trước và nay, mốc thời gian, danh sách, lưới biểu tượng, thẻ giá, trích dẫn, vị trí, các bước, tiến độ, 4 khung chữ và 5 loại biểu đồ, hơn 40 biểu tượng và hình. App tự chọn theo ý câu nói, chỉ dùng số có trong kịch bản; đổi được trong Studio, mục Chữ, nhóm Khung, thẻ",
+    "ĐƠN GIẢN: phụ đề không cắt đôi tên riêng và từ ghép, thẻ số giữ đúng \"hơn, khoảng, từ...đến\", Phóng sự có phụ đề",
+    "Đóng bảng Xem mẫu là tiếng dừng ngay, nút Đóng luôn thấy",
+    "Studio: khung chọn ôm đúng bảng số liệu; xuất MP4 trên máy chậm không còn hỏng lần đầu",
+    "Studio, mục Chữ: thêm 100 mẫu Text Preset Vip có hình minh hoạ chuyển động (tàu metro, chồng xu, chìa khoá, pháo hoa...), sửa được chữ, màu và từng dòng",
+    "Combo 3D và Phát sáng có thêm 62 mẫu kèm hình minh hoạ; Từ khoá, Phát sáng, Kính gom chung vào Combo 3D",
+    "Tiếng hiệu ứng mới cho mẫu chữ, đa dạng hơn",
+    "Bấm thêm mẫu chữ là thấy ngay trên khung xem, khung chọn ôm đúng chữ"
+   ]
+  },
   {
    "ban": "3.3.4",
    "ngay": "28/12/2026",
@@ -398,15 +416,7 @@
     "Gói tải về được làm rối mã để bảo vệ bản quyền.",
     "App gửi thống kê ẩn danh 1 lần mỗi ngày (mã máy đã mã hoá, phiên bản) để đếm số người dùng."
    ]
-  },
-  {
-   "ban": "2.2.5",
-   "ngay": "20/12/2026",
-   "thay_doi": [
-    "Studio có thẻ 3D: xem ảnh 334 mẫu (công trình, tiền, vàng, pháp lý, con người...), tìm theo tên hoặc nhóm, bấm là thêm mô hình 3D vào video.",
-    "Bước Kế hoạch của video bản đồ có mục Hiệu ứng bản đồ: xem hình 116 hiệu ứng, bấm chọn cái muốn có, AI đưa vào câu hợp nhất khi dựng."
-   ]
   }
  ],
- "sha256": "9b00a7cc9ba01e3782d326724fc1ac17f33592519f9762df213407fa647cfa08"
+ "sha256": "da07c95a57991865cdb97bdb2207019eb68b802580a7c5d625e91f4a9c4a61b6"
 }
