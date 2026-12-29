@@ -1,8 +1,36 @@
 {
- "ban": "3.4.2",
- "ghi_chu": "Video bản đồ: bay tới đủ các địa điểm và đặt hình đúng câu theo kế hoạch bạn đã duyệt; Video bản đồ: ảnh, video và các địa điểm trong kế hoạch luôn lên hình, kể cả khi AI không trả lời; app báo rõ khi AI không trả lời; Motion Graphic: AI không trả lời thì app vẫn dùng ảnh và video của bạn; Mục Chữ trong Studio: mẫu Combo 3D có hình và Phát sáng có hình đứng đầu danh sách; Kết nối agent: thấy rõ app đang dùng agent nào, đổi bằng nút \"Dùng agent này\"; kết nối thêm agent thì app hỏi bạn muốn dùng cái nào; Nút Model AI hiện tên AI đang dùng, kể cả khi AI khác làm thay lúc hết lượt; AI đang chọn chưa đăng nhập thì app tự dùng AI khác đã đăng nhập; dừng giữa chừng thì báo đúng lý do",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.4.2/editor-lo-cap-nhat.zip",
+ "ban": "3.4.3",
+ "ghi_chu": "Video bản đồ: ảnh, video chưa có trong kế hoạch được xếp vào câu hợp, vẫn giữ cảnh bản đồ; hình nào chưa dùng thì hiện rõ kèm lý do và nút Chèn; Motion Graphic: video ngắn hơn cảnh không còn bị bỏ, app phát chậm lại cho vừa cảnh; Người nói + bản đồ: ảnh, video hợp lời được dùng cả ở câu đang là bản đồ, hình chưa dùng ghi đúng lý do; Ảnh có dòng ghi nguồn hay tiêu đề đè dùng được ở mọi dạng video; ở Bản đồ và Motion Graphic, hình có logo kênh khác chờ bạn bấm Chèn; Phong cách ĐƠN GIẢN: tên và số điện thoại hiện lại ở cuối video, cả Phóng sự và Người nói; Phong cách Bản Thảo: logo trắng có tấm nền tối nên nhìn rõ; lật trang nào cũng có sẵn hình hoặc chữ trên trang mới; Phong cách 3D CAO CẤP: phụ đề chạy tới hết câu cuối, không còn tắt giữa chừng; Phụ đề ngắt câu theo ý, không còn tách đôi từ ghép, tên riêng hay con số; Video bản đồ: chữ trên thẻ câu hỏi sắc nét, không còn bị nhoè; Kế hoạch hiện đúng lời đã sửa chính tả; Motion Graphic hiện ngay hình bạn vừa chèn; Kế hoạch ghi đúng tình trạng cảnh chưa có hình; Khung Phối cảnh 3D dự án ở bước Kế hoạch mở lại được; Dự án bản đồ làm bằng bản cũ: bấm Đổi kế hoạch để làm lại kế hoạch trước khi dựng lại, app sẽ xếp đủ ảnh, video của bạn; Gemini báo bận hoặc trả lời đứt giữa chừng: app tự hỏi lại và đổi model Gemini khác cùng khoá; hết lượt trong ngày thì báo đúng là hết lượt; Video bản đồ có tuyến metro: hết đốm đen nháy khi máy quay chuyển cảnh, video mẫu vệ tinh cũng dựng lại; Video bản đồ bay theo metro rồi sang đường: máy quay lượn liền mạch, không còn xoay phụt hay lớp sương bật tắt đột ngột; Chữ vàng in hoa hiện đủ dấu tiếng Việt (ĐẾN, ĐỒNG), không còn bị cụt dấu; Ảnh bạn chèn không còn thay mất cảnh toà nhà 3D; Thiếu tệp lúc dựng thì app nêu đúng tên tệp; mở Studio rồi quay lại không còn báo nhầm đã xuất MP4; Dựng với phong cách vừa nạp từ skill hay học từ video mẫu: không còn báo nhầm \"Không có AI này\"; Studio: lọc tiếng ồn chạy quá lâu thì app tự chuyển bộ lọc dự phòng và báo rõ, không đứng ở 12% nữa; Bản đồ: khi app đổi sang hình khác cho khớp lời đọc, dòng chữ của hình cũ không còn nằm lại trên hình mới",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.4.3/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "3.4.3",
+   "ngay": "29/12/2026",
+   "thay_doi": [
+    "Video bản đồ: ảnh, video chưa có trong kế hoạch được xếp vào câu hợp, vẫn giữ cảnh bản đồ; hình nào chưa dùng thì hiện rõ kèm lý do và nút Chèn",
+    "Motion Graphic: video ngắn hơn cảnh không còn bị bỏ, app phát chậm lại cho vừa cảnh",
+    "Người nói + bản đồ: ảnh, video hợp lời được dùng cả ở câu đang là bản đồ, hình chưa dùng ghi đúng lý do",
+    "Ảnh có dòng ghi nguồn hay tiêu đề đè dùng được ở mọi dạng video; ở Bản đồ và Motion Graphic, hình có logo kênh khác chờ bạn bấm Chèn",
+    "Phong cách ĐƠN GIẢN: tên và số điện thoại hiện lại ở cuối video, cả Phóng sự và Người nói",
+    "Phong cách Bản Thảo: logo trắng có tấm nền tối nên nhìn rõ; lật trang nào cũng có sẵn hình hoặc chữ trên trang mới",
+    "Phong cách 3D CAO CẤP: phụ đề chạy tới hết câu cuối, không còn tắt giữa chừng",
+    "Phụ đề ngắt câu theo ý, không còn tách đôi từ ghép, tên riêng hay con số",
+    "Video bản đồ: chữ trên thẻ câu hỏi sắc nét, không còn bị nhoè",
+    "Kế hoạch hiện đúng lời đã sửa chính tả; Motion Graphic hiện ngay hình bạn vừa chèn",
+    "Kế hoạch ghi đúng tình trạng cảnh chưa có hình",
+    "Khung Phối cảnh 3D dự án ở bước Kế hoạch mở lại được",
+    "Dự án bản đồ làm bằng bản cũ: bấm Đổi kế hoạch để làm lại kế hoạch trước khi dựng lại, app sẽ xếp đủ ảnh, video của bạn",
+    "Gemini báo bận hoặc trả lời đứt giữa chừng: app tự hỏi lại và đổi model Gemini khác cùng khoá; hết lượt trong ngày thì báo đúng là hết lượt",
+    "Video bản đồ có tuyến metro: hết đốm đen nháy khi máy quay chuyển cảnh, video mẫu vệ tinh cũng dựng lại",
+    "Video bản đồ bay theo metro rồi sang đường: máy quay lượn liền mạch, không còn xoay phụt hay lớp sương bật tắt đột ngột",
+    "Chữ vàng in hoa hiện đủ dấu tiếng Việt (ĐẾN, ĐỒNG), không còn bị cụt dấu",
+    "Ảnh bạn chèn không còn thay mất cảnh toà nhà 3D",
+    "Thiếu tệp lúc dựng thì app nêu đúng tên tệp; mở Studio rồi quay lại không còn báo nhầm đã xuất MP4",
+    "Dựng với phong cách vừa nạp từ skill hay học từ video mẫu: không còn báo nhầm \"Không có AI này\"",
+    "Studio: lọc tiếng ồn chạy quá lâu thì app tự chuyển bộ lọc dự phòng và báo rõ, không đứng ở 12% nữa",
+    "Bản đồ: khi app đổi sang hình khác cho khớp lời đọc, dòng chữ của hình cũ không còn nằm lại trên hình mới"
+   ]
+  },
   {
    "ban": "3.4.2",
    "ngay": "29/12/2026",
@@ -405,17 +433,7 @@
     "Sửa logo Studio bị vỡ ảnh, đổi nốt chữ Editor Lỏ còn sót thành Dựng Đi.",
     "Sửa lỗi thống kê số người dùng không gửi được."
    ]
-  },
-  {
-   "ban": "2.4.1",
-   "ngay": "22/12/2026",
-   "thay_doi": [
-    "Trang đầu có thẻ mã QR nhóm Zalo Hỗ Trợ App Dựng Đi luôn hiện sẵn, và nút Cộng đồng trên thanh đầu: quét vào nhóm để được hỗ trợ nhanh và gửi feedback.",
-    "Trợ Lý Lẹ hay hỏi thăm bạn hơn và nhắc góp ý cho app.",
-    "Khung Góp ý cũng có mã QR nhóm Zalo, đổi nốt chữ Editor Lỏ còn sót.",
-    "Logo Dựng Đi! có vệt sáng lướt và lấp lánh; Trợ Lý Lẹ có quầng vàng, nhún thở, bật nảy khi đổi mặt và sao lấp lánh."
-   ]
   }
  ],
- "sha256": "21b429a93d7d8d06d895482b14c39c7600d54a128a2e73f70ad32943f30d3e32"
+ "sha256": "9f2f410cce17b2b80fb8ccac7b4452f1b0ad16e69b4b8fc354e7db4a7d92d9f9"
 }
