@@ -23,7 +23,7 @@ jobs:
           sudo mkdir -p /usr/local/bin; printf '#!/bin/bash\nexit 0\n' | sudo tee /usr/local/bin/ollama >/dev/null; sudo chmod +x /usr/local/bin/ollama
           mkdir -p "$RUNNER_TEMP/dmg"
           # bản mới: lấy file vừa đóng từ lượt đóng Mac (bản nháp chỉ có dmg khi đủ hai chip)
-          if [ "$B" = "$TAG" ]; then gh run download 52472646031 --repo "$R" -n "$D-macos-26" -D "$RUNNER_TEMP/dmg"; else gh release download "$B" --repo "$R" -p "$D" -D "$RUNNER_TEMP/dmg"; fi
+          if [ "$B" = "$TAG" ]; then gh run download 52508317935 --repo "$R" -n "$D" -D "$RUNNER_TEMP/dmg"; else gh release download "$B" --repo "$R" -p "$D" -D "$RUNNER_TEMP/dmg"; fi
           mkdir -p "$RUNNER_TEMP/cn/sau"; gh release download "$TAG" --repo "$R" -p editor-lo-cap-nhat.zip -O "$RUNNER_TEMP/cn/goi.zip"; unzip -q -o "$RUNNER_TEMP/cn/goi.zip" -d "$RUNNER_TEMP/cn/sau"
           sudo rm -rf /Library/Frameworks/Python.framework /usr/local/bin/python3* /opt/homebrew/bin/python3* /usr/local/bin/node /opt/homebrew/bin/node
           export HOME=/Users/Shared/khach-thu; mkdir -p "$HOME/.editor-lo"; echo "HOME=$HOME" >> "$GITHUB_ENV"; echo "{\"bao\":\"$(date -u +%F)\"}" > "$HOME/.editor-lo/ban-quyen.json"
@@ -53,6 +53,9 @@ jobs:
       - { name: "Bản đồ  (AI không trả lời lúc dựng)", if: "!cancelled() && steps.mo.outcome == 'success' && matrix.kieu == 'cap-nhat'", shell: bash, env: { AI_HONG: "1" }, run: node kiem-mac/ra.mjs video "Bản đồ"  }
       - { name: "Motion tieu-diem", if: "!cancelled() && steps.mo.outcome == 'success' && matrix.kieu == 'cap-nhat'", shell: bash, env: { AI_HONG: "" }, run: node kiem-mac/ra.mjs video "Motion" tieu-diem }
       - { name: Tệp trang app, if: "!cancelled() && steps.mo.outcome == 'success'", run: node kiem-mac/ra.mjs tep-trang }
+      - { name: Chữ vàng đủ dấu, if: "!cancelled() && steps.mo.outcome == 'success'", run: node kiem-mac/ra.mjs dau }
+      - { name: Metro rồi sang đường, if: "!cancelled() && steps.mo.outcome == 'success'", run: node kiem-mac/ra.mjs metro }
+      - { name: Nạp skill và học từ video mẫu, if: "!cancelled() && steps.mo.outcome == 'success'", run: node kiem-mac/ra.mjs phong-cach }
       - { name: Studio, if: "!cancelled() && steps.mo.outcome == 'success'", run: node kiem-mac/ra.mjs studio }
       - name: Cổng kiểm mọi phong cách
         if: "!cancelled() && steps.mo.outcome == 'success' && matrix.kieu == 'cai-moi'"
@@ -62,3 +65,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "${{ matrix.may }}-${{ matrix.kieu }}", path: ra, retention-days: 3, if-no-files-found: ignore }
+# lượt 29/12 18:32:14
