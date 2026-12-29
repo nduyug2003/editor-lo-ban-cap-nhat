@@ -102,4 +102,4 @@ jobs:
         with: { pattern: "Dung-Di-Mac-*.dmg", path: dmg, merge-multiple: true }
       - name: Hai chip đóng xong, gắn .dmg vào bản phát hành
         run: ls -la dmg; gh release upload "$TAG" dmg/Dung-Di-Mac-ChipApple.dmg dmg/Dung-Di-Mac-Intel.dmg --repo "$R" --clobber
-# lượt 29/12 17:53:40
+# lượt 29/12 18:12:34
