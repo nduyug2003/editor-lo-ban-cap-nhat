@@ -1,8 +1,16 @@
 {
- "ban": "3.4.0",
- "ghi_chu": "Phong cách mới 3D CAO CẤP, đứng đầu danh sách: chữ 3D và phát sáng xếp thẳng cột gọn gàng, trình bày xoay vòng (chữ lớn, khung ngắm, biểu đồ so sánh, tuyến đường, danh sách, tờ lịch, icon động), thẻ ảnh 3D và chuyển cảnh ánh sáng. Dùng cho Người nói và Phóng sự, có video Xem mẫu cho từng dạng; Kho nhạc nền có thêm bài mới: Bứt Phá; Phong cách ĐƠN GIẢN có ảnh bìa và video Xem mẫu, đổi theo dạng video Người nói hoặc Phóng sự; ĐƠN GIẢN nhiều hiệu ứng hơn: chuyển cảnh và chuyển động máy tự chọn theo câu nói, 4 cách vào của khung chữ, số chạy, biểu tượng vẽ nét, tiếng khớp từng khung; đổi được trong Studio; ĐƠN GIẢN thêm 18 khung mới: trước và nay, mốc thời gian, danh sách, lưới biểu tượng, thẻ giá, trích dẫn, vị trí, các bước, tiến độ, 4 khung chữ và 5 loại biểu đồ, hơn 40 biểu tượng và hình. App tự chọn theo ý câu nói, chỉ dùng số có trong kịch bản; đổi được trong Studio, mục Chữ, nhóm Khung, thẻ; ĐƠN GIẢN: phụ đề không cắt đôi tên riêng và từ ghép, thẻ số giữ đúng \"hơn, khoảng, từ...đến\", Phóng sự có phụ đề; Đóng bảng Xem mẫu là tiếng dừng ngay, nút Đóng luôn thấy; Studio: khung chọn ôm đúng bảng số liệu; xuất MP4 trên máy chậm không còn hỏng lần đầu; Studio, mục Chữ: thêm 100 mẫu Text Preset Vip có hình minh hoạ chuyển động (tàu metro, chồng xu, chìa khoá, pháo hoa...), sửa được chữ, màu và từng dòng; Combo 3D và Phát sáng có thêm 62 mẫu kèm hình minh hoạ; Từ khoá, Phát sáng, Kính gom chung vào Combo 3D; Tiếng hiệu ứng mới cho mẫu chữ, đa dạng hơn; Bấm thêm mẫu chữ là thấy ngay trên khung xem, khung chọn ôm đúng chữ",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.4.0/editor-lo-cap-nhat.zip",
+ "ban": "3.4.1",
+ "ghi_chu": "Giọng ElevenLabs không đọc được thì app nói rõ lý do và cách sửa: gói miễn phí không dùng được giọng đó, hết ký tự, hay key chưa bật quyền Text to Speech; Chữ nhiều dòng trong Studio chỉnh được font và màu riêng từng dòng: chọn Dòng 1, Dòng 2... ngay trên ô font và ô màu, chọn Cả cụm để đổi hết như cũ",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.4.1/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "3.4.1",
+   "ngay": "29/12/2026",
+   "thay_doi": [
+    "Giọng ElevenLabs không đọc được thì app nói rõ lý do và cách sửa: gói miễn phí không dùng được giọng đó, hết ký tự, hay key chưa bật quyền Text to Speech",
+    "Chữ nhiều dòng trong Studio chỉnh được font và màu riêng từng dòng: chọn Dòng 1, Dòng 2... ngay trên ô font và ô màu, chọn Cả cụm để đổi hết như cũ"
+   ]
+  },
   {
    "ban": "3.4.0",
    "ngay": "29/12/2026",
@@ -403,20 +411,7 @@
     "Trợ lý góc phải giờ là Trợ Lý Lẹ, chữ Đ biết đi với 13 biểu cảm: kéo đi thì đổi mặt liên tục, chọc nhiều thì giận dỗi, khóc, xỉu, bỏ lâu thì ngủ gật.",
     "Thanh đầu có logo Dựng Đi! và dòng Lười edit? Để Dựng Đi lo!"
    ]
-  },
-  {
-   "ban": "2.3.0",
-   "ngay": "21/12/2026",
-   "thay_doi": [
-    "Nút Đăng nhập đổi tên thành Model AI, có thêm thẻ Khoá API: dán khoá DeepSeek, Gemini API, OpenRouter, OpenAI, Claude API hoặc Qwen để dùng AI trả theo lượt, chọn được model, xem số token đã dùng trong tháng.",
-    "Dùng ChatGPT tốn ít token hơn khoảng một nửa: app gọi gọn, việc nhẹ (xem ảnh, phân loại) dùng model nhanh.",
-    "Bước Kế hoạch có thêm thẻ Mô hình 3D (273 mẫu tiền, vàng, pháp lý, con người...) cạnh Hiệu ứng: bấm chọn, AI đặt vào câu hợp nhất.",
-    "Video bản đồ thoáng hơn: mỗi lúc chỉ 1 khung lớn (bảng, ảnh, câu hỏi hoặc vật 3D), mỗi cảnh tối đa 1 vật 3D, không còn chồng lên nhau.",
-    "Video bản đồ dùng nhiều loại hiệu ứng xen kẽ hơn để nhịp không chán, và không còn lấy ảnh giấy tờ, trang văn bản làm hình minh hoạ.",
-    "Gói tải về được làm rối mã để bảo vệ bản quyền.",
-    "App gửi thống kê ẩn danh 1 lần mỗi ngày (mã máy đã mã hoá, phiên bản) để đếm số người dùng."
-   ]
   }
  ],
- "sha256": "da07c95a57991865cdb97bdb2207019eb68b802580a7c5d625e91f4a9c4a61b6"
+ "sha256": "1eff599c254acd30cd77a96ae84890852885c403b6b49683aa1f3ed8664948cf"
 }
