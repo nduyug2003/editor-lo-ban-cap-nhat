@@ -1,0 +1,11 @@
+name: Soi WebGL Mac Intel
+on: { push: { branches: [thu-343], paths: [.github/workflows/soi-gl.yml] } }
+permissions: { contents: read }
+jobs:
+  soi:
+    runs-on: macos-15-intel
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node kiem-mac/soi-gl.mjs
+# lượt 29/12 20:04:03

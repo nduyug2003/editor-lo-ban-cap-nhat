@@ -1,0 +1,8 @@
+// máy Intel thuê vẽ WebGL bằng gì: thử từng cách của Chrome, in tên máy vẽ và lỗi khi mở WebGL
+import { spawnSync } from "node:child_process"; import fs from "node:fs";
+fs.writeFileSync("gl.html", `<canvas id=a></canvas><canvas id=b></canvas><pre id=o></pre><script>const L=[];for(const i of ["a","b"]){const c=document.getElementById(i);c.addEventListener("webglcontextcreationerror",e=>L.push(i+" LOI "+e.statusMessage));for(const o of [{antialias:true,alpha:true,preserveDrawingBuffer:true},{failIfMajorPerformanceCaveat:true}]){const g=c.getContext("webgl2",o);if(!g){L.push(i+" khong mo duoc webgl2");continue}const x=g.getExtension("WEBGL_debug_renderer_info");L.push(i+" "+g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER)+" tex="+g.getParameter(g.MAX_TEXTURE_SIZE))}}document.getElementById("o").textContent=L.join("\n")</script>`);
+const C = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+for (const t of [["--use-angle=metal"], ["--use-gl=angle"], ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"], ["--use-gl=egl"], []]) {
+  const r = spawnSync(C, ["--headless=new", "--no-first-run", "--ignore-gpu-blocklist", "--user-data-dir=" + process.cwd() + "/h" + Math.random(), ...t, "--virtual-time-budget=4000", "--dump-dom", "file://" + process.cwd() + "/gl.html"], { encoding: "utf8", timeout: 60000 });
+  console.log("==", t.join(" ") || "mặc định", "\n", /<pre id="?o"?>([\s\S]*?)<\/pre>/.exec(r.stdout || "")?.[1] ?? "không có kết quả " + (r.stderr || "").slice(-300)); }
+console.log(spawnSync("system_profiler", ["SPDisplaysDataType"], { encoding: "utf8" }).stdout);
