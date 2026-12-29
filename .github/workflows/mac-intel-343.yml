@@ -1,0 +1,61 @@
+name: Mac Intel 3.4.3
+on: { push: { branches: [thu-343], paths: [.github/workflows/mac-intel-343.yml] } }
+permissions: { contents: write, actions: read }   # đọc được bản nháp
+env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v3.4.3, BAN_CU: v3.4.2 }
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        may: [macos-15-intel]
+        kieu: [cai-moi, cap-nhat]
+    runs-on: ${{ matrix.may }}
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo '0.0.0.0 dung-di-quan-ly.dungdi.workers.dev' | sudo tee -a /etc/hosts   # máy thử không báo về trang quản lý thật
+      - name: Cài từ .dmg, mở app
+        id: mo
+        run: |
+          D=Dung-Di-Mac-ChipApple.dmg; [ "$(uname -m)" = arm64 ] || D=Dung-Di-Mac-Intel.dmg
+          B=$TAG; [ "${{ matrix.kieu }}" = cap-nhat ] && B=$BAN_CU
+          # ollama giả để app chọn "AI trên máy"; phần trả lời do ra.mjs giả ở cổng 11434
+          sudo mkdir -p /usr/local/bin; printf '#!/bin/bash\nexit 0\n' | sudo tee /usr/local/bin/ollama >/dev/null; sudo chmod +x /usr/local/bin/ollama
+          mkdir -p "$RUNNER_TEMP/dmg"
+          # bản mới: lấy file vừa đóng từ lượt đóng Mac (bản nháp chỉ có dmg khi đủ hai chip)
+          if [ "$B" = "$TAG" ]; then gh run download 52466164470 --repo "$R" -n "$D" -D "$RUNNER_TEMP/dmg"; else gh release download "$B" --repo "$R" -p "$D" -D "$RUNNER_TEMP/dmg"; fi
+          mkdir -p "$RUNNER_TEMP/cn/sau"; gh release download "$TAG" --repo "$R" -p editor-lo-cap-nhat.zip -O "$RUNNER_TEMP/cn/goi.zip"; unzip -q -o "$RUNNER_TEMP/cn/goi.zip" -d "$RUNNER_TEMP/cn/sau"
+          sudo rm -rf /Library/Frameworks/Python.framework /usr/local/bin/python3* /opt/homebrew/bin/python3* /usr/local/bin/node /opt/homebrew/bin/node
+          export HOME=/Users/Shared/khach-thu; mkdir -p "$HOME/.editor-lo"; echo "HOME=$HOME" >> "$GITHUB_ENV"; echo "{\"bao\":\"$(date -u +%F)\"}" > "$HOME/.editor-lo/ban-quyen.json"
+          V=$(hdiutil attach -nobrowse "$RUNNER_TEMP/dmg/$D" | grep -o '/Volumes/.*' | head -1); cp -R "$V/Dựng Đi.app" /Applications/; hdiutil detach "$V" >/dev/null || true
+          codesign --verify --deep "/Applications/Dựng Đi.app"
+          nohup "/Applications/Dựng Đi.app/Contents/MacOS/EditorLo" > "$RUNNER_TEMP/app.txt" 2>&1 &
+          for i in $(seq 240); do curl -fs http://localhost:5180/ >/dev/null && break; sleep 1; done; curl -fs http://localhost:5180/api/phien-ban | tee /dev/stderr | grep -q "${B#v}"
+          for d in node/bin python/bin ffmpeg; do echo "$HOME/EditorLo/_runtime/$d" >> "$GITHUB_PATH"; done
+      - name: Bấm Cập nhật từ 3.4.2 lên 3.4.3
+        if: matrix.kieu == 'cap-nhat'
+        run: |
+          # cap-nhat.sh dựng khách mới ở thư mục riêng từ gói 3.4.2, mượn môi trường vừa cài
+          N="$RUNNER_TEMP/nha-cn"; mkdir -p "$N/EditorLo"; ditto "$HOME/EditorLo" "$N/EditorLo"
+          BO_CAI=1 bash kiem-mac/cap-nhat.sh "$N" "$BAN_CU"
+          echo "HOME=$N" >> "$GITHUB_ENV"; for d in node/bin python/bin ffmpeg; do echo "$N/EditorLo/_runtime/$d" >> "$GITHUB_PATH"; done
+      - name: Tư liệu thử
+        run: bash kiem-mac/tu-lieu.sh
+      - { name: "Bản đồ ", if: "!cancelled() && steps.mo.outcome == 'success' && matrix.kieu == 'cai-moi'", shell: bash, env: { AI_HONG: "" }, run: node kiem-mac/ra.mjs video "Bản đồ"  }
+      - { name: "Motion ban-thao", if: "!cancelled() && steps.mo.outcome == 'success' && matrix.kieu == 'cai-moi'", shell: bash, env: { AI_HONG: "" }, run: node kiem-mac/ra.mjs video "Motion" ban-thao }
+      - { name: "Người nói + tư liệu chu-3d", if: "!cancelled() && steps.mo.outcome == 'success' && matrix.kieu == 'cai-moi'", shell: bash, env: { AI_HONG: "" }, run: node kiem-mac/ra.mjs video "Người nói + tư liệu" chu-3d }
+      - { name: "Người nói + bản đồ sub-hieu-ung", if: "!cancelled() && steps.mo.outcome == 'success' && matrix.kieu == 'cai-moi'", shell: bash, env: { AI_HONG: "" }, run: node kiem-mac/ra.mjs video "Người nói + bản đồ" sub-hieu-ung }
+      - { name: "Không người nói don-gian", if: "!cancelled() && steps.mo.outcome == 'success' && matrix.kieu == 'cap-nhat'", shell: bash, env: { AI_HONG: "" }, run: node kiem-mac/ra.mjs video "Không người nói" don-gian }
+      - { name: "Người nói + tư liệu don-gian", if: "!cancelled() && steps.mo.outcome == 'success' && matrix.kieu == 'cap-nhat'", shell: bash, env: { AI_HONG: "" }, run: node kiem-mac/ra.mjs video "Người nói + tư liệu" don-gian }
+      - { name: "Bản đồ  (AI không trả lời lúc dựng)", if: "!cancelled() && steps.mo.outcome == 'success' && matrix.kieu == 'cap-nhat'", shell: bash, env: { AI_HONG: "1" }, run: node kiem-mac/ra.mjs video "Bản đồ"  }
+      - { name: "Motion tieu-diem", if: "!cancelled() && steps.mo.outcome == 'success' && matrix.kieu == 'cap-nhat'", shell: bash, env: { AI_HONG: "" }, run: node kiem-mac/ra.mjs video "Motion" tieu-diem }
+      - { name: Tệp trang app, if: "!cancelled() && steps.mo.outcome == 'success'", run: node kiem-mac/ra.mjs tep-trang }
+      - { name: Studio, if: "!cancelled() && steps.mo.outcome == 'success'", run: node kiem-mac/ra.mjs studio }
+      - name: Cổng kiểm mọi phong cách
+        if: "!cancelled() && steps.mo.outcome == 'success' && matrix.kieu == 'cai-moi'"
+        run: node kiem-mac/cong-kiem.mjs "$HOME/EditorLo"
+      - if: always()
+        run: tail -60 "$RUNNER_TEMP/app.txt" "$HOME/EditorLo/_may/loi.txt" "$HOME/EditorLo/_may/studio.txt"; mkdir -p ra; cp "${TMPDIR:-/tmp}"/studio*.png ra/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "${{ matrix.may }}-${{ matrix.kieu }}", path: ra, retention-days: 3, if-no-files-found: ignore }
