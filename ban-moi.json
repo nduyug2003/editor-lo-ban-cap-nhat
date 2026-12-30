@@ -1,8 +1,19 @@
 {
- "ban": "3.4.3",
- "ghi_chu": "Video bản đồ: ảnh, video chưa có trong kế hoạch được xếp vào câu hợp, vẫn giữ cảnh bản đồ; hình nào chưa dùng thì hiện rõ kèm lý do và nút Chèn; Motion Graphic: video ngắn hơn cảnh không còn bị bỏ, app phát chậm lại cho vừa cảnh; Người nói + bản đồ: ảnh, video hợp lời được dùng cả ở câu đang là bản đồ, hình chưa dùng ghi đúng lý do; Ảnh có dòng ghi nguồn hay tiêu đề đè dùng được ở mọi dạng video; ở Bản đồ và Motion Graphic, hình có logo kênh khác chờ bạn bấm Chèn; Phong cách ĐƠN GIẢN: tên và số điện thoại hiện lại ở cuối video, cả Phóng sự và Người nói; Phong cách Bản Thảo: logo trắng có tấm nền tối nên nhìn rõ; lật trang nào cũng có sẵn hình hoặc chữ trên trang mới; Phong cách 3D CAO CẤP: phụ đề chạy tới hết câu cuối, không còn tắt giữa chừng; Phụ đề ngắt câu theo ý, không còn tách đôi từ ghép, tên riêng hay con số; Video bản đồ: chữ trên thẻ câu hỏi sắc nét, không còn bị nhoè; Kế hoạch hiện đúng lời đã sửa chính tả; Motion Graphic hiện ngay hình bạn vừa chèn; Kế hoạch ghi đúng tình trạng cảnh chưa có hình; Khung Phối cảnh 3D dự án ở bước Kế hoạch mở lại được; Dự án bản đồ làm bằng bản cũ: bấm Đổi kế hoạch để làm lại kế hoạch trước khi dựng lại, app sẽ xếp đủ ảnh, video của bạn; Gemini báo bận hoặc trả lời đứt giữa chừng: app tự hỏi lại và đổi model Gemini khác cùng khoá; hết lượt trong ngày thì báo đúng là hết lượt; Video bản đồ có tuyến metro: hết đốm đen nháy khi máy quay chuyển cảnh, video mẫu vệ tinh cũng dựng lại; Video bản đồ bay theo metro rồi sang đường: máy quay lượn liền mạch, không còn xoay phụt hay lớp sương bật tắt đột ngột; Chữ vàng in hoa hiện đủ dấu tiếng Việt (ĐẾN, ĐỒNG), không còn bị cụt dấu; Ảnh bạn chèn không còn thay mất cảnh toà nhà 3D; Thiếu tệp lúc dựng thì app nêu đúng tên tệp; mở Studio rồi quay lại không còn báo nhầm đã xuất MP4; Dựng với phong cách vừa nạp từ skill hay học từ video mẫu: không còn báo nhầm \"Không có AI này\"; Studio: lọc tiếng ồn chạy quá lâu thì app tự chuyển bộ lọc dự phòng và báo rõ, không đứng ở 12% nữa; Bản đồ: khi app đổi sang hình khác cho khớp lời đọc, dòng chữ của hình cũ không còn nằm lại trên hình mới",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.4.3/editor-lo-cap-nhat.zip",
+ "ban": "3.4.4",
+ "ghi_chu": "Studio: xoay clip dọc hay ngang không còn bị mất hình; chọn nhiều clip rồi xoay một lần; thêm ô Hiện trọn hình, không cắt mép; Bước Tư liệu: chọn làm video dọc 9:16 hoặc ngang 16:9 cho dạng Người nói kèm tư liệu và Phóng sự, với phong cách 3D CAO CẤP và ĐƠN GIẢN; Phong cách 3D CAO CẤP: chữ lấy đa dạng từ kho Combo 3D, chọn mẫu theo nội dung từng câu, không lặp trong một video; Cập nhật app xong, Studio tự mở lại bằng bản mới, không còn chạy bản cũ; Xuất video: bộ lọc tiếng ồn đã bị treo với tệp nào thì lần sau dùng ngay bộ dự phòng, khỏi chờ lại",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.4.4/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "3.4.4",
+   "ngay": "30/12/2026",
+   "thay_doi": [
+    "Studio: xoay clip dọc hay ngang không còn bị mất hình; chọn nhiều clip rồi xoay một lần; thêm ô Hiện trọn hình, không cắt mép",
+    "Bước Tư liệu: chọn làm video dọc 9:16 hoặc ngang 16:9 cho dạng Người nói kèm tư liệu và Phóng sự, với phong cách 3D CAO CẤP và ĐƠN GIẢN",
+    "Phong cách 3D CAO CẤP: chữ lấy đa dạng từ kho Combo 3D, chọn mẫu theo nội dung từng câu, không lặp trong một video",
+    "Cập nhật app xong, Studio tự mở lại bằng bản mới, không còn chạy bản cũ",
+    "Xuất video: bộ lọc tiếng ồn đã bị treo với tệp nào thì lần sau dùng ngay bộ dự phòng, khỏi chờ lại"
+   ]
+  },
   {
    "ban": "3.4.3",
    "ngay": "29/12/2026",
@@ -423,17 +434,7 @@
    "thay_doi": [
     "Sửa nút Cẩm nang và Hướng dẫn cài ở chân trang không mở được."
    ]
-  },
-  {
-   "ban": "2.4.2",
-   "ngay": "22/12/2026",
-   "thay_doi": [
-    "Có Cẩm nang hướng dẫn sử dụng và Hướng dẫn cài (Windows, Mac) dạng slide: bấm nút ở chân trang để mở.",
-    "Thêm Muse AI (Meta) vào mục Khoá API.",
-    "Sửa logo Studio bị vỡ ảnh, đổi nốt chữ Editor Lỏ còn sót thành Dựng Đi.",
-    "Sửa lỗi thống kê số người dùng không gửi được."
-   ]
   }
  ],
- "sha256": "9f2f410cce17b2b80fb8ccac7b4452f1b0ad16e69b4b8fc354e7db4a7d92d9f9"
+ "sha256": "d76e9cda3eda40f1182eb1e7907b72174313d85a0fb417b743a0af6a93aa9304"
 }
