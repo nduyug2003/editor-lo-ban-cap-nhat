@@ -1,8 +1,18 @@
 {
- "ban": "3.4.4",
- "ghi_chu": "Studio: xoay clip dọc hay ngang không còn bị mất hình; chọn nhiều clip rồi xoay một lần; thêm ô Hiện trọn hình, không cắt mép; Bước Tư liệu: chọn làm video dọc 9:16 hoặc ngang 16:9 cho dạng Người nói kèm tư liệu và Phóng sự, với phong cách 3D CAO CẤP và ĐƠN GIẢN; Phong cách 3D CAO CẤP: chữ lấy đa dạng từ kho Combo 3D, chọn mẫu theo nội dung từng câu, không lặp trong một video; Cập nhật app xong, Studio tự mở lại bằng bản mới, không còn chạy bản cũ; Xuất video: bộ lọc tiếng ồn đã bị treo với tệp nào thì lần sau dùng ngay bộ dự phòng, khỏi chờ lại",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.4.4/editor-lo-cap-nhat.zip",
+ "ban": "3.4.5",
+ "ghi_chu": "Studio: sửa lỗi xoay clip 90, 180 hay 270 độ thì khung xem bị đen trên một số máy, kể cả khi mở to màn hình; Studio: thanh Nghiêng đổi thành Xoay, xoay đủ 0 đến 359 độ, có ô gõ số; Studio: kéo thanh chỉnh nhiều lần không còn làm đầy bộ nhớ rồi mất hình; Studio: bấm Lọc tiếng ồn vẫn nghe giọng gốc trong lúc chờ lọc, không còn mất tiếng",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.4.5/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "3.4.5",
+   "ngay": "30/12/2026",
+   "thay_doi": [
+    "Studio: sửa lỗi xoay clip 90, 180 hay 270 độ thì khung xem bị đen trên một số máy, kể cả khi mở to màn hình",
+    "Studio: thanh Nghiêng đổi thành Xoay, xoay đủ 0 đến 359 độ, có ô gõ số",
+    "Studio: kéo thanh chỉnh nhiều lần không còn làm đầy bộ nhớ rồi mất hình",
+    "Studio: bấm Lọc tiếng ồn vẫn nghe giọng gốc trong lúc chờ lọc, không còn mất tiếng"
+   ]
+  },
   {
    "ban": "3.4.4",
    "ngay": "30/12/2026",
@@ -427,14 +437,7 @@
     "Sửa lỗi \"Chưa tạo được giọng AI\": máy chủ giọng Microsoft hay ngắt thì app tự đọc lại từng đoạn, vẫn hỏng thì đọc tạm bằng giọng khác và báo rõ; thêm nút Thử lại",
     "Sửa lỗi thiếu ctranslate2.dll trên máy Windows chưa có Visual C++: app mang sẵn thư viện cần dùng"
    ]
-  },
-  {
-   "ban": "2.4.3",
-   "ngay": "22/12/2026",
-   "thay_doi": [
-    "Sửa nút Cẩm nang và Hướng dẫn cài ở chân trang không mở được."
-   ]
   }
  ],
- "sha256": "d76e9cda3eda40f1182eb1e7907b72174313d85a0fb417b743a0af6a93aa9304"
+ "sha256": "74b9ae2ef4400092de6da9e7b22dadabde214873d668a781c8b88940e48b2c20"
 }
