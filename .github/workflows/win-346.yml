@@ -62,7 +62,7 @@ jobs:
       - { name: "Bản đồ", if: "!cancelled() && steps.mo.outcome == 'success' && matrix.kieu == 'cai-moi'", shell: pwsh, run: node kiem-mac/ra.mjs video "Bản đồ" }
       - { name: "Không người nói don-gian", if: "!cancelled() && steps.mo.outcome == 'success' && matrix.kieu == 'cap-nhat'", shell: pwsh, run: node kiem-mac/ra.mjs video "Không người nói" don-gian }
       - { name: "Người nói + tư liệu chu-3d", if: "!cancelled() && steps.mo.outcome == 'success'", shell: pwsh, run: node kiem-mac/ra.mjs video "Người nói + tư liệu" chu-3d }
-      - { name: "Xuất HEVC và H.264 trong Studio", if: "!cancelled() && steps.mo.outcome == 'success'", shell: bash, run: 'J=$(node -p "require(\"fs\").readFileSync(require(\"os\").tmpdir()+\"/job.txt\",\"utf8\")"); mkdir -p ra; E="${GOC:-$HOME/EditorLo}/edit-bds/edit-bds/engine"; node kiem-mac/xuat-thu.mjs "$E" "$J" "$PWD/ra/hevc.mp4" 5299 h265 && node kiem-mac/xuat-thu.mjs "$E" "$J" "$PWD/ra/h264.mp4" 5298 h264' }
+      - { name: "Xuất HEVC và H.264 trong Studio", if: "!cancelled() && steps.mo.outcome == 'success'", shell: bash, run: 'J=$(node -p "require(\"fs\").readFileSync(require(\"os\").tmpdir()+require(\"path\").sep+\"job.txt\",\"utf8\")"); mkdir -p ra; E="${GOC:-$HOME/EditorLo}/edit-bds/edit-bds/engine"; node kiem-mac/xuat-thu.mjs "$E" "$J" "$PWD/ra/hevc.mp4" 5299 h265 && node kiem-mac/xuat-thu.mjs "$E" "$J" "$PWD/ra/h264.mp4" 5298 h264' }
       - { name: Studio, if: "!cancelled() && steps.mo.outcome == 'success'", shell: pwsh, env: { CHI: "lọc tiếng ồn|xoay clip|^xuất MP4|xuất có lọc ồn" }, run: node kiem-mac/ra.mjs studio }
       - if: always()
         shell: bash
@@ -70,3 +70,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "win-${{ matrix.kieu }}", path: ra, retention-days: 3, if-no-files-found: ignore }
+
+# gói đã sửa HEVC
