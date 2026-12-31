@@ -1,8 +1,17 @@
 {
- "ban": "3.4.5",
- "ghi_chu": "Studio: sửa lỗi xoay clip 90, 180 hay 270 độ thì khung xem bị đen trên một số máy, kể cả khi mở to màn hình; Studio: thanh Nghiêng đổi thành Xoay, xoay đủ 0 đến 359 độ, có ô gõ số; Studio: kéo thanh chỉnh nhiều lần không còn làm đầy bộ nhớ rồi mất hình; Studio: bấm Lọc tiếng ồn vẫn nghe giọng gốc trong lúc chờ lọc, không còn mất tiếng",
- "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.4.5/editor-lo-cap-nhat.zip",
+ "ban": "3.4.6",
+ "ghi_chu": "Xuất MP4 nhanh hơn trên máy ít RAM; Lập kế hoạch và dựng video nhanh hơn: chép lời cùng lúc AI xem hình, chụp ảnh duyệt cảnh nhanh gấp đôi; File MP4 HEVC xuất ra mở được trên iPhone, iPad và Mac",
+ "zip": "https://github.com/nduyug2003/editor-lo-ban-cap-nhat/releases/download/v3.4.6/editor-lo-cap-nhat.zip",
  "lich_su": [
+  {
+   "ban": "3.4.6",
+   "ngay": "31/12/2026",
+   "thay_doi": [
+    "Xuất MP4 nhanh hơn trên máy ít RAM",
+    "Lập kế hoạch và dựng video nhanh hơn: chép lời cùng lúc AI xem hình, chụp ảnh duyệt cảnh nhanh gấp đôi",
+    "File MP4 HEVC xuất ra mở được trên iPhone, iPad và Mac"
+   ]
+  },
   {
    "ban": "3.4.5",
    "ngay": "30/12/2026",
@@ -410,34 +419,7 @@
     "Có Mã hỗ trợ ở góc dưới bên trái: gửi mã này khi cần giúp, bên mình tìm ra máy và lỗi ngay",
     "App gửi báo cáo lỗi ẩn danh để sửa nhanh hơn, không gửi video hay kịch bản"
    ]
-  },
-  {
-   "ban": "2.5.0",
-   "ngay": "22/12/2026",
-   "thay_doi": [
-    "Sửa lỗi Windows dừng ở \"Làm clip bản đồ\" 20% (mklink, npx)",
-    "Sửa lỗi tải 13 giọng Việt báo \"Errno 22 Invalid argument\"",
-    "Trả lại biểu tượng Dựng Đi ngoài Desktop và trong Start",
-    "Sửa đăng nhập ChatGPT, Claude, Gemini, khoá API; tên Windows có dấu cách vẫn đăng nhập được",
-    "AI Agent nhắn được ngay ở trang đầu, báo rõ khi không làm được",
-    "Thông báo lỗi không còn bị nút AI Agent che, đứng yên tới khi bạn tắt, có nút Chép lỗi để gửi hỗ trợ",
-    "Rời màn hình lúc đang lập kế hoạch: có thanh bấm để quay lại",
-    "Sửa lỗi máy Mac báo \"No module named 'numpy'\" ở bước Chép lời người nói; app tự cài lại phần thiếu khi phân tích",
-    "Sửa lỗi máy Mac cài mãi không xong, báo EACCES / EEXIST ở bước npm install",
-    "Phụ đề đúng chính tả hơn nhiều khi dùng AI trên máy (lần đầu tải thêm bộ nghe 1,6 GB)",
-    "Sửa lỗi dừng ở bước \"Cắt và ghép lời nói\" trên Mac chip Apple (M1 trở lên)",
-    "Đưa loại file nào vào cũng dựng được: ảnh HEIC, video iPhone HDR / 4K, ProRes, MTS, AVI, WMV, ghi âm AMR, WMA, tiếng nhiều kênh; file hỏng thì chỉ bỏ riêng file đó và báo tên",
-    "Đọc thêm tài liệu Word .doc, RTF, PowerPoint .pptx",
-    "Sửa làm ảnh thành cảnh 3D báo không đọc được ảnh khi thư mục có dấu (Windows)",
-    "Bộ nghe tiếng Việt tải lỗi thì app tự thử lại và báo rõ lý do",
-    "Nút Model AI về lại hàng trên cùng khi cửa sổ hẹp",
-    "Thêm nút \"Donate duy trì app\": Trợ Lý Lẹ cầm mã QR ủng hộ",
-    "AI tận dụng tư liệu của bạn nhiều hơn: lấy cả ảnh trong brochure PDF, Word, PowerPoint, dùng được ảnh bảng giá, mặt bằng; bước Kế hoạch dựng hiện file nào chưa dùng, vì sao, và nút chèn thêm",
-    "Sửa lỗi video bản đồ dừng ở bước Chụp các cảnh để duyệt với câu \"Không đọc được file ho-so-….mp4\" trên máy yếu hoặc video dài: app chờ chuẩn bị xong video rồi mới chụp",
-    "Sửa lỗi \"Chưa tạo được giọng AI\": máy chủ giọng Microsoft hay ngắt thì app tự đọc lại từng đoạn, vẫn hỏng thì đọc tạm bằng giọng khác và báo rõ; thêm nút Thử lại",
-    "Sửa lỗi thiếu ctranslate2.dll trên máy Windows chưa có Visual C++: app mang sẵn thư viện cần dùng"
-   ]
   }
  ],
- "sha256": "74b9ae2ef4400092de6da9e7b22dadabde214873d668a781c8b88940e48b2c20"
+ "sha256": "28223a7d5f977f629d81ebc42189e66cfd74744a0dddf38efe7c3fecfa502ac7"
 }
