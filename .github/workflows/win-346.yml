@@ -1,0 +1,72 @@
+name: Windows 3.4.6
+on: { push: { branches: [thu-346], paths: [.github/workflows/win-346.yml] } }
+permissions: { contents: write }   # đọc được bản nháp
+env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", TAG: v3.4.6, BAN_CU: v3.4.5 }
+jobs:
+  win:
+    strategy: { fail-fast: false, matrix: { kieu: [cai-moi, cap-nhat] } }   # cap-nhat: cài 3.4.5 vào tên người dùng có dấu rồi bấm Cập nhật
+    runs-on: windows-latest
+    timeout-minutes: 170
+    env: { BAN: "${{ matrix.kieu == 'cap-nhat' && 'v3.4.5' || 'v3.4.6' }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cài và mở app như khách
+        id: mo
+        shell: pwsh
+        run: |
+          Add-Content "$env:WINDIR\System32\drivers\etc\hosts" "`n0.0.0.0 dung-di-quan-ly.dungdi.workers.dev"
+          $t = $env:RUNNER_TEMP; $g = "C:\Khách Hàng\EditorLo"
+          if ("${{ matrix.kieu }}" -eq "cap-nhat") {
+            # tên người dùng Windows có dấu và dấu cách: đổi mọi thư mục riêng của người dùng
+            $h = "C:\Người Dùng\Nguyễn Văn Á"; $env:USERPROFILE = $h; $env:LOCALAPPDATA = "$h\AppData\Local"; $env:TEMP = "$h\AppData\Local\Temp"; $env:TMP = $env:TEMP; $g = "$h\EditorLo"
+            New-Item -ItemType Directory -Force $env:TEMP | Out-Null
+            foreach ($k in "USERPROFILE","LOCALAPPDATA","TEMP","TMP") { "$k=$([Environment]::GetEnvironmentVariable($k))" | Add-Content $env:GITHUB_ENV }
+          }
+          New-Item -ItemType Directory -Force "$env:USERPROFILE\.editor-lo", "$t\o" | Out-Null; '{"bao":"' + (Get-Date).ToUniversalTime().ToString("yyyy-MM-dd") + '"}' | Set-Content "$env:USERPROFILE\.editor-lo\ban-quyen.json"
+          "@exit /b 0" | Set-Content "$t\o\ollama.cmd"; $env:PATH = "$t\o;$env:PATH"
+          # máy mới tinh không có Visual C++: giấu DLL của máy GitHub
+          foreach ($d in "msvcp140.dll","msvcp140_1.dll","msvcp140_2.dll","vcomp140.dll","concrt140.dll") { $f = "$env:WINDIR\System32\$d"; if (Test-Path $f) { takeown /f $f /a | Out-Null; icacls $f /grant "Administrators:F" | Out-Null; Rename-Item $f "$d.giau" }; "giấu $d : " + -not (Test-Path $f) }
+          gh release download $env:BAN --repo $env:R -p EditorLo-Setup-Windows.exe -D $t; if ($LASTEXITCODE) { throw "không tải được bộ cài" }
+          "bộ cài: " + (Get-FileHash "$t\EditorLo-Setup-Windows.exe").Hash.ToLower()
+          $d = if ($g -like "$env:USERPROFILE*") { @("/LOG=$t\cai.txt") } else { @("/DIR=`"$g`"", "/LOG=$t\cai.txt") }
+          Start-Process "$t\EditorLo-Setup-Windows.exe" -ArgumentList $d
+          $w = New-Object -ComObject WScript.Shell; $ok = $false
+          for ($i = 0; $i -lt 300 -and -not $ok; $i++) {
+            Start-Sleep 3; try { Invoke-RestMethod http://localhost:5180/api/phien-ban; $ok = $true; break } catch {}
+            if (Test-Path "$g\_may\loi.txt") { continue }
+            $p = Get-Process | Where-Object { $_.MainWindowTitle -match "Setup|Cài đặt|Dựng Đi" -and $_.ProcessName -like "EditorLo-Setup*" } | Select-Object -First 1
+            if ($p) { if ($i % 5 -eq 0) { $p.MainWindowTitle }; [void]$w.AppActivate($p.Id); Start-Sleep -Milliseconds 300; $w.SendKeys("{ENTER}") }
+          }
+          if (-not $ok) { Get-Process | Where-Object MainWindowTitle | Format-Table ProcessName, MainWindowTitle; Get-Content "$t\cai.txt" -Tail 40; Get-ChildItem $g; throw "App không mở được từ bộ cài" }
+          "Thư mục cài: $g " + (Test-Path "$g\EditorLo.vbs")
+          $env:PYTHONUTF8 = "1"; [Console]::OutputEncoding = [Text.Encoding]::UTF8
+          & "$g\_runtime\python\python.exe" -c "import ctypes,ctranslate2,onnxruntime,cv2,shapely;b=ctypes.create_unicode_buffer(500);k=ctypes.WinDLL('kernel32',use_last_error=True);k.GetModuleHandleW.restype=ctypes.c_void_p;k.GetModuleFileNameW.argtypes=[ctypes.c_void_p,ctypes.c_wchar_p,ctypes.c_uint];k.GetModuleFileNameW(k.GetModuleHandleW('msvcp140.dll'),b,500);print('msvcp140 nạp từ',b.value)"
+          if ($LASTEXITCODE) { throw "thư viện không nạp được" }
+          "RAM: " + [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB) + " GB, card: " + ((Get-CimInstance Win32_VideoController).Name -join ", ")
+          "GOC=$g" | Add-Content $env:GITHUB_ENV
+          foreach ($d in "node","python","python\Scripts","ffmpeg","cli") { "$g\_runtime\$d" | Add-Content $env:GITHUB_PATH }
+      - name: Bấm Cập nhật từ 3.4.5 lên 3.4.6
+        if: matrix.kieu == 'cap-nhat'
+        shell: pwsh
+        run: |
+          $c = "$env:RUNNER_TEMP\cn"; New-Item -ItemType Directory -Force "$c\sau" | Out-Null
+          gh release download $env:TAG --repo $env:R -p editor-lo-cap-nhat.zip -O "$c\goi.zip"; if ($LASTEXITCODE) { throw "không tải được gói" }
+          Expand-Archive "$c\goi.zip" "$c\sau" -Force
+          Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match "EditorLo\.(vbs|ps1)|edit-bds-map-test.server\.mjs|_may.cua-so" -and $_.ProcessId -ne $PID } | ForEach-Object { taskkill /T /F /PID $_.ProcessId 2>$null | Out-Null }; Start-Sleep 4
+          $env:PATH = "$env:RUNNER_TEMP\o;$env:PATH"   # ollama giả: app mở lại phải còn thấy
+          node kiem-mac/cap-nhat-win.mjs $env:GOC $c; if ($LASTEXITCODE) { throw "cập nhật hỏng" }
+      - name: Tư liệu thử
+        shell: bash
+        run: |
+          sed 's#python3 -#python -#; s#^RT=.*#mkdir -p tl; export PYTHONUTF8=1#' kiem-mac/tu-lieu.sh > t.sh; bash t.sh
+      - { name: "Bản đồ", if: "!cancelled() && steps.mo.outcome == 'success' && matrix.kieu == 'cai-moi'", shell: pwsh, run: node kiem-mac/ra.mjs video "Bản đồ" }
+      - { name: "Không người nói don-gian", if: "!cancelled() && steps.mo.outcome == 'success' && matrix.kieu == 'cap-nhat'", shell: pwsh, run: node kiem-mac/ra.mjs video "Không người nói" don-gian }
+      - { name: "Người nói + tư liệu chu-3d", if: "!cancelled() && steps.mo.outcome == 'success'", shell: pwsh, run: node kiem-mac/ra.mjs video "Người nói + tư liệu" chu-3d }
+      - { name: "Xuất HEVC và H.264 trong Studio", if: "!cancelled() && steps.mo.outcome == 'success'", shell: bash, run: 'J=$(node -p "require(\"fs\").readFileSync(require(\"os\").tmpdir()+\"/job.txt\",\"utf8\")"); mkdir -p ra; E="${GOC:-$HOME/EditorLo}/edit-bds/edit-bds/engine"; node kiem-mac/xuat-thu.mjs "$E" "$J" "$PWD/ra/hevc.mp4" 5299 h265 && node kiem-mac/xuat-thu.mjs "$E" "$J" "$PWD/ra/h264.mp4" 5298 h264' }
+      - { name: Studio, if: "!cancelled() && steps.mo.outcome == 'success'", shell: pwsh, env: { CHI: "lọc tiếng ồn|xoay clip|^xuất MP4|xuất có lọc ồn" }, run: node kiem-mac/ra.mjs studio }
+      - if: always()
+        shell: bash
+        run: for f in loi studio; do echo "== $f"; tail -n 60 "$GOC/_may/$f.txt"; done; mkdir -p ra; cp "$TEMP"/studio*.png ra/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "win-${{ matrix.kieu }}", path: ra, retention-days: 3, if-no-files-found: ignore }
